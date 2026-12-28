@@ -83,7 +83,10 @@ export const environmentYouthTeamCover = {
 
 export const environmentYouthTeamSpecimens = {
   program: environmentYouthTeamId,
-  assets: [eTeamPinPhoto, eTeamFlatVector, eTeamPinVector, eTeamMonochromeVector, eTeamPeriodRaster]
+  assets: [
+    { ...eTeamPinPhoto, preferredReconstruction: eTeamFlatVector.id },
+    eTeamFlatVector, eTeamPinVector, eTeamMonochromeVector, eTeamPeriodRaster
+  ]
 }
 
 export const environmentYouthTeamIndex = {

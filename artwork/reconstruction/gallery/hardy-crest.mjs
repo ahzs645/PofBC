@@ -305,7 +305,7 @@ function supporter() {
 export const districtCrest = {
   'district-of-port-hardy-crest': {
     notes: 'The district’s crest shows a winged figure, seven trees, a shovel and pick, a fish and two supporters. The ribbon reads PER-MARE-PER-TERRAS. The same crest appears inside the Fire Rescue badge. Its earlier reconstruction supplies the right supporter’s head and forequarters.',
-    fidelityNote: 'Preliminary. The district’s 509-pixel print supplied the layout. Compare the central detail of the Fire Rescue badge here. Fine lines in the figures, tools and fins are approximate. The ribbon uses fitted Tinos Bold lettering.',
+    fidelityNote: 'Preliminary. The district’s 509-pixel print supplied the layout. Select the full Fire Rescue badge to compare its central detail. Fine lines in the figures, tools and fins are approximate. The ribbon uses fitted Tinos Bold lettering.',
     canvas: [866, 748],
     body() {
       return `<g id="district-crest" transform="translate(8 6)" stroke-linejoin="round" stroke-linecap="round">

@@ -1,33 +1,19 @@
 import { contour } from '../contours.mjs'
 import { inscribe } from './type-on-curve.mjs'
 
-// The annual report crops the line of small type. Use the width of each
-// impression for the fitted lettering and keep the ridges in their own frame.
+// Small type reaches the bottom of the two 492-pixel copies. The cover
+// of the wildfire report also shows its baseline and the gap below it.
 async function coast({ drawing: { native } }) {
-  const short = native.info.width === 210 && native.info.height === 160
-  const capitals = [
-    [23, 37], [48, 64], [75, 90], [100, 106], [118, 131], [142, 158], [170, 187],
-    [0, 15], [25, 43], [54, 61], [72, 85], [96, 110], [121, 137], [148, 163], [173, 180], [191, 210],
-    [49, 63], [74, 90], [100, 117], [127, 137], [146, 161],
-  ]
-  const serif = short ? inscribe('CARIBOO CHILCOTIN COAST', capitals.map(([l, r], i) =>
-    [(l + r) / 2, i < 7 ? 88.1 : i < 16 ? 113.6 : 139, 0, r - l - .36, 16.34]),
-    { id: 'cariboo-chilcotin-coast', type: 'tinos-400', fill: '#000000' })
-    : await contour(native, (r, g, b, x, y, a) => y > 210 && y < 382 ? (255 - r) * a / 65025 : 0,
-      { id: 'cariboo-chilcotin-coast', fill: '#000000', scale: 6, corner: .85, dust: 15, tolerance: .68 })
-  const boxes = short ? [
-    [12.27, 17.73, 6], [22.27, 26.73, 4], [34.27, 37.73, 4], [44.27, 47.73, 4], [54.27, 55.73, 6], [62.27, 65.73, 4], [72.27, 78.73, 4],
-    [93.27, 98.73, 6], [105.27, 107.73, 4], [115.27, 117.73, 4], [124.27, 128.73, 4], [135.27, 139.73, 4], [145.27, 146.73, 6], [154.27, 157.73, 4], [164.27, 166.73, 5], [173.27, 174.73, 6], [181.27, 185.73, 4], [192.27, 196.73, 4]
-  ] : [
+  const serif = await contour(native, (r, g, b, x, y) => y > 210 && y < 382 ? (255 - r) / 255 : 0,
+    { id: 'cariboo-chilcotin-coast', fill: '#000000', scale: 6, corner: .85, dust: 15, tolerance: .68 })
+  const boxes = [
     [53, 64, 14], [75, 84, 10], [98, 106, 10], [121, 128, 10], [141, 144, 13], [158, 164, 10], [178, 191, 10],
     [221, 234, 14], [247, 253, 10], [267, 273, 10], [287, 296, 10], [310, 317, 10], [331, 334, 13],
     [348, 356, 10], [368, 375, 12], [388, 391, 13], [405, 415, 10], [429, 436, 10],
   ]
-  const small = inscribe('Tourism Association', boxes.map(([l, r, h]) => [(l + r) / 2, (short ? 160 : 404) - h / 2, 0, r - l, h]),
+  const small = inscribe('Tourism Association', boxes.map(([l, r, h]) => [(l + r) / 2, 404 - h / 2, 0, r - l, h]),
     { type: 'arimo-700', id: 'tourism-association', fill: '#000000' })
-  const landscape = short ? 'translate(20.8 0) scale(.342 .338)' : 'scale(1)'
-  return `<g transform="${landscape}">
-<g fill="#cdb97e" id="mountains">
+  return `<g fill="#cdb97e" id="mountains">
   <path d="M12 134Q122 80 165 19C179 1 228 51 278 26C258 40 242 49 232 59C227 61 221 44 217 45C213 46 210 70 205 70C201 70 185 37 180 41Q147 72 12 134Z"/>
   <path d="M0 146C119 114 256 89 317 7C337-24 426 67 492 145C414 78 394 69 389 73L380 85C371 85 352 43 335 46C319 47 299 75 270 85C214 106 89 125 0 146Z"/>
 </g>
@@ -36,7 +22,6 @@ async function coast({ drawing: { native } }) {
   <path d="M43 160C155 151 251 120 326 120C395 120 448 149 478 170C402 143 347 131 302 131C214 131 131 161 43 160Z"/>
 </g>
 <path id="river" fill="#004360" d="M64 170C137 164 202 158 247 143C233 169 242 174 264 172Q302 170 337 151C325 170 318 178 364 181Q402 186 468 175C370 201 293 201 312 172C278 202 210 197 228 164Q183 171 64 170Z"/>
-</g>
 ${serif}
 ${small}`
 }
@@ -127,7 +112,7 @@ ${name}`
 export const tourismPictures = {
   'cccta-mountains': {
     notes: 'Two ochre peaks sit above brown ridges and a blue wave. The name breaks into CARIBOO, CHILCOTIN and COAST.',
-    fidelityNote: 'The ridge tips follow the annual report. Tinos approximates the serif capitals in the 210-pixel copy. The lower edge cuts through Tourism Association. The fitted Arimo outlines on this line are approximate.',
+    fidelityNote: 'The 492-pixel annual report artwork supplies the ridge tips and serif letters. The small line uses fitted Arimo outlines checked against the wildfire report cover.',
     body: coast,
   },
   'nelson-kootenay-lake-tourism-far-out-2013': {

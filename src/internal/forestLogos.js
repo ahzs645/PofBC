@@ -99,6 +99,12 @@ export const FOREST_LOGOS = [
     // How closely the print reconstructions match, said with the sources rather than in the history.
     measurements: ['The revised two-island geometry gives about 92.4% and 90.8% full-image pixel intersection-over-union against the two prints after size registration; those scores remain sensitive to scans and are not evidence of official construction.'],
     sources: [newSymbol1969, signs1977, forestaff1981, ovalTradition2011, forestServiceTimeline],
+    publications: [
+      { title: 'Protect Your Summer Home', note: 'Forest Service heading with two islands and an open tree',
+        to: { view: 'internal', internal: 'forests', 'internal-logo': 'bcfs-evergreen-emblem-government-lockup' } },
+      { title: 'A Career in the British Columbia Forest Service', note: 'The 1973 print has a screened map with three islands',
+        to: { view: 'internal', internal: 'forests', 'internal-logo': 'bcfs-evergreen-emblem-1973' } },
+    ],
     seenOn: [
       onPoster('reward-living-forest', 'REWARD: A Living Forest', 'Campfire poster · bottom right, beside the service’s name'),
       onPoster('enjoy-protect-forests', 'Enjoy & Protect our Forests', 'Sign · bottom right, beside the service’s name'),
@@ -149,6 +155,10 @@ export const FOREST_LOGOS = [
   },
   {
     id: 'forest-service',
+    publications: [
+      { title: 'Nadina Forest District Burn Management Plan', note: 'The 2002 cover prints the one-ink oval with diamonds',
+        to: { view: 'internal', internal: 'forests', 'internal-logo': 'bcfs-tree-oval-2002' } },
+    ],
     name: 'Forest Service',
     description: 'The tree oval with diamond separators.',
     evidence: 'Exact version’s adoption date unverified',

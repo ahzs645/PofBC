@@ -7,6 +7,7 @@ import { findGalleryEntry } from '../../src/gallery/collections.js'
 import { hash, escapeXml, decode } from './contours.mjs'
 import { compare, placed } from './proof.mjs'
 import { details } from './gallery-fits.mjs'
+import { grapeCouncil } from './gallery/grape-council.mjs'
 import { gamesMarks } from './gallery/games.mjs'
 import { reportMarks } from './gallery/reports.mjs'
 import { medals } from './gallery/medals.mjs'
@@ -86,10 +87,7 @@ const args = process.argv.slice(2)
 const list = args.includes('--list')
 const proofOnly = args.includes('--proof-only')
 const requested = args.filter(arg => !['--list', '--proof-only'].includes(arg))
-// Use the same curve fitter as the registered exports. An explicit choice
-// of the original Potrace fitter is still available to illustrators.
-process.env.POFBC_FITTER ??= 'curves'
-const drawings = { ...princeGeorge, ...spallumcheen, ...granisle, ...outdoorPlay, ...fishingAssociation, ...legalServices, ...boardHands, ...flightDetails, ...district50, ...sharedDistricts, ...historicalDistricts, ...districtCrest, ...forestBoard, ...civicHeaders, ...portHardy, ...municipalParts, ...reportComponents, ...anmore, ...visitorLettering, ...northernTowns, ...districtPrints, ...thompsonNicola, ...regional, ...fundAndStores, ...libraryBlock, ...airportSignatures, ...northernAirports, ...kelowna, ...museums, ...gateway, ...inserts, ...naramata, ...outfitters, ...wayfinding, ...trails, ...island, ...tourismPictures, ...tourismWordmarks, ...wineStores, ...guideBadges, ...asi, ...medals, ...reportMarks, ...gamesMarks, ...cariboo, ...shading, ...colourways, ...geology, ...taylor, ...institute, ...publicHealth, ...council, ...okanagan, ...chetwynd, ...bulkley, ...civicMarks, ...campaigns, ...forests, ...moyie, ...nvit, ...orbit, ...initials, ...courts, ...editions, ...printedComponents, ...commissions, ...illustrated, ...electric, ...script, ...signatures, ...campbellRiver }
+const drawings = { ...grapeCouncil, ...princeGeorge, ...spallumcheen, ...granisle, ...outdoorPlay, ...fishingAssociation, ...legalServices, ...boardHands, ...flightDetails, ...district50, ...sharedDistricts, ...historicalDistricts, ...districtCrest, ...forestBoard, ...civicHeaders, ...portHardy, ...municipalParts, ...reportComponents, ...anmore, ...visitorLettering, ...northernTowns, ...districtPrints, ...thompsonNicola, ...regional, ...fundAndStores, ...libraryBlock, ...airportSignatures, ...northernAirports, ...kelowna, ...museums, ...gateway, ...inserts, ...naramata, ...outfitters, ...wayfinding, ...trails, ...island, ...tourismPictures, ...tourismWordmarks, ...wineStores, ...guideBadges, ...asi, ...medals, ...reportMarks, ...gamesMarks, ...cariboo, ...shading, ...colourways, ...geology, ...taylor, ...institute, ...publicHealth, ...council, ...okanagan, ...chetwynd, ...bulkley, ...civicMarks, ...campaigns, ...forests, ...moyie, ...nvit, ...orbit, ...initials, ...courts, ...editions, ...printedComponents, ...commissions, ...illustrated, ...electric, ...script, ...signatures, ...campbellRiver }
 const pub = file => resolve(root, 'public', file)
 
 function reference(id) {
@@ -151,7 +149,7 @@ ${body}
     if (!ids.includes(target)) throw Error('Missing definition ' + target + ' in ' + id)
   }
   pending.push([pub(record.file), svg])
-  Object.assign(record, { sha256: hash(svg), notes, fidelityNote, reconstructionDate: '2026-12-27' })
+  Object.assign(record, { sha256: hash(svg), notes, fidelityNote, reconstructionDate: record.reconstructionDate ?? '2026-12-27' })
   if (record.bytes != null) record.bytes = Buffer.byteLength(svg)
   const ground = details[id]?.paper ?? (record.darkBackground ? 'dark' : 'light')
   // The source can include only part of a complete signature. Honour its

@@ -19,25 +19,18 @@ async function medallion({ drawing: { native } }) {
 
 async function blue({ drawing: { native } }) {
   const navy = '#005581'
-  // Work in the original measured coordinates while sampling every pixel
-  // in the higher-resolution guide. Keep the figures at their own resolution.
-  const sx = native.info.width / 133, sy = native.info.height / 308
-  async function trace(density, options) {
-    const ink = await contour(native, (r, g, b, x, y) => density(r, g, b, x / sx, y / sy), options)
-    return `<g transform="scale(${1 / sx} ${1 / sy})">${ink}</g>`
-  }
-  const sky = await trace(
+  const sky = await contour(native,
     (r,g,b,x,y) => y > 36 && y < 95 && x < 62
       ? Math.min((g-85)/66,(r-10)/44) : 0,
-    { id: 'pines', scale: 4, fill: '#8aabc3', tolerance: .56, dust: 105 })
-  const figures = await trace(
+    { id: 'pines', scale: 9, fill: '#8aabc3', tolerance: .56, dust: 105 })
+  const figures = await contour(native,
     (r,g,b,x,y) => y > 40 && y < 164 && x < 126 && x > 32 && !(y > 88 && y < 129 && x > 61 && x < 91) ? (r-75)/160 : 0,
-    { id: 'surveyor', scale: 4, fill: '#ffffff', tolerance: .48, dust: 100, corner: .91 })
-  const leaf = await trace( (r,g,b,x,y) =>
+    { id: 'surveyor', scale: 10, fill: '#ffffff', tolerance: .48, dust: 100, corner: .91 })
+  const leaf = await contour(native, (r,g,b,x,y) =>
     y > 170 && y < 210 && x > 64 && x < 107 ? (r-g)/125 : 0,
-    { id: 'maple', scale: 4, fill: '#a62337', tolerance: .49 })
+    { id: 'maple', scale: 9, fill: '#a62337', tolerance: .49 })
   const line = (text, y, h, bounds) => `<g aria-label="${text}">${capitals(text.replace(',', ''), y, h, bounds, 'arimo-700')}</g>`
-  return `<g transform="scale(${sx} ${sy})">\n<rect width="133" height="308" fill="${navy}"/>
+  return `<rect width="133" height="308" fill="${navy}"/>
 <path id="sky" fill="#1e77a1" d="M5.5 6.6H128V11C84 47.4 53.3 19.7 29 14Q17 11.3 5.5 17.1Z"/>
 <path fill="#528bb5" d="M5.5 24C35 4.3 64 51 128 14V24C63 66 43 11 5.5 29Z"/>
 ${sky}
@@ -59,7 +52,7 @@ ${line('HOUSE', 258.2, 16.6, '29-44 47-63 66-80 83-93 95-105')}
 <path d="M13.5 281H121.5V282.4H13.5Z"/>
 ${line('DAWSON CREEK, BC', 285.7, 7.4, '19-25 25.4-32 32-40.5 41-47 48-55 56-62 66.5-73 74-80 81-86 87-92 93-99 102-108 109-115')}
 <path d="M98.6 291.4H100.3V293L99.4 294.6H98.6L99 293.1H98.6Z"/>
-</g>\n</g>`
+</g>`
 }
 
 export const museums = {

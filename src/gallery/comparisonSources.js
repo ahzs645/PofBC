@@ -28,7 +28,7 @@ export function comparisonFor(entry, selected = entry.asset) {
     const drawing = entry.versions.find(item => item.id === selected.comparisonDrawing)
     if (drawing) return {
       drawing, original: selected, reverse: selected.darkBackground,
-      frame: selected.comparisonFrame, frameId: selected.id,
+      frame: selected.comparisonFrame, frameId: selected.id, crop: selected.comparisonCrop,
     }
   }
   if (!selected) return undefined
@@ -37,6 +37,10 @@ export function comparisonFor(entry, selected = entry.asset) {
     const registered = drawing.evidenceType === 'raster-reconstruction'
     const native = drawing.isVector && !drawing.reconstruction && drawing.comparedWith
     if (!native && !registered && known?.entry !== entry.id) continue
+    // The same scan may have a later vector match as well as a study.
+    // Keep its drawing reachable from both sides of the original pair.
+    if (native && selected.id === native && entry.versions.some(v =>
+      v.evidenceType === 'raster-reconstruction' && v.derivedFrom === native)) continue
     const sourceId = registered ? drawing.derivedFrom : native || known.source
     const original = studyImages[known?.reference] ?? entry.versions.find(item => item.id === sourceId)
     if (!original) continue

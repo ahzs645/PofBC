@@ -1,0 +1,2573 @@
+{
+  "additions": {
+    "municipality-alert-bay": [
+      {
+        "id": "alert-bay-website-header-full",
+        "variantOf": "source-recovered-municipal-alert-bay-website-logo",
+        "label": "Alert Bay — Horizontal website signature",
+        "versionLabel": "Full header · 2500 px",
+        "file": "identity-recovered/municipalities/alert-bay/website-header-full.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "The Corporation of the Village of Alert Bay",
+        "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5436b7bae4b0d50b0eede18b/1415311557039-ROF27QXOREFY4U79US6S/AlertBayLogo.png",
+        "sourcePage": "https://www.alertbay.ca",
+        "sourceLocator": "Village website, AlertBayLogo.png at the source size before the 1500-pixel resize.",
+        "observedDate": "2026-12-27",
+        "width": 2500,
+        "height": 674,
+        "bytes": 119396,
+        "sha256": "ee1ffca7dd7b7f3b2867d1436b813d77b902da51cb9a16dc8e911f633364c36a",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The municipality’s published image, retained at its original resolution."
+      }
+    ],
+    "municipality-chase": [
+      {
+        "id": "chase-website-header-full",
+        "variantOf": "source-recovered-municipal-chase-website-logo",
+        "label": "Chase — Website seal and wordmark lockup",
+        "versionLabel": "Full header · 2560 px",
+        "file": "identity-recovered/municipalities/chase/website-header-full.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "publisher": "Village of Chase",
+        "sourceUrl": "https://img1.wsimg.com/isteam/ip/fd9d0b5a-4941-4bac-83ec-c5f288b16bcc/Chase%20Logo%20-%20Website.png",
+        "sourcePage": "https://chasebc.ca/",
+        "sourceLocator": "Village website, Chase Logo - Website.png before the 105-pixel resize.",
+        "observedDate": "2026-12-27",
+        "width": 2560,
+        "height": 594,
+        "bytes": 294424,
+        "sha256": "13809e816ce11cf468ae6aaca94e72cfcd6a2b89beb6ddc8f664337c2c536d01",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The municipality’s published image, retained at its original resolution."
+      }
+    ],
+    "municipality-chetwynd": [
+      {
+        "id": "chetwynd-arms-full",
+        "variantOf": "source-recovered-municipal-chetwynd-website-logo",
+        "label": "Chetwynd — District coat of arms",
+        "versionLabel": "Original district upload",
+        "file": "identity-recovered/municipalities/chetwynd/arms-full.webp",
+        "format": "webp",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "District of Chetwynd",
+        "sourceUrl": "https://www.gochetwynd.com/wp-content/uploads/2023/11/Chetwynd_CoatOfArms_2025.webp",
+        "sourcePage": "https://www.gochetwynd.com",
+        "sourceLocator": "District media library, Chetwynd_CoatOfArms_2025.webp before the website cache conversion.",
+        "observedDate": "2026-12-27",
+        "width": 877,
+        "height": 877,
+        "bytes": 237296,
+        "sha256": "d27c0892583ebbccf3aa3ea14420886fbdd6b8dc3f89cc7124869d85a7f41015",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The municipality’s published image, retained at its original resolution."
+      },
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=23",
+        "sourceLocator": "PDF page 23, Chetwynd · green destination lettering.",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "specimenDate": "2015",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Chetwynd · green destination lettering",
+        "role": "historical",
+        "id": "chetwynd-destination-2015-outlines",
+        "variantOf": "chetwynd-destination-2015",
+        "file": "identity-recovered/northern-travel-guides/chetwynd-destination-2015-outlines.svg",
+        "sha256": "1c4e26a6603c9af6ff7baf768cf459bab1e170d81787694d7744efb748ad0b44",
+        "bytes": 69952,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 23,
+          "pdfBounds": [
+            26,
+            49,
+            388,
+            136
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "paths": 1,
+          "glyphs": 8,
+          "gradients": 0
+        },
+        "comparedWith": "chetwynd-destination-2015",
+        "comparisonFrame": [
+          1247,
+          252,
+          -9.605,
+          22.64,
+          1083.015,
+          258.813
+        ],
+        "notes": "The white surround follows a single original outline. The source extends below the old crop to include the entire descender of the green y.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      },
+      {
+        "id": "go-chetwynd-2015-uncut",
+        "label": "Go Chetwynd · Visitor Centre web badge",
+        "file": "identity-recovered/northern-travel-guides/go-chetwynd-2015-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=23",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "sourceLocator": "PDF page 23, Go Chetwynd · Visitor Centre web badge.",
+        "specimenDate": "2015",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Go Chetwynd · Visitor Centre web badge.",
+        "extraction": {
+          "pdfPage": 23,
+          "pdfBounds": [
+            351,
+            727,
+            546,
+            755
+          ],
+          "width": 585,
+          "height": 84,
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "sourceGround": "dark",
+        "alsoSeen": [
+          {
+            "date": "2012",
+            "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=22",
+            "label": "Northern British Columbia Travel Guide 2012, PDF page 22"
+          },
+          {
+            "date": "2013",
+            "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=22",
+            "label": "Northern British Columbia Travel Guide 2013, PDF page 22"
+          }
+        ],
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "caed28d279720dc0f368b3853714e60e1df8522501cdfd7e8430b00688aff148",
+        "variantOf": "go-chetwynd-2015",
+        "versionLabel": "Full page detail",
+        "bytes": 10149
+      }
+    ],
+    "municipality-taylor": [
+      {
+        "id": "taylor-footer-oval",
+        "variantOf": "source-recovered-municipal-taylor-website-logo",
+        "label": "Taylor: Website logo",
+        "versionLabel": "Footer illustration",
+        "file": "identity-recovered/municipalities/taylor/footer-oval.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "District of Taylor",
+        "sourceUrl": "https://districtoftaylor.com/wp-content/uploads/2021/02/DOT-footer-logo.png",
+        "sourcePage": "https://districtoftaylor.com/",
+        "sourceLocator": "District website footer, DOT-footer-logo.png. The colours of the sky and water vary slightly between the two files.",
+        "observedDate": "2026-12-27",
+        "width": 361,
+        "height": 312,
+        "bytes": 123021,
+        "sha256": "203b8e1885490dce68cf8799c38219cc38112b006cb721b6d88159df6ebc9172",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The municipality’s published image, retained at its original resolution."
+      },
+      {
+        "id": "taylor-visitor-full-heading-2015",
+        "variantOf": "taylor-visitor-landscape-and-script-2015",
+        "label": "Taylor · landscape badge and tourism script",
+        "versionLabel": "Full heading · 2015 guide",
+        "file": "identity-recovered/municipality-taylor/taylor-visitor-full-heading-2015.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=34",
+        "sourceLocator": "PDF page 34, advertisement at right, (308, 395) to (535, 494) pt, rendered at four pixels per point.",
+        "observedDate": "2026-12-27",
+        "width": 908,
+        "height": 396,
+        "bytes": 910387,
+        "sha256": "5f8459df02329b91ba099586955e491fcc84fc461fe4c2e6c0b55e38020a5365",
+        "evidenceType": "printed-source-crop",
+        "fidelityNote": "This larger crop includes the tree tips, the end of the y and the aerial photograph.",
+        "sourceDate": "2015",
+        "pdfSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138"
+      },
+      {
+        "id": "taylor-painted-oval-2024",
+        "variantOf": "source-recovered-municipal-taylor-website-logo",
+        "label": "Taylor · painted landscape oval",
+        "versionLabel": "Annual report · painted landscape",
+        "file": "identity-recovered/municipality-taylor/taylor-painted-oval-2024.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "District of Taylor",
+        "sourceUrl": "https://districtoftaylor.com/wp-content/uploads/2025/06/Annual-Report-District-of-Taylor-2024-Including-Financial-Statements-2.pdf",
+        "sourcePage": "https://districtoftaylor.com/wp-content/uploads/2025/06/Annual-Report-District-of-Taylor-2024-Including-Financial-Statements-2.pdf#page=3",
+        "sourceLocator": "2024 Annual Report, PDF pages 3 and 15, image object 391 with transparency from object 390.",
+        "observedDate": "2026-12-27",
+        "width": 262,
+        "height": 225,
+        "bytes": 120506,
+        "sha256": "5f21c739545603a5def34ae374f26e321c92be5ce3942176064890c05224d990",
+        "evidenceType": "official-publication-raster",
+        "fidelityNote": "The painted version seen in the travel guide also appears in this report. The website version uses flat colours and fine outlines.",
+        "pdfSha256": "5d8a63bfab8004750097c7f1e6aae04c2e3dcf95855a86c8e028816965bc35e0"
+      }
+    ],
+    "municipality-gibsons": [
+      {
+        "id": "gibsons-header-seal",
+        "variantOf": "source-recovered-municipal-gibsons-website-logo",
+        "label": "Gibsons · Teal website seal",
+        "versionLabel": "Header detail · 512 px",
+        "file": "identity-recovered/municipalities/gibsons/header-seal.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Town of Gibsons",
+        "sourceUrl": "https://gibsons.ca/wp-content/uploads/2018/01/cropped-header-logo.png",
+        "sourcePage": "https://gibsons.ca/",
+        "sourceLocator": "Town media library, cropped-header-logo.png. The published 512-pixel version shows finer detail in the salmon.",
+        "observedDate": "2026-12-27",
+        "width": 512,
+        "height": 512,
+        "bytes": 84499,
+        "sha256": "2e4cc6598ba986346fa59166000657a01414180b4abcc5eed091205477abcef9",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The municipality’s published image, retained at its original resolution."
+      }
+    ],
+    "health-officers-council-bc": [
+      {
+        "id": "hocbc-crest-full",
+        "variantOf": "hocbc-crowned-emblem-2017",
+        "label": "Council emblem",
+        "versionLabel": "Council website · 2017",
+        "file": "identity-recovered/health-officers-council-bc/hocbc-crest-full.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Health Officers Council of British Columbia",
+        "sourceUrl": "https://www.healthofficerscouncil.net/wp-content/uploads/2017/12/hoc_logo.png",
+        "sourcePage": "https://www.healthofficerscouncil.net/hoc_logo/",
+        "sourceLocator": "hoc_logo.png, Council media library.",
+        "observedDate": "2026-12-27",
+        "width": 798,
+        "height": 818,
+        "bytes": 456074,
+        "sha256": "f4c4311b274a95ce3ff73851bd1f7b2cbf364c02b73ab83f4a35c8cfe08f707e",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The website file has wider proportions than the Senate letter. The crown, shield, staff and three ribbons match when scaled to that impression.",
+        "sourceDate": "2017-12-13",
+        "dateNote": "Date of the Council’s upload. The date of adoption is unknown."
+      },
+      {
+        "id": "hocbc-herons-september",
+        "variantOf": "hocbc-herons-and-dogwood",
+        "label": "Herons and dogwood",
+        "versionLabel": "Earlier inscription · September 2025",
+        "file": "identity-recovered/health-officers-council-bc/hocbc-herons-september.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Health Officers Council of British Columbia",
+        "sourceUrl": "https://www.healthofficerscouncil.net/wp-content/uploads/2025/09/HOC-Logo-Text-2000x2000-09.08.2025-scaled.png",
+        "sourcePage": "https://www.healthofficerscouncil.net/hoc-logo-text-2000x2000-09-08-2025/",
+        "sourceLocator": "HOC-Logo-Text-2000x2000-09.08.2025-scaled.png, Council media library.",
+        "observedDate": "2026-12-27",
+        "width": 2548,
+        "height": 2560,
+        "bytes": 272448,
+        "sha256": "e640e5c8b88da67b8d8578c97cccbb9c62436f1a9ef178b46498199151c3c648",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The September file has different lettering and omits the founding year. Only the circular picture is shared with the November file.",
+        "sourceDate": "2025-09-11",
+        "dateNote": "Date of the Council’s upload. The date of adoption is unknown."
+      }
+    ],
+    "bc-investment-management-corporation": [
+      {
+        "id": "bcimc-2015-report-with-shading",
+        "variantOf": "bcimc-2015-globe",
+        "label": "bcIMC globe above the initials",
+        "versionLabel": "Report paths with original shading",
+        "file": "identity-archival-reports/bcimc-2015-report-with-shading.svg",
+        "format": "svg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "British Columbia Investment Management Corporation",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/b6442cc3-313e-4917-b711-fad6bd24f68f/content",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/291471",
+        "sourceLocator": "2014/15 annual report, Legislative Library PDF p. 65, left of the contact details.",
+        "observedDate": "2026-12-27",
+        "sourceDate": "2014/15",
+        "bytes": 62360,
+        "sha256": "e5145b833cf77ec086fbb789f4a96c64fc562caa119e3697ea3e26a42b59f01b",
+        "evidenceType": "mixed-pdf-artwork",
+        "extraction": {
+          "tool": "scripts/pdf_vector_region.py",
+          "page": 65,
+          "region": [
+            139.5,
+            511.8,
+            219,
+            565
+          ],
+          "keepImages": true,
+          "sourceSha256": "548d8548baf1a8386751653aeb37c13d2d68e3b9debe7e8722c4e54cdc9999f7",
+          "method": "Retained the original 127 drawn paths and all three clipped image fills using MuPDF."
+        },
+        "fidelityNote": "The boxes, letters, continents and islands are paths. Three small images shade the globe."
+      }
+    ],
+    "northern-bc-tourism": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=9",
+        "sourceLocator": "PDF page 9, Northeast section opener, top.",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "specimenDate": "2012",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Northeast British Columbia section graphic",
+        "role": "historical",
+        "id": "nbcta-northeast-guide-2012-outlines",
+        "variantOf": "nbcta-northeast-guide-2012",
+        "file": "identity-recovered/northern-travel-guides/nbcta-northeast-guide-2012-outlines.svg",
+        "sha256": "fe838c320aefec318040270890653f7d713373b24d2f518044881b4115d0614c",
+        "bytes": 22174,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 9,
+          "pdfBounds": [
+            40,
+            61.15,
+            530,
+            274
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines. Kept the page background and the two rules within the same crop.",
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 9,
+          "glyphs": 26,
+          "gradients": 0
+        },
+        "comparedWith": "nbcta-northeast-guide-2012",
+        "comparisonFrame": [
+          815,
+          426,
+          0,
+          0,
+          815,
+          426
+        ],
+        "notes": "The yellow circle picks out the northeast on a red sheet. Compare the two other map panels from this guide.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines. Kept the page background and the two rules within the same crop."
+      },
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=43",
+        "sourceLocator": "PDF page 43, Northwest section opener, top.",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "specimenDate": "2012",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Northwest British Columbia section graphic",
+        "role": "historical",
+        "id": "nbcta-northwest-guide-2012-outlines",
+        "variantOf": "nbcta-northwest-guide-2012",
+        "file": "identity-recovered/northern-travel-guides/nbcta-northwest-guide-2012-outlines.svg",
+        "sha256": "31501d1f07a5fae168538e237d7f3425d4cf0953482a04a0544307b7399c90cf",
+        "bytes": 21356,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 43,
+          "pdfBounds": [
+            40,
+            46.44,
+            530,
+            270.9
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines. Kept the page background and the two rules within the same crop.",
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 9,
+          "glyphs": 26,
+          "gradients": 0
+        },
+        "comparedWith": "nbcta-northwest-guide-2012",
+        "comparisonFrame": [
+          808,
+          450,
+          0,
+          0,
+          808,
+          450
+        ],
+        "notes": "The red circle moves to the northwest. The guide uses a green sheet and a second green for the highlighted area.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines. Kept the page background and the two rules within the same crop."
+      },
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=83",
+        "sourceLocator": "PDF page 83, Haida Gwaii section opener, top.",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "specimenDate": "2012",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Haida Gwaii British Columbia section graphic",
+        "role": "historical",
+        "id": "nbcta-haida-gwaii-guide-2012-outlines",
+        "variantOf": "nbcta-haida-gwaii-guide-2012",
+        "file": "identity-recovered/northern-travel-guides/nbcta-haida-gwaii-guide-2012-outlines.svg",
+        "sha256": "880afd02e9172bfe8ffc43b3672877886bf2881e519b1f74e7c59c10c0e23765",
+        "bytes": 20521,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 83,
+          "pdfBounds": [
+            40,
+            46.44,
+            530,
+            270.9
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines. Kept the page background and the two rules within the same crop.",
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 9,
+          "glyphs": 27,
+          "gradients": 0
+        },
+        "comparedWith": "nbcta-haida-gwaii-guide-2012",
+        "comparisonFrame": [
+          808,
+          450,
+          0,
+          0,
+          808,
+          450
+        ],
+        "notes": "The guide uses a smaller circle around Haida Gwaii. The map, lettering and rules retain their published positions.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines. Kept the page background and the two rules within the same crop."
+      }
+    ],
+    "destination-brand": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=2",
+        "sourceLocator": "PDF page 2, Front cover, lower left.",
+        "sourceFile": "Northern British Columbia Travel Guide 2013",
+        "specimenDate": "2013",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "British Columbia Canada · shaded sunrise and white lettering",
+        "role": "historical",
+        "id": "bc-canada-sunrise-reverse-2013-outlines",
+        "variantOf": "bc-canada-sunrise-reverse-2013",
+        "file": "identity-recovered/northern-travel-guides/bc-canada-sunrise-reverse-2013-outlines.svg",
+        "sha256": "8ce5194c67d4ad0e5f1c9c6085b3ce227ffad6a26eafc82bd2a17d597e7dd77e",
+        "bytes": 33788,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction-with-converted-gradients",
+        "extraction": {
+          "pdfPage": 2,
+          "pdfBounds": [
+            42.05,
+            655.58,
+            108.29,
+            748.46
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB.",
+          "sourceSha256": "30dd11773dae736caaaa2ba77ae8fac4e4c363a17ea7d101b2b96e4d66f9ec2c",
+          "paths": 49,
+          "glyphs": 0,
+          "gradients": 13
+        },
+        "comparedWith": "bc-canada-sunrise-reverse-2013",
+        "comparisonFrame": [
+          133,
+          186,
+          20.754,
+          38.02,
+          92.394,
+          101.66
+        ],
+        "notes": "The cover places white lettering under the mountains. The thirteen radial shadings in the sun use the original clipping contours.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB."
+      },
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=3",
+        "sourceLocator": "PDF page 3, Inside front cover, upper photo collage.",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "specimenDate": "2015",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "#ExploreBC photo collage",
+        "role": "historical",
+        "id": "explore-bc-photo-collage-2015-outlines",
+        "variantOf": "explore-bc-photo-collage-2015",
+        "file": "identity-recovered/northern-travel-guides/explore-bc-photo-collage-2015-outlines.svg",
+        "sha256": "dec378de7d74ae179da00428c410feb2ae24ecb4645124af362388a483f1c7cd",
+        "bytes": 62516,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 3,
+          "pdfBounds": [
+            2.3,
+            3.1,
+            573.7,
+            592.88
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "paths": 0,
+          "glyphs": 10,
+          "gradients": 0
+        },
+        "comparedWith": "explore-bc-photo-collage-2015",
+        "comparisonFrame": [
+          1144,
+          1180,
+          64.482,
+          512.318,
+          1005.092,
+          105.844
+        ],
+        "notes": "The ten white glyphs of #ExploreBC come from the embedded typeface on page 3. The original page shows the photo mosaic behind them.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      },
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=4",
+        "sourceLocator": "PDF page 4, Contents, contact block below the publication credits.",
+        "sourceFile": "Northern British Columbia Travel Guide 2013",
+        "specimenDate": "2013",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "HelloBC.com · contents-page lettering",
+        "role": "historical",
+        "id": "hellobc-guide-url-2013-outlines",
+        "variantOf": "hellobc-guide-url-2013",
+        "file": "identity-recovered/northern-travel-guides/hellobc-guide-url-2013-outlines.svg",
+        "sha256": "72596792827e614e91d538100ca0be88ff52abff94cc625dbff393081eb10bc5",
+        "bytes": 6110,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 4,
+          "pdfBounds": [
+            104,
+            681,
+            282,
+            701
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "30dd11773dae736caaaa2ba77ae8fac4e4c363a17ea7d101b2b96e4d66f9ec2c",
+          "paths": 0,
+          "glyphs": 15,
+          "gradients": 0
+        },
+        "comparedWith": "hellobc-guide-url-2013",
+        "comparisonFrame": [
+          356,
+          40,
+          -0.58,
+          -0.014,
+          352.966,
+          29.93
+        ],
+        "notes": "The reservation information sets www.HelloBC.com in heavy type. All fifteen letters and punctuation marks come from the guide’s embedded typeface.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      }
+    ],
+    "tourism-prince-george": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=17",
+        "sourceLocator": "PDF page 17, printed page 16, TourismPG.com advertisement at lower left.",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "specimenDate": "2012",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Tourism Prince George · moose and skyline",
+        "role": "historical",
+        "id": "tourism-prince-george-moose-guide-2012-outlines",
+        "variantOf": "tourism-prince-george-moose-guide-2012",
+        "file": "identity-recovered/northern-travel-guides/tourism-prince-george-moose-guide-2012-outlines.svg",
+        "sha256": "942b043210dff257cc5a22981c630873f1beb43ed078571d408025878f06716b",
+        "bytes": 52388,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction-with-converted-gradients",
+        "extraction": {
+          "pdfPage": 17,
+          "pdfBounds": [
+            89,
+            290,
+            221,
+            358
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB.",
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 35,
+          "glyphs": 0,
+          "gradients": 23
+        },
+        "comparedWith": "tourism-prince-george-moose-guide-2012",
+        "comparisonFrame": [
+          396,
+          189,
+          4.902,
+          7.575,
+          386.823,
+          178.599
+        ],
+        "notes": "The moose and skyline retain the original colour transitions. The name appears in brown above a thin green rule.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB."
+      },
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=17",
+        "sourceLocator": "PDF page 17, Tourism Prince George · reverse moose with geographic line.",
+        "sourceFile": "Northern British Columbia Travel Guide 2013",
+        "specimenDate": "2013",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Tourism Prince George · reverse moose with geographic line",
+        "role": "historical",
+        "id": "pg-moose-geographic-2013-outlines",
+        "variantOf": "pg-moose-geographic-2013",
+        "file": "identity-recovered/northern-travel-guides/pg-moose-geographic-2013-outlines.svg",
+        "sha256": "b551b37f4b23a15064902467fe6db2bf007b11a070e9aa2c3b31ab7f9f78c152",
+        "bytes": 54310,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction-with-converted-gradients",
+        "extraction": {
+          "pdfPage": 17,
+          "pdfBounds": [
+            28.8,
+            619.2,
+            218.88,
+            717.498
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB.",
+          "sourceSha256": "30dd11773dae736caaaa2ba77ae8fac4e4c363a17ea7d101b2b96e4d66f9ec2c",
+          "paths": 55,
+          "glyphs": 0,
+          "gradients": 11
+        },
+        "comparedWith": "pg-moose-geographic-2013",
+        "comparisonFrame": [
+          571,
+          296,
+          60.556,
+          11.82,
+          508.434,
+          275.772
+        ],
+        "notes": "The white moose, city name and script line sit above and below a green skyline. Eleven axial shadings supply its changing greens.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB."
+      },
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=17",
+        "sourceLocator": "PDF page 17, Get Out! · Tourism Prince George.",
+        "sourceFile": "Northern British Columbia Travel Guide 2013",
+        "specimenDate": "2013",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Get Out! · Tourism Prince George",
+        "role": "historical",
+        "id": "pg-get-out-2013-outlines",
+        "variantOf": "pg-get-out-2013",
+        "file": "identity-recovered/northern-travel-guides/pg-get-out-2013-outlines.svg",
+        "sha256": "3bf89ca3524243d02cde63870f66ac3244d561b6cfdc602698d6572ac7c4743f",
+        "bytes": 51818,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 17,
+          "pdfBounds": [
+            247,
+            515,
+            505,
+            633
+          ],
+          "method": "Extracted the PDF paths with MuPDF.",
+          "sourceSha256": "30dd11773dae736caaaa2ba77ae8fac4e4c363a17ea7d101b2b96e4d66f9ec2c",
+          "paths": 2,
+          "glyphs": 0,
+          "gradients": 0
+        },
+        "comparedWith": "pg-get-out-2013",
+        "comparisonFrame": [
+          967,
+          379,
+          93.101,
+          40.784,
+          749.022,
+          335.991
+        ],
+        "notes": "The guide uses two original paths for GET and Out! The photograph and soft shadow are visible in the page detail.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF."
+      }
+    ],
+    "via-rail": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=97",
+        "sourceLocator": "PDF page 97, VIA Rail · The Canadian.",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "specimenDate": "2015",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "VIA Rail · The Canadian",
+        "role": "historical",
+        "id": "via-rail-the-canadian-2015-outlines",
+        "variantOf": "via-rail-the-canadian-2015",
+        "file": "identity-recovered/northern-travel-guides/via-rail-the-canadian-2015-outlines.svg",
+        "sha256": "6cf77b91caa23f3ebb38908d74c01896b8b978b1b3a68d500c7fed8a8700b848",
+        "bytes": 2484,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 97,
+          "pdfBounds": [
+            55.872,
+            452.016,
+            520.704,
+            528.642
+          ],
+          "method": "Extracted the PDF paths with MuPDF.",
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "paths": 11,
+          "glyphs": 0,
+          "gradients": 0
+        },
+        "comparedWith": "via-rail-the-canadian-2015",
+        "comparisonFrame": [
+          1396,
+          230,
+          88.093,
+          53.352,
+          1215.936,
+          134.241
+        ],
+        "notes": "The eleven white letters come from the advertisement. THE runs down the left of CANADIAN. The page image shows them over a photograph.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF."
+      }
+    ],
+    "municipality-prince-george": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=17",
+        "sourceLocator": "PDF page 17, Prince George advertisement, top row, centre emblem.",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "specimenDate": "2015",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Prince George centennial · 1915–2015",
+        "role": "historical",
+        "id": "prince-george-centennial-2015-outlines",
+        "variantOf": "prince-george-centennial-2015",
+        "file": "identity-recovered/northern-travel-guides/prince-george-centennial-2015-outlines.svg",
+        "sha256": "aadc509cca41b076d86816e17a36c6522d37cc9b69d770c7afd3f9d5c24b2f3a",
+        "bytes": 36279,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction-with-converted-gradients",
+        "extraction": {
+          "pdfPage": 17,
+          "pdfBounds": [
+            107,
+            42,
+            196,
+            86
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB.",
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "paths": 46,
+          "glyphs": 0,
+          "gradients": 5
+        },
+        "comparedWith": "prince-george-centennial-2015",
+        "comparisonFrame": [
+          166,
+          86,
+          1.788,
+          2.78,
+          174.73,
+          79.78
+        ],
+        "notes": "The centennial 100, red ribbon and script are original outlines. The drawing includes the last few stars cut off by the earlier page crop.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Retained the PDF clips and gradient transforms, sampling the original colour functions in sRGB."
+      }
+    ],
+    "municipality-vanderhoof": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=46",
+        "sourceLocator": "PDF page 46, Vanderhoof · Riverside Park & Campground lettering.",
+        "sourceFile": "Northern British Columbia Travel Guide 2013",
+        "specimenDate": "2013",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Vanderhoof · Riverside Park & Campground lettering",
+        "role": "historical",
+        "id": "vanderhoof-riverside-2013-outlines",
+        "variantOf": "vanderhoof-riverside-2013",
+        "file": "identity-recovered/northern-travel-guides/vanderhoof-riverside-2013-outlines.svg",
+        "sha256": "401cc707cad5ef05e4da8f797eaaa6ad877577a7568b7a19ef20199c01e82519",
+        "bytes": 22341,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 46,
+          "pdfBounds": [
+            40.896,
+            530.964,
+            213.696,
+            578.952
+          ],
+          "method": "Extracted the PDF paths with MuPDF.",
+          "sourceSha256": "30dd11773dae736caaaa2ba77ae8fac4e4c363a17ea7d101b2b96e4d66f9ec2c",
+          "paths": 2,
+          "glyphs": 0,
+          "gradients": 0
+        },
+        "comparedWith": "vanderhoof-riverside-2013",
+        "comparisonFrame": [
+          520,
+          145,
+          19.45,
+          12.556,
+          463.68,
+          130.527
+        ],
+        "notes": "The two gold lines read Riverside Park & Campground. The neighbouring circular caption and photograph remain in the page image.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF."
+      }
+    ],
+    "municipality-hudson-s-hope": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=24",
+        "sourceLocator": "PDF page 24, Hudson’s Hope · Land of Dinosaurs & Dams.",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "specimenDate": "2012",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Hudson’s Hope · Land of Dinosaurs & Dams",
+        "role": "historical",
+        "id": "hudsons-hope-dinosaurs-dams-2012-outlines",
+        "variantOf": "hudsons-hope-dinosaurs-dams-2012",
+        "file": "identity-recovered/northern-travel-guides/hudsons-hope-dinosaurs-dams-2012-outlines.svg",
+        "sha256": "c08a044bc62968bb80dddb1876658607fcaf7ee90c6d4e710c3d2e05bda0b349",
+        "bytes": 22736,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 24,
+          "pdfBounds": [
+            37.44,
+            384.678,
+            379.008,
+            440.406
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 12,
+          "glyphs": 37,
+          "gradients": 0
+        },
+        "comparedWith": "hudsons-hope-dinosaurs-dams-2012",
+        "comparisonFrame": [
+          1026,
+          168,
+          76.937,
+          44.446,
+          905.316,
+          118.323
+        ],
+        "notes": "The name has an outlined edge and a second line reading LAND OF DINOSAURS & DAMS. The page image includes the photographic ground and shadow.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      }
+    ],
+    "tourism-smithers": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=55",
+        "sourceLocator": "PDF page 55, Smithers · uppercase guide spread masthead.",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "specimenDate": "2012",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Smithers · uppercase guide spread masthead",
+        "role": "historical",
+        "id": "smithers-spread-masthead-2012-outlines",
+        "variantOf": "smithers-spread-masthead-2012",
+        "file": "identity-recovered/northern-travel-guides/smithers-spread-masthead-2012-outlines.svg",
+        "sha256": "1f1b3d5e0a7f0a603589a1750d516482bb72e6135676e40bcb440e7cb1022541",
+        "bytes": 17962,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 55,
+          "pdfBounds": [
+            117,
+            9,
+            428,
+            58
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 0,
+          "glyphs": 66,
+          "gradients": 0
+        },
+        "comparedWith": "smithers-spread-masthead-2012",
+        "comparisonFrame": [
+          889,
+          154,
+          0,
+          0,
+          889,
+          154
+        ],
+        "notes": "The large orange SMITHERS and the two colours in the small running headline use the guide’s embedded typefaces. The crop cuts into the repeating headline at each end.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      }
+    ],
+    "stewart-cassiar-highway": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=64",
+        "sourceLocator": "PDF page 64, Stewart–Cassiar Highway · black name and map ad.",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "specimenDate": "2012",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Stewart–Cassiar Highway · black name and map ad",
+        "role": "historical",
+        "id": "stewart-cassiar-black-2012-outlines",
+        "variantOf": "stewart-cassiar-black-2012",
+        "file": "identity-recovered/northern-travel-guides/stewart-cassiar-black-2012-outlines.svg",
+        "sha256": "8a6c660737a1e7aa47cc1a95e58b846e11faf72b9f050d9ac0c2f00890fc20c0",
+        "bytes": 56134,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 64,
+          "pdfBounds": [
+            310,
+            395,
+            515,
+            480
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 0,
+          "glyphs": 43,
+          "gradients": 0
+        },
+        "comparedWith": "stewart-cassiar-black-2012",
+        "comparisonFrame": [
+          678,
+          317,
+          -19.15,
+          27.368,
+          607.32,
+          235.326
+        ],
+        "notes": "The two shadowed lines and Discover British Columbia’s come from the two embedded fonts. The full C in Cassiar is present in the original printing.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      }
+    ],
+    "municipality-fraser-lake": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=51",
+        "sourceLocator": "PDF page 51, Village of Fraser Lake · Your Recreation Destination.",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "specimenDate": "2015",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Village of Fraser Lake · Your Recreation Destination",
+        "role": "historical",
+        "id": "fraser-lake-recreation-2015-outlines",
+        "variantOf": "fraser-lake-recreation-2015",
+        "file": "identity-recovered/northern-travel-guides/fraser-lake-recreation-2015-outlines.svg",
+        "sha256": "9131b8bf5cf5211b9c2abfe6600ec68507bfc06fb34b4894f6d1bcc701762445",
+        "bytes": 47716,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 51,
+          "pdfBounds": [
+            297,
+            642,
+            531,
+            678
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "paths": 0,
+          "glyphs": 49,
+          "gradients": 0
+        },
+        "comparedWith": "fraser-lake-recreation-2015",
+        "comparisonFrame": [
+          755,
+          126,
+          18.305,
+          -4.52,
+          661.038,
+          99.726
+        ],
+        "notes": "Both lines of white type come from the guide. The photograph and its soft shadow stay in the page view.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      }
+    ],
+    "municipality-kitimat": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=72",
+        "sourceLocator": "PDF page 72, Kitimat · something for everyone.",
+        "sourceFile": "Northern British Columbia Travel Guide 2013",
+        "specimenDate": "2013",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Kitimat · something for everyone",
+        "role": "historical",
+        "id": "kitimat-tourism-something-for-everyone-2013-outlines",
+        "variantOf": "kitimat-tourism-something-for-everyone-2013",
+        "file": "identity-recovered/northern-travel-guides/kitimat-tourism-something-for-everyone-2013-outlines.svg",
+        "sha256": "a69a3ce6eeafcbd23ffb52513752e582056d4329f5754fa89cb6723314d050bc",
+        "bytes": 91894,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 72,
+          "pdfBounds": [
+            224,
+            600,
+            550,
+            700
+          ],
+          "method": "Extracted the PDF paths with MuPDF.",
+          "sourceSha256": "30dd11773dae736caaaa2ba77ae8fac4e4c363a17ea7d101b2b96e4d66f9ec2c",
+          "paths": 2,
+          "glyphs": 0,
+          "gradients": 0
+        },
+        "comparedWith": "kitimat-tourism-something-for-everyone-2013",
+        "comparisonFrame": [
+          967,
+          324,
+          -5.704,
+          -4.782,
+          970.401,
+          298.749
+        ],
+        "notes": "The white script, including the three leading dots, and yellow words for everyone are separate paths. The names of activities belong to the background.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF."
+      },
+      {
+        "id": "kitimat-pacific-inland-coast-2012-outlines",
+        "variantOf": "kitimat-pacific-inland-coast-2012",
+        "label": "Kitimat · Pacific Inland Coast",
+        "versionLabel": "Northern British Columbia Travel Guide 2012 · original outlines",
+        "file": "identity-recovered/municipality-kitimat/kitimat-pacific-inland-coast-2012-outlines.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "darkBackground": true,
+        "sourceGround": "dark",
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=71",
+        "sourceLocator": "Northern British Columbia Travel Guide 2012, PDF page 71, Kitimat visitor advertisement.",
+        "observedDate": "2026-12-27",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sha256": "42f17410e3893a938a059ed8feeb635f41ff506e3dac18a74059a200555bd8df",
+        "bytes": 115514,
+        "extraction": {
+          "procedure": "import_public_paths",
+          "pdfPage": 71,
+          "pdfBounds": [
+            222,
+            36,
+            563,
+            176
+          ],
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "paths": 0,
+          "glyphs": 27,
+          "method": "MuPDF preserved 0 paths and 27 outlined glyphs from the original PDF."
+        },
+        "notes": "The gold Kitimat title and lighter script are outlined in the page. Its shadows and three photographic panels remain visible in the full page detail.",
+        "fidelityNote": "MuPDF preserved 0 paths and 27 outlined glyphs from the original PDF.",
+        "comparedWith": "kitimat-pacific-inland-coast-2012-uncut",
+        "comparisonFrame": [
+          1020,
+          426,
+          17.382,
+          11.88,
+          988.869,
+          391.698
+        ],
+        "specimenDate": "2012"
+      },
+      {
+        "id": "kitimat-pacific-inland-coast-2012-uncut",
+        "label": "Kitimat · Pacific Inland Coast",
+        "file": "identity-recovered/northern-travel-guides/kitimat-pacific-inland-coast-2012-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=71",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "sourceLocator": "PDF page 71, Kitimat · Pacific Inland Coast.",
+        "specimenDate": "2012",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Kitimat · Pacific Inland Coast. The guide combines the native tagline with image-based display lettering.",
+        "extraction": {
+          "pdfPage": 71,
+          "pdfBounds": [
+            221,
+            36,
+            561,
+            178
+          ],
+          "width": 1020,
+          "height": 426,
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "40880af4c02c43fa729b100db97d29c0957dbc0305e7049634914d765d238210",
+        "variantOf": "kitimat-pacific-inland-coast-2012",
+        "versionLabel": "Full page detail",
+        "bytes": 376761
+      },
+      {
+        "id": "kitimat-white-flower-2012-uncut",
+        "label": "Kitimat · white stacked floral emblem",
+        "file": "identity-recovered/northern-travel-guides/kitimat-white-flower-2012-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=71",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "sourceLocator": "PDF page 71, Kitimat · white stacked floral emblem.",
+        "specimenDate": "2012",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Kitimat · white stacked floral emblem.",
+        "extraction": {
+          "pdfPage": 71,
+          "pdfBounds": [
+            28.3263,
+            664.5562,
+            82.3663,
+            723.8094
+          ],
+          "image": 2843,
+          "width": 91,
+          "height": 99,
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "method": "Extracted the indexed image at object 2843 and its soft mask at 2842. The page photograph is a separate object.",
+          "softMask": 2842
+        },
+        "sourceGround": "dark",
+        "fidelityNote": "Extracted the indexed image at object 2843 and its soft mask at 2842. The page photograph is a separate object.",
+        "sha256": "43dcd1c5234eedbe1ad7574d2b5b7b1c297b8ab2fe5facabcccd2f24063059c2",
+        "variantOf": "kitimat-white-flower-2012",
+        "versionLabel": "Original transparent emblem",
+        "bytes": 8847,
+        "darkBackground": true
+      }
+    ],
+    "terrace-riverboat-days": [
+      {
+        "id": "riverboat-days-2012-uncut",
+        "label": "Terrace Riverboat Days · 2012 badge",
+        "file": "identity-recovered/northern-travel-guides/riverboat-days-2012-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=68",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2012",
+        "sourceLocator": "PDF page 68, Terrace Riverboat Days · 2012 badge.",
+        "specimenDate": "2012",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Terrace Riverboat Days · 2012 badge.",
+        "extraction": {
+          "pdfPage": 68,
+          "pdfBounds": [
+            45,
+            243,
+            157,
+            369
+          ],
+          "width": 336,
+          "height": 378,
+          "sourceSha256": "a1772c62eae75597b570a938252e9459f739add27116d6b2698292e76e7e0fc6",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "sourceGround": "light",
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "d6f97b50b0ff5753f090f3ac8dcf3524e79fb7e278f1221d077132d00ee1cb5a",
+        "variantOf": "riverboat-days-2012",
+        "versionLabel": "Full page detail",
+        "bytes": 23676
+      },
+      {
+        "id": "riverboat-days-2013-uncut",
+        "label": "Terrace Riverboat Days · 2013 badge",
+        "file": "identity-recovered/northern-travel-guides/riverboat-days-2013-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=68",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2013",
+        "sourceLocator": "PDF page 68, Terrace Riverboat Days · 2013 badge.",
+        "specimenDate": "2013",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Terrace Riverboat Days · 2013 badge.",
+        "extraction": {
+          "pdfPage": 68,
+          "pdfBounds": [
+            38,
+            246,
+            150,
+            372
+          ],
+          "width": 336,
+          "height": 378,
+          "sourceSha256": "30dd11773dae736caaaa2ba77ae8fac4e4c363a17ea7d101b2b96e4d66f9ec2c",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "sourceGround": "light",
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "49535d631384d84e9f1f37114b17029d6a867b44f29b4e6b506c26500a4ec564",
+        "variantOf": "riverboat-days-2013",
+        "versionLabel": "Full page detail",
+        "bytes": 27172
+      },
+      {
+        "id": "riverboat-days-2015-uncut",
+        "label": "Terrace Riverboat Days · 2015 badge",
+        "file": "identity-recovered/northern-travel-guides/riverboat-days-2015-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=68",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "sourceLocator": "PDF page 68, Terrace Riverboat Days · 2015 badge.",
+        "specimenDate": "2015",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Terrace Riverboat Days · 2015 badge.",
+        "extraction": {
+          "pdfPage": 68,
+          "pdfBounds": [
+            17,
+            372,
+            145,
+            517
+          ],
+          "width": 384,
+          "height": 435,
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "sourceGround": "light",
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "a0ea232ce108a86376523bde39baf8a1033e314edeafa2a35a581e80d8622e9f",
+        "variantOf": "riverboat-days-2015",
+        "versionLabel": "Full page detail",
+        "bytes": 156007
+      }
+    ],
+    "chetwynd-chainsaw-carving": [
+      {
+        "id": "chetwynd-carving-11th-2015-uncut",
+        "label": "International Chainsaw Carving Championship · 11th annual",
+        "file": "identity-recovered/northern-travel-guides/chetwynd-carving-11th-2015-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=23",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "sourceLocator": "PDF page 23, International Chainsaw Carving Championship · 11th annual.",
+        "specimenDate": "2015",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "International Chainsaw Carving Championship · 11th annual.",
+        "extraction": {
+          "pdfPage": 23,
+          "pdfBounds": [
+            14,
+            377,
+            457,
+            434
+          ],
+          "width": 1329,
+          "height": 171,
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "sourceGround": "light",
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "58a6154c6f7e64f8af78bd18e98e21930f4e8ddc1d4c8428c9b2ab6dbacf6d90",
+        "variantOf": "chetwynd-carving-11th-2015",
+        "versionLabel": "Full page detail",
+        "bytes": 37151
+      }
+    ],
+    "regional-district-bulkley-nechako": [
+      {
+        "id": "bulkley-nechako-seal-2015-uncut",
+        "label": "Regional District of Bulkley-Nechako · circular seal",
+        "file": "identity-recovered/northern-travel-guides/bulkley-nechako-seal-2015-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=52",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "sourceLocator": "PDF page 52, Regional District of Bulkley-Nechako · circular seal.",
+        "specimenDate": "2015",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Regional District of Bulkley-Nechako · circular seal. The guide and the regional district’s 2013 annual report both contain image-based seal details. Seek the district’s original seal artwork.",
+        "extraction": {
+          "pdfPage": 52,
+          "pdfBounds": [
+            455,
+            659,
+            529,
+            732
+          ],
+          "width": 222,
+          "height": 219,
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "26d01badd993d19cfddea6625d0cb51ba7328f601b38a2889f3fd2b0c9d79a39",
+        "variantOf": "bulkley-nechako-seal-2015",
+        "versionLabel": "Full page detail",
+        "bytes": 44020
+      }
+    ],
+    "cariboo-chilcotin-coast-tourism": [
+      {
+        "id": "cccta-mountains-2018",
+        "variantOf": "cccta-mountains",
+        "label": "Mountains and river with stacked name",
+        "versionLabel": "Impacts of 2017 Wildfires on Cariboo Chilcotin Coast Tourism Businesses",
+        "file": "identity-recovered/cariboo-chilcotin-coast-tourism/cccta-mountains-2018.jpeg",
+        "format": "jpeg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Cariboo Chilcotin Coast Tourism Association",
+        "sourceUrl": "https://industry.landwithoutlimits.com/resources/uploads/2018/03/CCCTA-Wildfire-Impacts-Report-FINAL-6-March.pdf",
+        "sourcePage": "https://industry.landwithoutlimits.com/resources/uploads/2018/03/CCCTA-Wildfire-Impacts-Report-FINAL-6-March.pdf#page=1",
+        "sourceLocator": "Impacts of 2017 Wildfires on Cariboo Chilcotin Coast Tourism Businesses, PDF page 1, image 13",
+        "observedDate": "2026-12-27",
+        "width": 231,
+        "height": 207,
+        "bytes": 8381,
+        "sha256": "00b96436bdf84c99aefdddb9f7f2fd1adf8bee02b3219d951fc7347a9ac0ab9c",
+        "evidenceType": "embedded-pdf-image",
+        "fidelityNote": "Extracted the original embedded JPEG without resampling.",
+        "specimenDate": "2018",
+        "extraction": {
+          "pdfPage": 1,
+          "imageObject": 13,
+          "method": "Extracted the original embedded JPEG without resampling.",
+          "sourceSha256": "34742754e8f6cad9e2fa6e2e70ba087cf52a5649fbbc543f01b998dd027a5f3c"
+        }
+      },
+      {
+        "id": "cccta-mountains-2020",
+        "variantOf": "cccta-mountains",
+        "label": "Mountains and river with stacked name",
+        "versionLabel": "2019–20 Annual Service Report",
+        "file": "identity-recovered/cariboo-chilcotin-coast-tourism/cccta-mountains-2020.jpeg",
+        "format": "jpeg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Cariboo Chilcotin Coast Tourism Association",
+        "sourceUrl": "https://industry.landwithoutlimits.com/resources/uploads/2020/11/Annual-Service-Report-2019-2020.pdf",
+        "sourcePage": "https://industry.landwithoutlimits.com/resources/uploads/2020/11/Annual-Service-Report-2019-2020.pdf#page=46",
+        "sourceLocator": "2019–20 Annual Service Report, PDF page 46, image 159",
+        "observedDate": "2026-12-27",
+        "width": 492,
+        "height": 404,
+        "bytes": 58516,
+        "sha256": "fe4ad60e358b65c288c700eb17bc48d32b69dcd8e316477c9aa35fd5bd3c7888",
+        "evidenceType": "embedded-pdf-image",
+        "fidelityNote": "Extracted the original embedded JPEG without resampling.",
+        "specimenDate": "2020",
+        "extraction": {
+          "pdfPage": 46,
+          "imageObject": 159,
+          "method": "Extracted the original embedded JPEG without resampling.",
+          "sourceSha256": "3be29e77b9eb57b1bfce2fbd25946aa66d3673e8e9be9496f671a63c079c4141"
+        }
+      },
+      {
+        "id": "cccta-mountains-2021",
+        "variantOf": "cccta-mountains",
+        "label": "Mountains and river with stacked name",
+        "versionLabel": "2020–21 Annual Service Report",
+        "file": "identity-recovered/cariboo-chilcotin-coast-tourism/cccta-mountains-2021.jpeg",
+        "format": "jpeg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Cariboo Chilcotin Coast Tourism Association",
+        "sourceUrl": "https://industry.landwithoutlimits.com/resources/uploads/2021/11/Annual-Service-Report-2020-2021.pdf",
+        "sourcePage": "https://industry.landwithoutlimits.com/resources/uploads/2021/11/Annual-Service-Report-2020-2021.pdf#page=51",
+        "sourceLocator": "2020–21 Annual Service Report, PDF page 51, image 1554",
+        "observedDate": "2026-12-27",
+        "width": 492,
+        "height": 404,
+        "bytes": 31148,
+        "sha256": "8f4843c501f4bc5a17e9699dbf953a78b0d69e4e8410f865216a0e7415d78ffc",
+        "evidenceType": "embedded-pdf-image",
+        "fidelityNote": "Extracted the original embedded JPEG without resampling.",
+        "specimenDate": "2021",
+        "extraction": {
+          "pdfPage": 51,
+          "imageObject": 1554,
+          "method": "Extracted the original embedded JPEG without resampling.",
+          "sourceSha256": "18f0cfe1336fc78b0c488548c63b10783012a4713fcb0d828f34a80f8f651009"
+        }
+      }
+    ],
+    "paddle-bc": [
+      {
+        "id": "paddle-bc-website-patch",
+        "variantOf": "paddle-bc-round-patch-2024",
+        "label": "Round Paddle BC patch",
+        "versionLabel": "Website · original PNG",
+        "file": "identity-recovered/paddle-bc/paddle-bc-website-patch.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Paddle BC",
+        "sourceUrl": "https://paddlebc.ca/wp-content/uploads/2026/02/paddle-bc-patch-logo.f5ea2c.png",
+        "sourcePage": "https://paddlebc.ca/",
+        "sourceLocator": "Paddle BC media library, attachment 2422. The unscaled patch, 340 by 344 pixels.",
+        "observedDate": "2026-12-27",
+        "width": 340,
+        "height": 344,
+        "bytes": 6382,
+        "sha256": "fbb51b74684e4ea13567169d29eaeb054bd32b6369011ca97b2a2eac2540d2b4",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The paddles, trees and lettering match the patch printed on page 7. The palette differs slightly at the edges.",
+        "specimenDate": "2026-02-20"
+      }
+    ],
+    "visit-terrace": [
+      {
+        "id": "visit-terrace-2015-uncut",
+        "label": "Visit Terrace · script and bold lettering",
+        "file": "identity-recovered/northern-travel-guides/visit-terrace-2015-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "sha256": "6a9b3f7c4ec34ec5b8d6021fb7ab1a0f6aff341eec64cc75e230056221eae0a5",
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=66",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "sourceLocator": "PDF page 66, Visit Terrace advertisement, upper right.",
+        "specimenDate": "2015",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "evidenceType": "printed-source-crop",
+        "notes": "The later advertisement presents Visit in script and Terrace in bold white lettering over a photograph. A standalone source master remains open.",
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "extraction": {
+          "pdfPage": 66,
+          "pdfBounds": [
+            302,
+            63,
+            565,
+            182
+          ],
+          "width": 789,
+          "height": 357,
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "variantOf": "visit-terrace-2015",
+        "versionLabel": "Full page detail",
+        "bytes": 453038
+      }
+    ],
+    "fort-nelson-heritage-museum": [
+      {
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=40",
+        "sourceLocator": "PDF page 40, Fort Nelson Heritage Museum · advertisement.",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "specimenDate": "2015",
+        "publisher": "Northern British Columbia Tourism Association",
+        "label": "Fort Nelson Heritage Museum · advertisement",
+        "role": "historical",
+        "id": "fort-nelson-heritage-museum-2015-outlines",
+        "variantOf": "fort-nelson-heritage-museum-2015",
+        "file": "identity-recovered/northern-travel-guides/fort-nelson-heritage-museum-2015-outlines.svg",
+        "sha256": "50d96b58f443a9627ea7ccda6337c9c68b59b7bd63007c324636b8c4dd1e11a4",
+        "bytes": 13347,
+        "versionLabel": "Guide · original outlines",
+        "format": "svg",
+        "observedDate": "2026-12-27",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "pdfPage": 40,
+          "pdfBounds": [
+            43,
+            640,
+            185,
+            661
+          ],
+          "method": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines.",
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "paths": 0,
+          "glyphs": 27,
+          "gradients": 0
+        },
+        "comparedWith": "fort-nelson-heritage-museum-2015",
+        "comparisonFrame": [
+          775,
+          361,
+          60.238,
+          42.123,
+          385.284,
+          50.274
+        ],
+        "notes": "The museum name comes from the embedded typeface. The advertisement shows the lettering against vehicles and trees.",
+        "fidelityNote": "Extracted the PDF paths with MuPDF. Converted the embedded lettering to outlines."
+      }
+    ],
+    "alaska-highway": [
+      {
+        "id": "alaska-highway-gateway-dawson-2026",
+        "variantOf": "alaska-highway-gateway-sign-photo-2013",
+        "label": "Alaska Highway gateway sign",
+        "versionLabel": "Full sign · 2026 guide",
+        "file": "identity-recovered/alaska-highway/alaska-highway-gateway-dawson-2026.jpeg",
+        "format": "jpeg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Tourism Dawson Creek",
+        "sourceUrl": "https://www.tourismdawsoncreek.com/media/0d0p5dsi/2026-dc-visitor-guide.pdf",
+        "sourcePage": "https://www.tourismdawsoncreek.com/media/0d0p5dsi/2026-dc-visitor-guide.pdf#page=5",
+        "sourceLocator": "Dawson Creek Visitor & Relocation Guide 2026, PDF page 5, image 150, opposite the street signs at 8 Street and Alaska Avenue.",
+        "observedDate": "2026-12-27",
+        "width": 1676,
+        "height": 1157,
+        "bytes": 182273,
+        "sha256": "3c6f2802800c2645802cd50d8016d9ff296cfddb4a30d08b10efad25508cdd4e",
+        "evidenceType": "published-photograph",
+        "fidelityNote": "Extracted the original JPEG with MuPDF. This view confirms all four lines and both ends of the wide arch.",
+        "specimenDate": "2026",
+        "extraction": {
+          "pdfPage": 5,
+          "image": 150,
+          "sourceSha256": "070c79f0f244fd9f60695d8827c27a4fbedf952856935292807d0b6588a2bca8",
+          "method": "Extracted the original JPEG from the 2026 guide."
+        }
+      }
+    ],
+    "alaska-highway-house": [
+      {
+        "id": "alaska-highway-house-blue-2015-uncut",
+        "label": "Alaska Highway House · blue museum signature",
+        "file": "identity-recovered/northern-travel-guides/alaska-highway-house-blue-2015-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=31",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "sourceLocator": "PDF page 31, Alaska Highway House · blue museum signature.",
+        "specimenDate": "2015",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Alaska Highway House · blue museum signature.",
+        "extraction": {
+          "pdfPage": 31,
+          "pdfBounds": [
+            213.5602,
+            249.3447,
+            269.78,
+            379.3998
+          ],
+          "image": 1177,
+          "width": 133,
+          "height": 308,
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "method": "Converted the entire CMYK image at object 1177 to sRGB with MuPDF. The complete star and border are visible here."
+        },
+        "sourceGround": "light",
+        "fidelityNote": "Converted the entire CMYK image at object 1177 to sRGB with MuPDF. The complete star and border are visible here.",
+        "sha256": "ee1b61aa049190c224f86eb8cd5a8c7b56374e36c94b22fbe0be6d2224f06e43",
+        "variantOf": "alaska-highway-house-blue-2015",
+        "versionLabel": "Complete blue signature",
+        "bytes": 65328
+      }
+    ],
+    "legislative-library-bc": [
+      {
+        "id": "legislative-library-report-2011",
+        "variantOf": "legislative-library-entrance",
+        "label": "Legislative Library entrance linocut",
+        "versionLabel": "2011 annual report",
+        "file": "identity-recovered/legislative-library-bc/legislative-library-report-2011.jpeg",
+        "format": "jpeg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Legislative Library of British Columbia",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/f3283006-0a31-4dff-ac05-ebfe47f60762/content",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/272759",
+        "sourceLocator": "2011 annual report, PDF page 2, image 14",
+        "observedDate": "2026-12-27",
+        "width": 452,
+        "height": 734,
+        "bytes": 79006,
+        "sha256": "0c092e5a786cc4293309e3049df52b96b6312c80165707c7fb0597e49d86e3b4",
+        "evidenceType": "official-publication",
+        "fidelityNote": "The cover preserves the whole block, including the steps, figures and monogram. The JPEG is the original image stream from the annual report.",
+        "sourceDate": "2012-06-15"
+      },
+      {
+        "id": "legislative-library-report-1986",
+        "variantOf": "legislative-library-entrance",
+        "label": "Legislative Library entrance linocut",
+        "versionLabel": "1986 annual report detail",
+        "file": "identity-recovered/legislative-library-bc/legislative-library-report-1986.jpeg",
+        "format": "jpeg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Legislative Library of British Columbia",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7e0e7467-ae42-4a54-970f-1db75f9bd312/content",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/272773",
+        "sourceLocator": "1986 annual report detail, PDF page 2, image 195",
+        "observedDate": "2026-12-27",
+        "width": 488,
+        "height": 720,
+        "bytes": 67872,
+        "sha256": "8229ff23fc7232f26d1500f524459594bdb00d10828d865464180dc60f87324f",
+        "evidenceType": "official-publication",
+        "fidelityNote": "This brown impression is one of the cover scan’s image tiles. It shows the sky, windows, inscription and arch. The figures and bottom edge fall outside the tile.",
+        "sourceDate": "1987-05-07"
+      },
+      {
+        "id": "legislative-library-guide-2009",
+        "variantOf": "legislative-library-entrance",
+        "label": "Legislative Library entrance linocut",
+        "versionLabel": "Newspaper holdings guide",
+        "file": "identity-recovered/legislative-library-bc/legislative-library-guide-2009.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Legislative Library of British Columbia",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/c28ab385-e90d-4f52-bd15-d268fa2e258a/content",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/334131",
+        "sourceLocator": "Newspaper holdings guide, PDF page 2, image 174",
+        "observedDate": "2026-12-27",
+        "width": 188,
+        "height": 281,
+        "bytes": 38115,
+        "sha256": "1e34616a46446d56be1464ae7d05c9b82501c97731fae754ea9a44741bcd65e5",
+        "evidenceType": "official-publication",
+        "fidelityNote": "The guide cover includes a small reproduction of the block. The embedded image was extracted at its published pixel dimensions.",
+        "sourceDate": "2009-07"
+      }
+    ],
+    "regional-district-fraser-fort-george": [
+      {
+        "id": "rdffg-plan-2019-horizontal",
+        "variantOf": "rd-fraser-fort-george-website",
+        "label": "Regional District of Fraser-Fort George · Horizontal mountain signature",
+        "versionLabel": "Strategic Priorities 2019–2023 · original outlines",
+        "file": "identity-recovered/regional-district-fraser-fort-george/rdffg-plan-2019-horizontal.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "darkBackground": false,
+        "sourceGround": "light",
+        "publisher": "Regional District of Fraser-Fort George",
+        "sourceFile": "Strategic Priorities 2019–2023",
+        "sourceUrl": "https://www.rdffg.ca/media/file/strategic-priorities-2019-2023",
+        "sourcePage": "https://www.rdffg.ca/media/file/strategic-priorities-2019-2023#page=1",
+        "sourceLocator": "Strategic Priorities 2019–2023, PDF page 1, upper right.",
+        "observedDate": "2026-12-27",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sha256": "6c0396eeff634c670db4095465f6ae0a947781d6a543d7c3376447850417628f",
+        "bytes": 10941,
+        "extraction": {
+          "procedure": "import_public_paths",
+          "pdfPage": 1,
+          "pdfBounds": [
+            530,
+            40,
+            760,
+            90
+          ],
+          "sourceSha256": "c6a64eb64887f82e03ce4af3cea04283d98a6c39c2c06b3c058f6d214ebba9f8",
+          "paths": 39,
+          "glyphs": 0,
+          "method": "MuPDF preserved 39 paths from the original PDF."
+        },
+        "notes": "The blue and green mountain and both lines of black lettering match the district website.",
+        "fidelityNote": "MuPDF preserved 39 paths from the original PDF.",
+        "comparedWith": "rd-fraser-fort-george-website",
+        "comparisonFrame": [
+          360,
+          70,
+          -0.085,
+          0.03,
+          360.181,
+          69.097
+        ],
+        "specimenDate": "2019"
+      }
+    ],
+    "regional-district-north-okanagan": [
+      {
+        "id": "rdno-budget-wordmark-2026",
+        "variantOf": "rd-north-okanagan-website",
+        "label": "Regional District of North Okanagan · Four-panel landscape with slogan",
+        "versionLabel": "Budget presentation · One Region, One Future",
+        "file": "identity-recovered/regional-district-north-okanagan/rdno-budget-wordmark-2026.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Regional District of North Okanagan",
+        "sourceUrl": "https://www.rdno.ca/sites/default/files/2026-03/260225_PPT_CoW_2026_Consolidated%20Budget%20Presentation.pdf",
+        "sourcePage": "https://www.rdno.ca/sites/default/files/2026-03/260225_PPT_CoW_2026_Consolidated%20Budget%20Presentation.pdf#page=1",
+        "sourceLocator": "2026 Consolidated Budget Presentation, PDF page 1, image 8458 and opacity mask 8508",
+        "observedDate": "2026-12-27",
+        "width": 1024,
+        "height": 280,
+        "bytes": 52246,
+        "sha256": "af3d6c72ce5a7b97809daf12c7870e512103afd874f35fd20f97e3e1afca6979",
+        "evidenceType": "embedded-pdf-image",
+        "fidelityNote": "The four panels and both lines of lettering match the website mark. The budget presentation also has the line “One Region, One Future”. The image and its original opacity mask are combined at native resolution.",
+        "sourceDate": "2026",
+        "specimenDate": "2026"
+      }
+    ],
+    "municipality-stewart": [
+      {
+        "id": "stewart-tourism-script-2015-uncut",
+        "label": "Stewart British Columbia · tourism script",
+        "file": "identity-recovered/northern-travel-guides/stewart-tourism-script-2015-uncut.png",
+        "format": "png",
+        "isVector": false,
+        "publisher": "Northern British Columbia Tourism Association",
+        "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=62",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+        "sourceFile": "Northern British Columbia Travel Guide 2015",
+        "sourceLocator": "PDF page 62, Stewart British Columbia · tourism script.",
+        "specimenDate": "2015",
+        "observedDate": "2026-12-27",
+        "role": "historical",
+        "reconstruction": false,
+        "evidenceType": "printed-source-crop",
+        "notes": "Stewart British Columbia · tourism script.",
+        "extraction": {
+          "pdfPage": 62,
+          "pdfBounds": [
+            302,
+            517,
+            472,
+            584
+          ],
+          "width": 510,
+          "height": 201,
+          "sourceSha256": "d46709e779fc4b0689e7745c3abd91257e1ca07d9c90c525da36344aeedd9138",
+          "method": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop."
+        },
+        "sourceGround": "dark",
+        "alsoSeen": [
+          {
+            "date": "2012",
+            "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=62",
+            "label": "Northern British Columbia Travel Guide 2012, PDF page 62"
+          },
+          {
+            "date": "2013",
+            "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=62",
+            "label": "Northern British Columbia Travel Guide 2013, PDF page 62"
+          }
+        ],
+        "fidelityNote": "Rendered the full design from the same PDF page at 216 dpi, including the edges outside the first crop.",
+        "sha256": "a4f5ddd1d07ea5bc90818b5633e63f12a1c195ad6f306ec9986bb18b5b0228e8",
+        "variantOf": "stewart-tourism-script-2015",
+        "versionLabel": "Full page detail",
+        "bytes": 161340
+      }
+    ],
+    "electoral-boundaries-commission": [
+      {
+        "id": "electoral-boundaries-2015-compass-outlines",
+        "variantOf": "historical-source-electoral-boundaries-2015-compass",
+        "label": "Electoral Boundaries Commission: Black and blue compass lockup",
+        "versionLabel": "Original outlines · no shadow",
+        "file": "identity-recovered/electoral-boundaries-commission/electoral-boundaries-2015-compass-outlines.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "darkBackground": false,
+        "sourceGround": "light",
+        "publisher": "Electoral Boundaries Commission",
+        "sourceFile": "Preliminary Report 2015",
+        "sourceUrl": "https://elections.bc.ca/docs/rpt/BC-EBC_Preliminary_Report-March_26%2C_2015.pdf",
+        "sourcePage": "https://elections.bc.ca/docs/rpt/BC-EBC_Preliminary_Report-March_26%2C_2015.pdf#page=154",
+        "sourceLocator": "Preliminary Report 2015, PDF page 154, back cover, lower right.",
+        "observedDate": "2026-12-27",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sha256": "2911049a339ebbfd5e3b106c5b6b59306c80b56d9354ea788f4a16c04d3eacac",
+        "bytes": 14736,
+        "extraction": {
+          "procedure": "import_public_paths",
+          "pdfPage": 154,
+          "pdfBounds": [
+            320,
+            665,
+            500,
+            753
+          ],
+          "sourceSha256": "7ace95f3ce809f903397fec2e05bb5e2f97ef522f8815b93a5749af188da6ee6",
+          "paths": 50,
+          "glyphs": 0,
+          "method": "MuPDF preserved 50 paths from the original PDF."
+        },
+        "notes": "The compass forms the A in BOUNDARIES. The separate shadow has a bitmap fill and is omitted from these original ink outlines. The reconstruction includes the shadow.",
+        "fidelityNote": "MuPDF preserved 50 paths from the original PDF.",
+        "comparedWith": "historical-source-electoral-boundaries-2015-compass",
+        "comparisonFrame": [
+          664,
+          316,
+          14.16,
+          23.424,
+          636.544,
+          281.932
+        ],
+        "sourceDate": "2015-03-26",
+        "specimenDate": "2015-03-26"
+      },
+      {
+        "id": "electoral-boundaries-map-2007-letter",
+        "variantOf": "historical-source-electoral-boundaries-2008-province-map",
+        "label": "British Columbia Electoral Boundaries Commission · Puzzle map",
+        "versionLabel": "2007 · colour letterhead",
+        "file": "identity-recovered/electoral-boundaries-commission/electoral-boundaries-map-2007-letter.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "darkBackground": false,
+        "sourceGround": "light",
+        "publisher": "British Columbia Electoral Boundaries Commission",
+        "sourceFile": "Preliminary Report",
+        "sourceUrl": "https://elections.bc.ca/docs/rpt/BCEBC-Prelim/TableOfContents.pdf",
+        "sourcePage": "https://elections.bc.ca/docs/rpt/BCEBC-Prelim/TableOfContents.pdf#page=3",
+        "sourceLocator": "Preliminary Report, PDF page 3, letter to the Speaker of the Legislative Assembly, upper left.",
+        "observedDate": "2026-12-27",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sha256": "48321e786d684365223d7ca66eafd2657e3f742f17af34df675f8d84002e813b",
+        "bytes": 55504,
+        "extraction": {
+          "procedure": "import_public_paths",
+          "pdfPage": 3,
+          "pdfBounds": [
+            81.3,
+            26.21,
+            295.58,
+            85.29
+          ],
+          "sourceSha256": "10c3a0449e530b07bde44c40715b5487d344101a331e080b1a2b7fbe4ba7e5be",
+          "paths": 49,
+          "glyphs": 0,
+          "method": "MuPDF preserved 49 paths from the original PDF."
+        },
+        "notes": "The commission’s letter of 15 August 2007 prints the puzzle map in blue with green lettering.",
+        "fidelityNote": "MuPDF preserved 49 paths from the original PDF.",
+        "sourceDate": "2007-08-15",
+        "specimenDate": "2007-08-15",
+        "role": "historical"
+      },
+      {
+        "id": "electoral-boundaries-map-2008-letter",
+        "variantOf": "historical-source-electoral-boundaries-2008-province-map",
+        "label": "British Columbia Electoral Boundaries Commission · Puzzle map",
+        "versionLabel": "2008 · black letterhead",
+        "file": "identity-recovered/electoral-boundaries-commission/electoral-boundaries-map-2008-letter.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "darkBackground": false,
+        "sourceGround": "light",
+        "publisher": "British Columbia Electoral Boundaries Commission",
+        "sourceFile": "Amendments to the Preliminary Report",
+        "sourceUrl": "https://elections.bc.ca/docs/rpt/BCEBC-Amendments/Part-1-2.pdf",
+        "sourcePage": "https://elections.bc.ca/docs/rpt/BCEBC-Amendments/Part-1-2.pdf#page=3",
+        "sourceLocator": "Amendments to the Preliminary Report, PDF page 3, letter to the Speaker of the Legislative Assembly, upper left.",
+        "observedDate": "2026-12-27",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sha256": "70345fc2212d73d0182c7f4f42133bf8006669754080e9c32bb93b7ff6b36b2f",
+        "bytes": 55506,
+        "extraction": {
+          "procedure": "import_public_paths",
+          "pdfPage": 3,
+          "pdfBounds": [
+            81.3,
+            26.21,
+            295.58,
+            85.29
+          ],
+          "sourceSha256": "bb10ea8449190411eafb3c2403057a9ebe16b9083341a75f1d9561c79a7b3660",
+          "paths": 49,
+          "glyphs": 0,
+          "method": "MuPDF preserved 49 paths from the original PDF."
+        },
+        "notes": "The commission’s letter of 14 February 2008 prints the same interlocking puzzle map and name in black.",
+        "fidelityNote": "MuPDF preserved 49 paths from the original PDF.",
+        "sourceDate": "2008-02-14",
+        "specimenDate": "2008-02-14",
+        "role": "historical"
+      },
+      {
+        "id": "electoral-boundaries-map-2007-white",
+        "variantOf": "historical-source-electoral-boundaries-2008-province-map",
+        "label": "British Columbia Electoral Boundaries Commission · Puzzle map",
+        "versionLabel": "2007 · white on blue",
+        "file": "identity-recovered/electoral-boundaries-commission/electoral-boundaries-map-2007-white.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "darkBackground": true,
+        "sourceGround": "dark",
+        "publisher": "British Columbia Electoral Boundaries Commission",
+        "sourceFile": "Preliminary Report",
+        "sourceUrl": "https://elections.bc.ca/docs/rpt/BCEBC-Prelim/ReportCover.pdf",
+        "sourcePage": "https://elections.bc.ca/docs/rpt/BCEBC-Prelim/ReportCover.pdf#page=2",
+        "sourceLocator": "Preliminary Report, PDF page 2, white signature on blue above the postal address.",
+        "observedDate": "2026-12-27",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sha256": "36949b241e73d39a88c37cb20dd23ebf36c8ff3341c61869b1c21a2860df5aa8",
+        "bytes": 50641,
+        "extraction": {
+          "procedure": "import_public_paths",
+          "pdfPage": 2,
+          "pdfBounds": [
+            227.02,
+            297.17,
+            456.93,
+            360.62
+          ],
+          "sourceSha256": "e4e993edcc6c18cec24976dc736e4e9f00acc5726ec29581e57895185f17baeb",
+          "paths": 49,
+          "glyphs": 0,
+          "method": "MuPDF preserved 49 paths from the original PDF."
+        },
+        "notes": "The white artwork from the 2007 report matches the white map and both lines of lettering printed on green in 2008. The commission also printed the design in black and in blue and green.",
+        "fidelityNote": "MuPDF preserved 49 paths from the original PDF.",
+        "comparedWith": "historical-source-electoral-boundaries-2008-province-map",
+        "comparisonFrame": [
+          235,
+          65,
+          4.1441,
+          2.7143,
+          226.57,
+          59.8
+        ],
+        "sourceDate": "2007-08-15",
+        "specimenDate": "2007-08-15",
+        "role": "historical"
+      }
+    ],
+    "municipality-tumbler-ridge": [
+      {
+        "id": "tumbler-ridge-monogram-district-logo",
+        "variantOf": "source-recovered-municipal-tumbler-ridge-website-logo",
+        "label": "Tumbler Ridge · Municipal monogram",
+        "versionLabel": "District logo page",
+        "file": "identity-recovered/municipality-tumbler-ridge/tumbler-ridge-monogram-district-logo.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "District of Tumbler Ridge",
+        "sourceUrl": "https://tumblerridgedist.municipalwebsites.ca/UploadFiles/Public/0ba32d32a58a80ac71ff4aa23419f60e1028bb4a.png",
+        "sourcePage": "https://www.districtoftumblerridge.ca/p/-coat-of-arms-district-logo",
+        "sourceLocator": "Coat of Arms & District Logo, under Municipal Logo. The district dates the design to 2004.",
+        "observedDate": "2026-12-27",
+        "width": 3238,
+        "height": 2454,
+        "bytes": 173772,
+        "sha256": "cff4d02f1738584bdc00cb35a0edcd0815366a96e14621ff06800229008dc240",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The district’s larger image leaves out the white border around the website version. It preserves the stepped blue shading, the comma after RIDGE and the fine lettering.",
+        "notes": "The district records adoption in 2004. It describes the blue cascading R as a reference to local water and the black hill and diamond as a reference to coal and the mountains."
+      }
+    ],
+    "municipality-port-hardy": [
+      {
+        "id": "district-of-port-hardy-crest",
+        "label": "District of Port Hardy · Crest",
+        "versionLabel": "District website",
+        "file": "identity-recovered/municipality-port-hardy/district-of-port-hardy-crest.jpg",
+        "format": "jpg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "District of Port Hardy",
+        "sourceUrl": "https://porthardy.ca/wp-content/uploads/2026/10/District-of-Port-Hardy-Crest-Logo.jpg",
+        "sourcePage": "https://porthardy.ca/",
+        "sourceLocator": "District website, District of Port Hardy Crest Logo. The district’s earlier upload has the same bytes.",
+        "observedDate": "2026-12-27",
+        "width": 509,
+        "height": 441,
+        "bytes": 118547,
+        "sha256": "1785947f132e9284ce0fbc2643e1194f45b82d65f70c9404ea4ced614314233f",
+        "evidenceType": "official-published-website-image",
+        "fidelityNote": "The municipality supplies a 509 × 441 CMYK JPEG. The two district uploads have the same checksum.",
+        "designLabel": "District of Port Hardy · Crest",
+        "notes": "Seven trees and a fish flank a chevron carrying two tools. The ribbon reads PER-MARE-PER-TERRAS.",
+        "dateNote": "The district also holds this file in its 2017 media archive. The upload date does not date the design.",
+        "alsoSeen": [
+          {
+            "label": "District media archive",
+            "source": "https://porthardy.ca/wp-content/uploads/2017/03/District-of-Port-Hardy-Crest-Logo.jpg"
+          }
+        ]
+      }
+    ],
+    "bc-cannabis-wholesale": [
+      {
+        "id": "bc-cannabis-wholesale-guide-web-margins",
+        "variantOf": "source-expanded-bc-cannabis-wholesale-website-logo",
+        "label": "BC Cannabis Wholesale · Black wordmark",
+        "versionLabel": "Guide paths · website margins",
+        "file": "identity-recovered/bc-cannabis-wholesale/website-margins.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "sourceGround": "light",
+        "publisher": "BC Liquor Distribution Branch",
+        "sourceUrl": "https://www.bcldb.com/sites/default/files/2026-06/Wholesale_Shipping_Guidelines_March_2026.pdf",
+        "sourcePage": "https://www.bcldb.com/bcldb-cannabis-supplier-information",
+        "sourceLocator": "PDF page 1; crop in top-left page points [61.0, 49.0, 367.0, 70.0]",
+        "observedDate": "2026-11-21",
+        "sourceDate": "March 2026 shipping requirements guide",
+        "specimenDate": "2026-03",
+        "dateNote": "The cover dates this example to March 2026.",
+        "evidenceType": "native-pdf-vector-extraction",
+        "notes": "The shipping guide and website show the same 19 black letterforms without an underline. The website filename mentions an underline, which is absent from the image.",
+        "fidelityNote": "The guide supplies the letter outlines and the spacing. Only the outer margins change to fit the website image.",
+        "extraction": {
+          "method": "Reused the native page 1 SVG with a new viewBox matching the website margins.",
+          "source": "source-expanded-bc-cannabis-wholesale-shipping-2026-black",
+          "sha256": "1554847cf5897f445c6d2f3da20ab3cc9b7432de14a2d10fec5fe520c7d9a4b6",
+          "nativePathCount": 19
+        },
+        "comparedWith": "source-expanded-bc-cannabis-wholesale-website-logo",
+        "comparisonFrame": [
+          311,
+          22,
+          0,
+          0,
+          311,
+          22
+        ],
+        "sha256": "5b657a820d58fd2cb6d1b7a4b502db32d4190fcce6d08911fa56924aee3df103",
+        "bytes": 7546
+      }
+    ],
+    "bc-wine-grape-council": [
+      {
+        "id": "bcwgc-2014-acknowledgements",
+        "variantOf": "bcwgc-grape-crest-2017",
+        "label": "Wine Grape Council · Acreage report acknowledgements",
+        "versionLabel": "Acreage report · 2014",
+        "file": "identity-recovered/bc-wine-grape-council/acreage-2014-acknowledgements.jpg",
+        "format": "jpg",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Mount Kobau Wine Services · BC Wine Institute",
+        "sourceUrl": "https://winebc.com/industry/wp-content/uploads/sites/2/2018/02/2014-Acreage-Report.pdf",
+        "sourcePage": "https://winebc.com/industry/wp-content/uploads/sites/2/2018/02/2014-Acreage-Report.pdf#page=2",
+        "sourceLocator": "2014 B.C. Wine Grape Acreage Report, August 2014, acknowledgements, page 2, image 40, centre crest.",
+        "sourceDate": "2014-08",
+        "dateNote": "The 2014 report shows this crest in its acknowledgements.",
+        "observedDate": "2026-12-28",
+        "width": 1059,
+        "height": 267,
+        "bytes": 42119,
+        "sha256": "2a599d187325fa90b8a59dc8665e7bef80cb1298efa5c535b47c454aa4448309",
+        "evidenceType": "published-raster",
+        "notes": "The Council’s round crest sits between the Grapegrowers’ Association and Wines of British Columbia. The two neighbouring names are separate logos.",
+        "fidelityNote": "The full JPEG is the original embedded image from the report. The comparison isolates the central crest.",
+        "extraction": {
+          "method": "Extracted the original JPEG with pdfimages -j.",
+          "pdfPage": 2,
+          "object": 40
+        },
+        "comparisonDrawing": "redrawn-bcwgc-grape-crest-2017",
+        "comparisonCrop": {
+          "rect": [
+            540,
+            0,
+            276,
+            267
+          ],
+          "width": 1059,
+          "height": 267
+        },
+        "comparisonFrame": [
+          276,
+          267,
+          -7.63,
+          -6.1,
+          290.1,
+          281.6
+        ],
+        "specimenDate": "2014-08"
+      }
+    ]
+  },
+  "assetPatches": {
+    "source-recovered-municipal-lytton-website-logo": {
+      "preferredVector": "lytton-communications-blue-and-brown"
+    },
+    "source-recovered-municipal-midway-website-logo": {
+      "preferredReconstruction": "midway-council-agenda-white-reconstruction"
+    },
+    "midway-council-agenda-white-reconstruction": {
+      "notes": "The agenda’s 4,110 paths retain the coloured landscape. The letters take the white of the village website. The agenda vector with dark lettering remains available."
+    },
+    "source-recovered-municipal-taylor-website-logo": {
+      "versionLabel": "District website header"
+    },
+    "nbcta-northeast-guide-2012": {
+      "preferredVector": "nbcta-northeast-guide-2012-outlines",
+      "designLabel": "Northeast British Columbia section graphic",
+      "versionLabel": "Printed page detail"
+    },
+    "nbcta-northwest-guide-2012": {
+      "preferredVector": "nbcta-northwest-guide-2012-outlines",
+      "designLabel": "Northwest British Columbia section graphic",
+      "versionLabel": "Printed page detail"
+    },
+    "nbcta-haida-gwaii-guide-2012": {
+      "preferredVector": "nbcta-haida-gwaii-guide-2012-outlines",
+      "designLabel": "Haida Gwaii British Columbia section graphic",
+      "versionLabel": "Printed page detail"
+    },
+    "bc-canada-sunrise-reverse-2013": {
+      "preferredVector": "bc-canada-sunrise-reverse-2013-outlines",
+      "designLabel": "British Columbia Canada · shaded sunrise and white lettering",
+      "versionLabel": "Printed page detail"
+    },
+    "hellobc-guide-url-2013": {
+      "preferredVector": "hellobc-guide-url-2013-outlines",
+      "designLabel": "HelloBC.com · contents-page lettering",
+      "versionLabel": "Printed page detail"
+    },
+    "tourism-prince-george-moose-guide-2012": {
+      "preferredVector": "tourism-prince-george-moose-guide-2012-outlines",
+      "designLabel": "Tourism Prince George · moose and skyline",
+      "versionLabel": "Printed page detail"
+    },
+    "pg-moose-geographic-2013": {
+      "preferredVector": "pg-moose-geographic-2013-outlines",
+      "designLabel": "Tourism Prince George · reverse moose with geographic line",
+      "versionLabel": "Printed page detail"
+    },
+    "via-rail-the-canadian-2015": {
+      "preferredVector": "via-rail-the-canadian-2015-outlines",
+      "designLabel": "VIA Rail · The Canadian",
+      "versionLabel": "Printed page detail"
+    },
+    "prince-george-centennial-2015": {
+      "preferredVector": "prince-george-centennial-2015-outlines",
+      "designLabel": "Prince George centennial · 1915–2015",
+      "versionLabel": "Printed page detail"
+    },
+    "vanderhoof-riverside-2013": {
+      "preferredVector": "vanderhoof-riverside-2013-outlines",
+      "designLabel": "Vanderhoof · Riverside Park & Campground lettering",
+      "versionLabel": "Printed page detail"
+    },
+    "hudsons-hope-dinosaurs-dams-2012": {
+      "preferredVector": "hudsons-hope-dinosaurs-dams-2012-outlines",
+      "designLabel": "Hudson’s Hope · Land of Dinosaurs & Dams",
+      "versionLabel": "Printed page detail"
+    },
+    "smithers-spread-masthead-2012": {
+      "preferredVector": "smithers-spread-masthead-2012-outlines",
+      "designLabel": "Smithers · uppercase guide spread masthead",
+      "versionLabel": "Printed page detail"
+    },
+    "stewart-cassiar-black-2012": {
+      "preferredVector": "stewart-cassiar-black-2012-outlines",
+      "designLabel": "Stewart–Cassiar Highway · black name and map ad",
+      "versionLabel": "Printed page detail"
+    },
+    "chetwynd-destination-2015": {
+      "preferredVector": "chetwynd-destination-2015-outlines",
+      "designLabel": "Chetwynd · green destination lettering",
+      "versionLabel": "Printed page detail"
+    },
+    "fraser-lake-recreation-2015": {
+      "preferredVector": "fraser-lake-recreation-2015-outlines",
+      "designLabel": "Village of Fraser Lake · Your Recreation Destination",
+      "versionLabel": "Printed page detail"
+    },
+    "kitimat-tourism-something-for-everyone-2013": {
+      "preferredVector": "kitimat-tourism-something-for-everyone-2013-outlines",
+      "designLabel": "Kitimat · something for everyone",
+      "versionLabel": "Printed page detail"
+    },
+    "riverboat-days-2012": {
+      "versionLabel": "First crop"
+    },
+    "riverboat-days-2013": {
+      "versionLabel": "First crop"
+    },
+    "riverboat-days-2015": {
+      "versionLabel": "First crop"
+    },
+    "go-chetwynd-2015": {
+      "versionLabel": "First crop"
+    },
+    "chetwynd-carving-11th-2015": {
+      "versionLabel": "First crop"
+    },
+    "bulkley-nechako-seal-2015": {
+      "versionLabel": "First crop"
+    },
+    "explore-bc-photo-collage-2015": {
+      "preferredVector": "explore-bc-photo-collage-2015-outlines",
+      "designLabel": "#ExploreBC · lettering on the photo collage",
+      "versionLabel": "Photo collage"
+    },
+    "visit-terrace-2015": {
+      "versionLabel": "First crop"
+    },
+    "queen-charlotte-visitor-centre-ad-2012": {
+      "designLabel": "Queen Charlotte Visitor Centre · sign in the 2012 advertisement",
+      "versionLabel": "Complete advertisement"
+    },
+    "pg-get-out-2013": {
+      "preferredVector": "pg-get-out-2013-outlines",
+      "designLabel": "Get Out! · Tourism Prince George",
+      "versionLabel": "Printed page detail"
+    },
+    "fort-nelson-heritage-museum-2015": {
+      "preferredVector": "fort-nelson-heritage-museum-2015-outlines",
+      "designLabel": "Fort Nelson Heritage Museum · title in the advertisement",
+      "versionLabel": "Complete advertisement"
+    },
+    "alaska-highway-gateway-sign-photo-2013": {
+      "designLabel": "Alaska Highway gateway · Dawson Creek",
+      "versionLabel": "2013 sign photograph"
+    },
+    "alaska-highway-house-blue-2015": {
+      "versionLabel": "First crop",
+      "designLabel": "Alaska Highway House · blue museum signature"
+    },
+    "alaska-highway-house-medallion-2013": {
+      "designLabel": "Alaska Highway House · heading and medallion",
+      "versionLabel": "Museum panel"
+    },
+    "north-peace-museum-2015": {
+      "designLabel": "Fort St. John North Peace Museum · name in the advertisement",
+      "versionLabel": "Complete advertisement"
+    },
+    "airport-cyyd-terminal-banner": {
+      "designLabel": "Airport signature on the terminal banner",
+      "versionLabel": "Complete terminal banner"
+    },
+    "rd-fraser-fort-george-website": {
+      "versionLabel": "Website · original PNG",
+      "preferredVector": "rdffg-plan-2019-horizontal"
+    },
+    "rd-north-okanagan-website": {
+      "versionLabel": "Website · two lines"
+    },
+    "stewart-tourism-script-2015": {
+      "versionLabel": "First crop"
+    },
+    "kitimat-pacific-inland-coast-2012": {
+      "versionLabel": "First crop",
+      "preferredVector": "kitimat-pacific-inland-coast-2012-outlines"
+    },
+    "historical-source-electoral-boundaries-2015-compass": {
+      "preferredVector": "electoral-boundaries-2015-compass-outlines",
+      "versionLabel": "Back cover · full impression",
+      "fidelityNote": "The page crop preserves the printed compass shadow. The lettering and compass are also available as original outlines."
+    },
+    "official-raster-bc-vegetable-current": {
+      "versionLabel": "Website · original transparent PNG",
+      "designLabel": "BCVMC · green initials and black name",
+      "label": "BCVMC · green initials and black name",
+      "sourceGround": "light",
+      "darkBackground": false,
+      "notes": "The website PNG has green initials, a black rule and a black name on transparency. The full name uses black pixels even though the filename ends in c-w."
+    },
+    "source-recovered-municipal-tumbler-ridge-website-logo": {
+      "versionLabel": "Website header",
+      "designLabel": "Tumbler Ridge · TR monogram",
+      "notes": "The district dates its municipal monogram to 2004. The website version has a white border.",
+      "dateNote": "The district’s Municipal Logo page records 2004 as the year of adoption. It gives no day or month."
+    },
+    "kitimat-white-flower-2012": {
+      "versionLabel": "First crop",
+      "designLabel": "Kitimat · white stacked floral emblem"
+    },
+    "historical-source-electoral-boundaries-2008-province-map": {
+      "preferredVector": "electoral-boundaries-map-2007-white",
+      "versionLabel": "2008 · white on green",
+      "designLabel": "British Columbia Electoral Boundaries Commission · Puzzle map",
+      "notes": "The commission printed the map in white on the back cover of its February 2008 report.",
+      "fidelityNote": "The original back cover is a raster image. White outlines of the same map and lettering appear on blue in the August 2007 report."
+    },
+    "source-expanded-bc-cannabis-wholesale-website-logo": {
+      "preferredVector": "bc-cannabis-wholesale-guide-web-margins"
+    },
+    "source-expanded-bc-cannabis-wholesale-shipping-2026-black": {
+      "notes": "Original black horizontal wordmark. Its lettering matches the website image, with slightly different margins."
+    },
+    "source-expanded-bc-cannabis-wholesale-q2-2026-reverse": {
+      "notes": "Original white horizontal wordmark. The report, guide and website examples have no underline."
+    },
+    "bc-cannabis-wholesale-2022-green-vector": {
+      "notes": "The green quarterly report wordmark includes a tapered underline. The black guide and website versions omit it."
+    },
+    "c2t2-wave": {
+      "comparisonDrawing": "redrawn-c2t2-wave",
+      "comparisonFrame": [
+        362,
+        154,
+        0,
+        0,
+        362,
+        154
+      ]
+    }
+  }
+}

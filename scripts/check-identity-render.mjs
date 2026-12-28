@@ -136,8 +136,20 @@ try {
     const vector = design.versions.find((version) => version.evidenceType === 'native-pdf-vector-extraction')
     assert.ok(vector, `${design.id}: missing extracted vector`)
     const detail = renderToStaticMarkup(React.createElement(CollectedMarkView, { entry: design }))
-    assert.ok(detail.includes(`href="/PofBC/${vector.file}"`), `${design.id}: vector download is missing`)
     assert.ok(detail.includes(vector.versionLabel), `${design.id}: vector version is missing`)
+    // Only the 2020 and founding-year marks have a native match for the default print.
+    // The other two have alternate picks or hatching in the source vector.
+    if (id === 'bcgs-survey-seal' || id === 'bcgs-centennial-1995') {
+      assert.equal(design.asset.derivedFrom, id)
+      assert.equal(design.asset.reconstruction, true)
+      assert.ok(detail.includes(`href="/PofBC/${design.asset.file}"`), `${id}: missing matching reconstruction`)
+    } else {
+      assert.equal(design.asset.id, vector.id)
+    }
+    const selected = renderToStaticMarkup(React.createElement(CollectedMarkView, {
+      entry: design, setup: { version: vector.id }
+    }))
+    assert.ok(selected.includes(`href="/PofBC/${vector.file}"`), `${id}: vector download is missing`)
   }
   const trade = collectedEntriesOf('bc-trade-development-corporation')
     .find(({ id }) => id === 'bc-trade-1991-rebuilt')

@@ -72,7 +72,9 @@ test('matched reconstructions open on the design page and its tile with the publ
   for (const [id, vectorId] of [
     ['selectseed-pinecone', 'selectseed-pinecone-rebuilt'],
     ['legislative-library-digital-collections', 'legislative-library-digital-collections-rebuilt'],
-    ['legislative-assembly-website-signature', 'legislative-assembly-website-signature-rebuilt']
+    ['legislative-assembly-website-signature', 'legislative-assembly-website-signature-rebuilt'],
+    ['bcgs-survey-seal', 'redrawn-bcgs-survey-seal'],
+    ['bcgs-centennial-1995', 'redrawn-bcgs-centennial-1995']
   ]) {
     const entry = findGalleryEntry(id)
     assert.equal(entry.asset.id, vectorId)
@@ -86,9 +88,6 @@ test('matched reconstructions open on the design page and its tile with the publ
     }
   }
 
-  const centennial = findGalleryEntry('bcgs-centennial-1995')
-  assert.equal(onPage(centennial), false)
-  assert.ok(tileArt(centennial, 'dark').includes(centennial.asset.file))
 })
 
 test('ETSI-BC leads with its full-name logo and has vectors for its stacked, anniversary and earlier SIDIT designs', () => {

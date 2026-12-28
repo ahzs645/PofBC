@@ -1,5 +1,5 @@
-// The guide uses the script twice on page 34. Keep the small website
-// illustration and its separately fitted type as one editable master.
+// The guide uses the script twice on page 34. The website and report
+// have separate renderings of the same landscape inside the name ring.
 import positions from './taylor-letters.json' with { type: 'json' }
 import { inscribe } from './type-on-curve.mjs'
 import { layers, place } from './layers.mjs'
@@ -11,7 +11,9 @@ function words(painted) {
     `<g fill="${fill}"><circle cx="230.6" cy="80.6" r="1.4"/><circle cx="250.2" cy="85.4" r="1.35"/></g>`
   const lower = inscribe('WHERE PEACE AND PROSPERITY MEET', positions[1],
     { id: 'motto', type: 'tinos-400', fill })
-  return place(upper + lower, [0, 0, 201 / 361, 173 / 312])
+  return painted
+    ? place(upper, [.24, 6.705, .709793, .670557]) + place(lower, [1.442, 7.628, .708512, .696283])
+    : upper + lower
 }
 
 async function oval(painted) {
@@ -20,8 +22,9 @@ async function oval(painted) {
   const isolate = ({ data, info: { width } }) => {
     for (let p = 0; p < data.length; p += 4) {
       const u = p / 4 % width, v = Math.floor(p / 4 / width)
-      const x = u * 361 / width, y = v * 312 / 173
-      const above = y < 100
+      const above = v < 100
+      const x = !painted ? u : above ? (u - .24) / .709793 : (u - 1.442) / .708512
+      const y = !painted ? v : above ? (v - 6.705) / .670557 : (v - 7.628) / .696283
       const edge = Math.hypot((x - 187.5) / 146.8, (y - 184) / 101)
       if (above ? y > 58 && y < 89 && x > 114 && x < 255 && edge > 1
         : y > 243 && x > 54 && x < 320 && edge > 1.009) {
@@ -31,11 +34,15 @@ async function oval(painted) {
       }
     }
   }
-  const inks = ['#231f20', '#767566', '#967d51', '#baac80', '#7ca94c', '#b4d48c', '#8fb795', '#c8dfab',
+  const inks = painted ? ['#201a18', '#356d43', '#578746', '#729640', '#8cb653', '#97c36f', '#b2ce80',
+    '#c9d891', '#dbc991', '#a99664', '#6a552d', '#edef9b', '#faf6db', '#fffff6', '#72aac8',
+    '#8ebcdb', '#aed2e0', '#d8ecf3', '#e5ad94', '#ee8b63', '#ecc965', '#699280', '#a9baa0']
+    : ['#231f20', '#767566', '#967d51', '#baac80', '#7ca94c', '#b4d48c', '#8fb795', '#c8dfab',
       '#d5e9b2', '#f4f5d0', '#f3efb0', '#e3e29f', '#f7e373', '#d66963', '#f7ab79',
       '#72ad97', '#a8d5e4', '#c0e1ed', '#dbeaf2', '#f2f9ff', '#ffffff']
-  const landscape = await layers('source-recovered-municipal-taylor-website-logo', 'landscape',
-    { inks, isolate, underlay: true, size: 1210, dust: 10, tolerance: .57 })
+  const landscape = await layers(painted ? 'taylor-painted-oval-2024' : 'taylor-footer-oval', 'landscape',
+    { inks, isolate, underlay: true, size: painted ? 790 : 1350,
+      dust: painted ? 23 : 11, tolerance: painted ? .85 : .58 })
   return landscape + '\n' + words(painted)
 }
 
@@ -46,7 +53,7 @@ function signature() {
   const typeSize = 4 * 6.9073 / 3.6877
   const script = published('taylor-district-script-2015', 'visitor-campaign', {
     fit: [tx, ty, ratio, ratio], count: 101,
-    colours: { '#231f20': '#ffffff', '#005eab': '#ffffff', '#0733a1': '#1c448d' },
+    colours: { '#231f20': '#ffffff', '#005eab': '#ffffff' },
     adapt(doc, paths) {
       const root = doc.documentElement
       const uses = Array.from(doc.getElementsByTagName('use')).filter(el => el.getAttribute('fill') === '#005eab')
@@ -74,17 +81,15 @@ function signature() {
 
 export const taylor = {
   'source-recovered-municipal-taylor-website-logo': {
-    notes: 'The district’s website shows the outlined trees, flowers and Peace River valley. The travel guide uses a painted version of the scene.',
+    notes: 'The district’s larger website footer shows the outlined trees, flowers and Peace River valley. The travel guide uses a painted version of the scene.',
     fidelityNote: 'The lettering uses Tinos Regular fitted around the rim. The finest branches, hatch lines and reflections are approximate.',
     body: () => oval(false),
   },
   'taylor-visitor-landscape-and-script-2015': {
-    notes: 'The script and DISTRICT OF use the native outlines from the second advertisement on page 34. The painted oval is approximated with the district’s website illustration.',
-    fidelityNote: 'The flat drawing omits the aerial photograph and soft shadow. The white lettering, offset and blue script follow the guide. The crop clips the treetops and the tail of the y. Both are completed from the related artwork. The tree canopies, reflections and oval type remain approximate.',
-    extraHeight: 56,
+    notes: 'The script and DISTRICT OF use the native outlines from the second advertisement on page 34. The painted oval matches the larger impression in the district’s 2024 report.',
+    fidelityNote: 'The flat drawing omits the aerial photograph and soft shadow. The guide’s white lettering and offset are retained. The trees and water are simplified and the oval lettering uses the website drawing.',
     async body() {
-      return place(await oval(true), [84.5, 8, .958, .984]) + '\n' +
-        place(signature(), [70.6875, 2.859375, .750413, .75071])
+      return place(await oval(true), [18.629, 19.689, 1.01053, 1.00963]) + '\n' + signature()
     },
   },
 }

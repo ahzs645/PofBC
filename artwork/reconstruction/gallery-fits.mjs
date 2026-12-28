@@ -2,9 +2,8 @@
 // width, height). The surrounding photograph, rule or map is not part of a mark.
 // A placement, where needed, locates a differently framed drawing on that sheet.
 export const details = {
-  // The unmodified fire badge remains downloadable. Its roundel contains
-  // this impression of the district crest, with the ends of the ribbon visible.
-  'district-of-port-hardy-crest': { rect: [175, 184, 180, 162], placement: [175.60, 185.12, 179.12, 160.98] },
+  // Include the eight-point safety margin of the drawing on the district print.
+  'district-of-port-hardy-crest': { placement: [-4.791, -3.595, 518.582, 448.190] },
   // The white guide examples include dark margins around the printed artwork.
   'recreated-airport-cylw-guide-stacked-black': { placement: [0.17528, 0.07169, 351.648, 146.853] },
   'recreated-airport-cylw-guide-stacked-reverse': { placement: [25.15307, 11.88956, 220.22955, 92.115], paper: '#231f20' },
@@ -24,8 +23,8 @@ export const details = {
   },
   'queen-charlotte-visitor-centre-ad-2012': { rect: [90, 181, 130, 180] },
   'visit-terrace-community-signature-2015': { paper: '#668f40', placement: [0, 0, 233, 170] },
-  'visit-terrace-2015': { paper: '#605550' },
-  'taylor-visitor-landscape-and-script-2015': { placement: [0, -48, 834, 294], paper: '#506745' },
+  'visit-terrace-2015': { paper: '#605550', placement: [0, 0, 789, 357] },
+  'taylor-visitor-landscape-and-script-2015': { paper: '#506745' },
   'kitimat-white-flower-2012': { paper: '#38362b' },
   'nbcta-choices-ahead-2015': { rect: [140, 66, 336, 335] },
   'bc-vqa-retail-green-2008': { paper: '#7f447d' },

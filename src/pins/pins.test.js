@@ -20,7 +20,7 @@ import { buttonProfile, ovalPlacer, profileNormals } from './buttonProfile.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { SIGNS } from '../signs/catalogue.js'
 import { CARDS } from '../cards/catalogue.js'
-import { FOREST_LOGOS } from '../internal/forestLogos.js'
+import { resolveInternalPlace } from '../internal/internalPlaces.js'
 import { GALLERY_COLLECTIONS } from '../gallery/collections.js'
 import { IDENTITY_SUBJECTS } from '../gallery/identitySubjects.js'
 
@@ -130,7 +130,8 @@ test('every link lands somewhere that exists, and no text has an em dash', () =>
           else if (to.view === 'posters') assert.ok(POSTERS[to.poster], `${id}/${partId}: no poster ${to.poster}`)
           else if (to.view === 'signs') assert.ok(SIGNS[to.sign], `${id}/${partId}: no sign ${to.sign}`)
           else if (to.view === 'cards') assert.ok(CARDS[to.card], `${id}/${partId}: no card ${to.card}`)
-          else if (to.view === 'internal') assert.ok(to.internal === 'forests' && FOREST_LOGOS.some(({ id: logo }) => logo === to['internal-logo']), `${id}/${partId}: no logo ${to['internal-logo']}`)
+          else if (to.view === 'internal') assert.ok(to.internal === 'forests' && to['internal-logo'] &&
+            resolveInternalPlace(to).mark === to['internal-logo'], `${id}/${partId}: no logo ${to['internal-logo']}`)
           else if (to.view === 'government') assert.ok(GOVERNMENT.includes(`"${to.node}"`) && to.year >= 1871, `${id}/${partId}: no body ${to.node}`)
           else if (to.view === 'gallery' && to.logos) assert.ok(GALLERIES.has(to.logos), `${id}/${partId}: no logo collection ${to.logos}`)
           else if (to.view === 'gallery' && to.subject) assert.ok(SUBJECTS.has(to.subject), `${id}/${partId}: no subject ${to.subject}`)

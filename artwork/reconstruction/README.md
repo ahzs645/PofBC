@@ -13,9 +13,10 @@ For each comparison, register the original and the proposed vector at full size 
 
 ## Rebuilding an illustration
 
-From the project root install the main project dependencies with `npm ci` and the separate Sharp dependency with `npm install --prefix artwork/reconstruction`. Use Node 22.12 or newer and choose a writable directory outside the repository for proofs.
+From the project root install the main project dependencies with `npm ci` and the separate Sharp dependency with `npm ci --prefix artwork/reconstruction`. Use Node 22.12 or newer and choose a writable directory outside the repository for proofs. The checked-in contours were fitted with Potrace 1.16. Install it on the command path for these commands.
 
 ```sh
+export POFBC_FITTER=potrace
 node artwork/reconstruction/build-gallery.mjs --list
 PROOF_DIR=/tmp/pofbc-proof node artwork/reconstruction/build-gallery.mjs --proof-only bcgs-survey-seal
 node artwork/reconstruction/build-gallery.mjs bcgs-survey-seal
@@ -24,6 +25,26 @@ python3 scripts/build_collected_display.py
 
 The list gives the design ID, published file ID and export path. Without an ID, the command processes every registered gallery recipe. The proof-only run leaves downloads, card previews and the index untouched. A normal run validates the whole selection before writing. Review its proof and regenerate the card previews before committing. For new placements, record the crop and any offset in [gallery-fits.mjs](gallery-fits.mjs) and check the comparison with [register.mjs](register.mjs).
 
-The default gallery fitter follows the edges of ink regions. Use `POFBC_FITTER=potrace` with the external Potrace executable to compare contours. Different renderers, font decoders and image libraries may round points differently. Check the actual shapes, counters and colours at full size.
+The builders also accept a `POTRACE` executable path. Without either setting they use the portable JavaScript fitter. Use `POFBC_FITTER=curves` to select it explicitly. It fits different curves, so generate a proof before replacing a drawing. Different renderers, font decoders and image libraries may round points differently. Check the actual shapes, counters and colours at full size.
 
-The [Port Hardy crest](gallery/hardy-crest.mjs) is a preliminary reconstruction. Its right supporter uses seven paths from the fire department’s [existing drawing](../../public/fire-departments/emblem-specs.json). The comparison crops the central roundel of the unaltered fire badge. The source links distinguish the district’s two standalone prints from the smaller impression on that badge.
+The [Port Hardy crest](gallery/hardy-crest.mjs) is a preliminary reconstruction. Its right supporter uses seven paths from the fire department’s [existing drawing](../../public/fire-departments/emblem-specs.json). The first comparison uses the district’s 509-pixel print. Select the full fire badge to compare its central roundel.
+
+## Checking related drawings
+
+Run `node artwork/shared/build.mjs --check` to check the Energy Commission seal and the other drawings assembled from existing parts. Check native extracts with `node artwork/shared/badge-arms.mjs` and `node artwork/shared/website-wordmark.mjs --check`. The [study index](../../research/identity/arms-review-2026-12-27/imagegen/) records the input order, prompts and details rejected during review.
+
+The provincial builder takes specimen numbers. The arms and [First Nations](../../research/first-nations/README.md) builders take artwork IDs. For a change to shared geometry, rebuild the affected versions together. Omitting the selection processes the full catalogue. The following commands write the SVGs and keep visual proofs outside the repository.
+
+```sh
+export POFBC_FITTER=potrace
+export PROOF_DIR=/tmp/pofbc-proof
+export PNG_DIR=/tmp/pofbc-png
+node artwork/reconstruction/build-province.mjs
+node artwork/reconstruction/build-arms.mjs
+node artwork/reconstruction/build-civic.mjs
+node artwork/reconstruction/build-nations.mjs
+npm run build:first-nations
+node artwork/reconstruction/build-gallery.mjs
+node artwork/reconstruction/register.mjs
+python3 scripts/build_collected_display.py
+```

@@ -1,3 +1,4 @@
+import drawings from './rasterReconstructions.json' with { type: 'json' }
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
@@ -122,7 +123,15 @@ test('a matched source vector opens as the default under the existing design lin
     assert.equal(entry.versions[0], entry.asset)
     assert.ok(entry.versions.some((version) => version.id === designId && !version.isVector))
   }
-  assert.equal(findGalleryEntry('bcgs-survey-seal').asset.format, 'png')
+  // The 1999 picks and the hatched centennial are different published
+  // versions. Only the matching reconstruction should replace each scan.
+  for (const [id, other] of [['bcgs-survey-seal', 'bcgs-hammer-seal-1999'], ['bcgs-centennial-1995', 'bcgs-centennial-vector-1995']]) {
+    const { asset, versions } = findGalleryEntry(id)
+    assert.equal(asset.derivedFrom, id)
+    assert.equal(asset.reconstruction, true)
+    assert.equal(versions.find(v => v.id === id).format, 'png')
+    assert.ok(versions.some(v => v.id === other && v.isVector && !v.reconstruction))
+  }
 })
 
 test('active collection covers prefer verified vectors of the current identity', () => {
@@ -162,7 +171,11 @@ test('Prince George keeps the two horizontal colourways under the same vector co
   ])
   assert.ok(cover.versions.every(({ isVector }) => isVector))
   assert.equal(findGalleryEntry(cover.versions[1].id), cover)
-  assert.equal(findGalleryEntry('source-municipal-prince-george-website-logo').asset.format, 'png')
+  const website = findGalleryEntry('source-municipal-prince-george-website-logo')
+  assert.deepEqual(website.versions.map(a => [a.id, a.format, a.reconstruction]), [
+    ['redrawn-' + website.id, 'svg', true], [website.id, 'png', false],
+  ])
+  assert.equal(website.asset.id, website.versions[0].id)
 })
 
 test('Fort St. John features the stacked vector and preserves each documented specimen', () => {
@@ -172,12 +185,23 @@ test('Fort St. John features the stacked vector and preserves each documented sp
     ['municipal-fort-st-john-ocp-2025-stacked', 'svg', 'Seen 2025'],
     ['fort-st-john-energetic-black-2012', 'svg', 'Seen 2012'],
     // The visitor-campaign design follows the City's own signatures (markRoles.js).
-    ['source-municipal-fort-st-john-website-logo', 'png', 'Logo dates unestablished'],
-    ['fort-st-john-compass-2013', 'png', 'Seen 2013']
+    ['source-municipal-fort-st-john-website-logo', 'svg', 'Logo dates unestablished'],
+    ['fort-st-john-compass-2013', 'svg', 'Seen 2013'],
+    ['municipal-fort-st-john-fire-badge-arms', 'svg', 'Logo dates unestablished']
   ])
   for (const entry of specimens) {
     assert.equal(findGalleryEntry(entry.id), entry)
-    assert.equal(entry.versions, undefined)
+    if (entry.asset.badgeDetail) {
+      assert.equal(entry.asset.reconstruction, false)
+      assert.equal(entry.asset.evidenceType, 'native-pdf-vector-extraction')
+      assert.equal(entry.versions, undefined)
+    } else if (entry === specimens[0] || entry === specimens[1]) assert.equal(entry.versions, undefined)
+    else {
+      assert.equal(entry.asset.reconstruction, true)
+      assert.deepEqual(entry.versions.map(a => [a.id, a.format, a.reconstruction]), [
+        ['redrawn-' + entry.id, 'svg', true], [entry.id, 'png', false],
+      ])
+    }
   }
 })
 
@@ -227,7 +251,7 @@ test('the Survey separates its current and earlier seals from anniversary artwor
   ])
   assert.deepEqual(sections.flatMap(([, ids]) => ids).sort(), entriesOf(survey).map(({ id }) => id).sort())
   assert.equal(findGalleryEntry('bcgs-anniversary-2020').identity.provenance, 'extracted_from_official_vector')
-  assert.equal(findGalleryEntry('bcgs-centennial-1995').asset.format, 'png')
+  assert.equal(findGalleryEntry('bcgs-centennial-1995').asset.id, 'redrawn-bcgs-centennial-1995')
   assert.match(findGalleryEntry(survey.cover).years, /2026/)
 })
 
@@ -237,8 +261,12 @@ test('publication vectors keep existing design links, source files and colourway
     assert.equal(entry.id, id)
     assert.ok(entry.versions.some((version) => !version.isVector), id)
     const vectorDefault = prefer || entry.asset.derivedFrom === asset.id
-    assert.equal(entry.asset.isVector, vectorDefault, id)
-    if (vectorDefault) {
+    assert.equal(entry.asset.isVector, vectorDefault || Boolean(drawings[id]), id)
+    if (drawings[id] && !prefer) {
+      assert.equal(entry.asset.id, 'redrawn-' + id)
+      assert.equal(entry.identity.provenance, 'reconstructed')
+      assert.ok(entry.versions.some(v => v.id === drawings[id].sourceId && !v.isVector), id)
+    } else if (vectorDefault) {
       const provenance = entry.asset.evidenceType === 'official-website-svg' ? 'published_vector' : 'extracted_from_official_vector'
       assert.equal(entry.identity.provenance, provenance, id)
     }

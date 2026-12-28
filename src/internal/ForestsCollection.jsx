@@ -80,16 +80,15 @@ const ForestsPage = ({ headingRef }) => (
     </div>
     <section className="gallery__shelf" aria-labelledby="forests-published">
       <div className="ui-titled">
-        <h2 id="forests-published" className="gallery__shelf-title">As published</h2>
+        <h2 id="forests-published" className="gallery__shelf-title">Forest Service publications</h2>
         <InfoDialog title="The marks as published">
           <p>
-            Three Forest Service marks held as they were printed, from publications in the Legislative Library’s
-            collection: the evergreen emblem on a publication reprinted in 1973, the emblem over the government’s name
-            on an undated leaflet of late 1971 or after, and the tree oval on a 2002 burn plan. Each date is a sighting.
+            The Legislative Library holds the evergreen emblem on a publication reprinted in 1973, a two-island
+            version on an undated leaflet of late 1971 or after, and the tree oval on a 2002 burn plan. Each date is a sighting.
           </p>
         </InfoDialog>
       </div>
-      <p className="gallery__intro gallery__shelf-intro">Archival images, not reconstructions.</p>
+      <p className="gallery__intro gallery__shelf-intro">Open a drawing to compare it with the original print.</p>
       <Suspense fallback={<p className="gallery__intro" role="status">Loading logos…</p>}><DepartmentTiles id={FOREST_SERVICE_COLLECTION} /></Suspense>
     </section>
     <ForestArchiveSources />
@@ -109,12 +108,13 @@ const versionGroups = (logo) => {
 /** Where a design is seen: the posters and signs that carry it, and the patches and badges made of it. */
 const SeenOn = ({ logo }) => {
   const rows = [
+    ...(logo.publications ?? []).map(entry => ({ ...entry, key: entry.to['internal-logo'] })),
     ...[...(logo.seenOn ?? []), ...(logo.drawnOnSigns ?? []), ...(logo.drawnOnPins ?? [])].map((entry) => ({ key: entry.to.poster ?? entry.to.card ?? entry.to.sign ?? entry.to.pin ?? entry.title, to: entry.to, title: entry.title, note: entry.note })),
     ...objectsForLogo(logo.id).map((entry) => ({ key: entry.to.patch, to: entry.to, title: entry.label, note: entry.note }))
   ]
   return rows.length > 0 && (
     <section className="gallery__history" aria-labelledby="forest-seen-on">
-      <h2 id="forest-seen-on" className="gallery__shelf-title">{logo.drawnOnPins?.length ? 'On printed pieces and objects' : logo.drawnOnSigns?.length ? 'On the posters and signs, and as an object' : 'On the posters, and as an object'}</h2>
+      <h2 id="forest-seen-on" className="gallery__shelf-title">{logo.drawnOnPins?.length || logo.publications?.length ? 'On printed pieces and objects' : logo.drawnOnSigns?.length ? 'On the posters and signs, and as an object' : 'On the posters, and as an object'}</h2>
       <ul className="gallery__history-records">
         {rows.map(({ key, to, title, note }) => (
           <li key={key}>

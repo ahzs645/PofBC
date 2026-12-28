@@ -44,7 +44,8 @@ test('new source vectors are selectable on the original design URLs and have bot
   assert.equal(telkwa.asset.id, 'telkwa-2014-profile-black-vector')
   assert.match(tileArt(telkwa, 'dark'), /telkwa-2022-guide-white-vector/)
   const midway = findGalleryEntry('source-recovered-municipal-midway-website-logo')
-  assert.equal(midway.asset.format, 'png')
+  assert.equal(midway.asset.id, 'midway-council-agenda-white-reconstruction')
+  assert.equal(midway.versions.find(v => v.id === midway.id).format, 'png')
   const altered = midway.versions.find(({ reconstruction }) => reconstruction)
   assert.match(altered.versionLabel, /colour reconstruction/)
   assert.match(altered.colourReferenceUrl, /^https:\/\/midwaybc\.ca\//)
@@ -85,7 +86,10 @@ test('the added register records distinguish original vectors from print images'
 
   const mfa = identitySubjectById('municipal-finance-authority')
   assert.equal(mfa.entries.length, 2)
-  assert.equal(mfa.entries.find((x) => x.id === 'mfabc-current-ribbon-raster').asset.isVector, false)
+  const ribbon = mfa.entries.find((x) => x.id === 'mfabc-current-ribbon-raster')
+  assert.equal(ribbon.asset.reconstruction && ribbon.asset.isVector, true)
+  assert.equal(ribbon.asset.derivedFrom, ribbon.id)
+  assert.equal(ribbon.versions.find((file) => file.id === ribbon.id).isVector, false)
   checkSource(mfa.entries.find((x) => x.id === 'mfabc-2010-script-vector').asset)
   for (const id of ['merit-commissioner', 'health-quality-bc']) {
     const subject = identitySubjectById(id)
@@ -96,6 +100,13 @@ test('the added register records distinguish original vectors from print images'
   // Its reports' vectors were found later (research/identity/archive-logos-2026-12-27).
   assert.equal(trust.state, 'native-vector')
   assert.equal(trust.entries.length, 2)
+  for (const { id, asset, versions } of trust.entries) {
+    assert.equal(asset.isVector, true)
+    assert.equal(asset.reconstruction, false)
+    assert.equal(asset.variantOf, id)
+    assert.ok(versions.some(item => item.id === id && !item.isVector))
+    assert.ok(versions.some(item => item.reconstruction && item.derivedFrom === id))
+  }
 })
 
 test('Osoyoos keeps its current raster and adds the larger earlier print as a version', () => {

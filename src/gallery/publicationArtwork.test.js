@@ -47,10 +47,15 @@ test('preliminary drawings stay paired with the published images and cannot disp
     const entry = findGalleryEntry(id)
     const { asset } = entry
     assert.ok(asset.isVector && !asset.containsRaster, id)
-    if (asset.preliminary) {
-      preliminary++
-      assert.ok(asset.reconstruction)
-      assert.equal(asset.versionLabel, 'Preliminary drawing')
+    if (asset.reconstruction) {
+      if (asset.preliminary) {
+        preliminary++
+        assert.equal(asset.versionLabel, 'Preliminary drawing')
+      } else {
+        assert.equal(id, 'energy-commission-seal')
+        assert.equal(asset.versionLabel, 'SVG reconstruction')
+        assert.match(asset.notes, /No\. 33/)
+      }
       assert.ok(entry.versions.some(v => v.id === asset.derivedFrom && !v.isVector), id)
       assert.ok(!entry.versions.some(v => v.isVector && !v.reconstruction), id)
       const bytes = file(asset.file)
@@ -58,7 +63,7 @@ test('preliminary drawings stay paired with the published images and cannot disp
       assert.match(bytes.toString(), /<path\b/)
       assert.doesNotMatch(bytes.toString(), /<image\b|<text\b|data:image|<script\b/i)
     } else {
-      assert.ok(!asset.reconstruction, id)
+      assert.ok(!asset.preliminary, id)
       if (entry.versions?.some(v => v.preliminary)) replaced.push(id)
     }
     for (const theme of ['light', 'dark']) {
@@ -66,9 +71,30 @@ test('preliminary drawings stay paired with the published images and cannot disp
       assert.ok(path && file(path).length, id + ' ' + theme)
     }
   }
-  // Three drawings gave way to source vectors found later; each stays selectable beside its vector.
-  assert.deepEqual(replaced.sort(), ['c2t2-wave', 'hctf-foundation-horizontal', 'hctf-foundation-stacked'])
-  assert.equal(preliminary, 18 - replaced.length)
+  const published = {
+    'agriculture-classroom-book': 'agriculture-classroom-book-annual-report',
+    'agriculture-council-landscape': 'agriculture-council-landscape-farmer-id',
+    'c2t2-wave': 'c2t2-2002-navy',
+    'childrens-commission-figures': 'childrens-commission-figures-blue',
+    'fisheries-renewal-black': 'fisheries-renewal-black-1998',
+    'hctf-foundation-horizontal': 'hctf-2022-horizontal',
+    'hctf-foundation-stacked': 'hctf-2023-stacked-white',
+    'multicultural-council-outline': 'multicultural-council-outline-2008',
+    'wali-mosaic': 'wali-mosaic-inspection',
+    'wcat-upright': 'wcat-upright-reverse'
+  }
+  assert.deepEqual(replaced.sort(), Object.keys(published).sort())
+  assert.equal(preliminary, 7)
+  for (const [id, master] of Object.entries(published)) {
+    const { asset, versions } = findGalleryEntry(id)
+    assert.equal(asset.id, master)
+    assert.equal(asset.variantOf, id)
+    assert.ok(versions.some(v => v.id === id && !v.isVector), id)
+    assert.ok(versions.some(v => v.id === 'redrawn-' + id && v.preliminary), id)
+  }
+  for (const [id, extra] of [['hctf-foundation-horizontal', 'plan'], ['hctf-foundation-stacked', 'quality-waters']]) {
+    assert.ok(findGalleryEntry(id).versions.some(v => v.id === id + '-' + extra && v.isVector && !v.reconstruction))
+  }
   assert.equal(findGalleryEntry('bccat-initials').asset.id, 'bccat-initials-vector')
   assert.notEqual(findGalleryEntry('ppsec-tree').asset.sha256, findGalleryEntry('pctia-tree').asset.sha256)
 })

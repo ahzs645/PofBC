@@ -90,7 +90,7 @@ test('4VI uses its published reverse on dark and both ASI layouts open on their 
     const entry = findGalleryEntry(id)
     assert.equal(entry.id, id)
     const asiVector = `${id}-component-reconstruction`
-    assert.equal(defaultCollectedAsset(entry, 'light').id, id === '4vi-2022' ? id : asiVector)
+    assert.equal(defaultCollectedAsset(entry, 'light').id, id === '4vi-2022' ? 'redrawn-4vi-2022' : asiVector)
     assert.equal(defaultCollectedAsset(entry, 'dark').id, id === '4vi-2022' ? '4vi-2023-native-reverse' : asiVector)
     const retained = versionsOf(entry).find(asset => asset.id === id)
     assert.equal(retained.file, original.file, id)

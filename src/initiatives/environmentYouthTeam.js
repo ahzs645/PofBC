@@ -3,6 +3,7 @@ import {
   eTeamFlatVector, eTeamPinVector, eTeamMonochromeVector
 } from './environmentYouthTeamArtwork.js'
 import { E_TEAM_SOURCES, eTeamRef as ref } from './environmentYouthTeamSources.js'
+import { fittedPrint } from './fittedPrint.js'
 
 const image = ({ versionLabel, sourcePage, ...asset }) => ({
   ...asset, label: versionLabel, sourceUrl: sourcePage,
@@ -33,10 +34,16 @@ export const environmentYouthTeamDetail = (entry) => ({
         id: eTeamPinPhoto.id, title: 'BC E-Team enamel pin', kind: 'program-identity',
         description: 'Gold-tone BC initials fill a blue square above two green mountain peaks and E·TEAM lettering. The left mountain overlaps the lower part of the B. The pin reads E·TEAM with a dot between the E and TEAM. A dealer photograph of the reverse shows a central butterfly clutch.',
         compareSpecimens: true,
+        artworkNote: 'Flat drawing, object photographs and two presentations',
+        comparison: {
+          label: 'Compare the flat drawing with the aligned photograph',
+          alignedPhoto: new URL('../../artwork/pins/environment-youth-team/qa/reference-1-rectified.png', import.meta.url).href,
+        },
         images: [eTeamFlatVector, eTeamPinPhoto, eTeamPinVector, eTeamMonochromeVector, eTeamPinReverse].map(image),
         sourceRefs: [ref('e-team-pin')],
         links: [
           { label: 'Open the interactive pin and 3D model', url: '?view=pins&pin=bc-e-team' },
+          { label: 'Compare the same lettering in Landmark', url: '?view=initiatives&initiative=environment-youth-team&section=marks&record=bc-e-team-period-print-2001' },
           { label: 'Download flat vector artwork (PDF)', url: 'initiatives/environment-youth-team/bc-e-team-flat.pdf' },
           { label: 'Download metallic pin artwork (PDF)', url: 'initiatives/environment-youth-team/bc-e-team-pin-vector.pdf' },
           { label: 'Read the research and artwork dossier (PDF)', url: 'initiatives/environment-youth-team/bc-e-team-research-and-artwork.pdf' },
@@ -46,7 +53,8 @@ export const environmentYouthTeamDetail = (entry) => ({
       }, {
         id: eTeamPeriodRaster.id, title: 'The square emblem in period print', kind: 'printed-program-identity',
         description: 'The square BC E-Team emblem appears in Operation Creeksave’s report covering 1999/2000 and in the Spring 2001 Landmark newsletter. The newsletter specimen is an embedded raster image, retained as period evidence alongside the reconstructed pin.',
-        images: [image(eTeamPeriodRaster)],
+        ...fittedPrint(eTeamPeriodRaster.id, image(eTeamPeriodRaster)),
+        links: [{ label: 'See the lettering on the pin', url: '?view=initiatives&initiative=environment-youth-team&section=marks&record=bc-e-team-pin-photograph' }],
         sourceRefs: [ref('creeksave-1999-2000', 'Appendix B, PDF p. 11', 11), ref('landmark-2001', 'p. 14, BC E-Team emblem', 14)]
       }]
     },

@@ -29,6 +29,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -222,10 +223,24 @@ def view_box(tag):
     return [0, 0, float(size[0].group(1)), float(size[1].group(1))]
 
 
-def rasterize(jobs):
-    result = subprocess.run(["node", str(ROOT / "scripts/rasterize-collected-svg.mjs")],
-                            input=json.dumps(jobs), capture_output=True, text=True, check=True)
-    return json.loads(result.stdout)
+@contextmanager
+def rasterizer():
+    """Keep the same Chromium session for all passes over a set of drawings."""
+    command = ["node", str(ROOT / "scripts/rasterize-collected-svg.mjs"), "--stream"]
+    with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as browser:
+        def render(jobs):
+            print(json.dumps(jobs), file=browser.stdin, flush=True)
+            response = browser.stdout.readline()
+            if not response:
+                raise RuntimeError(f"Chromium stopped while preparing {jobs[0]['src']}")
+            return json.loads(response)
+
+        try:
+            yield render
+        finally:
+            browser.stdin.close()
+    if browser.returncode:
+        raise subprocess.CalledProcessError(browser.returncode, command)
 
 
 def load(path):
@@ -354,7 +369,7 @@ def add_field(content, field, alpha, box, asset_id):
     return content.replace(root, tag + under, 1), grown[2] / grown[3]
 
 
-def build_vector(asset, settings, work, out_dir=OUT_DIR, render=rasterize):
+def build_vector(asset, settings, work, out_dir=OUT_DIR, *, render):
     """Trim the vector and prepare a legible display copy for each gallery theme."""
     text = source_svg(asset, work)
     if settings.get("drop-ground"):
@@ -592,19 +607,10 @@ def build_fire():
     out_dir = "fire-departments/display"
     (PUBLIC / out_dir).mkdir(exist_ok=True)
     manifest = {}
-    command = ["node", str(ROOT / "scripts/rasterize-collected-svg.mjs"), "--stream"]
-    with tempfile.TemporaryDirectory() as tmp, subprocess.Popen(
-            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as browser:
-        def render(jobs):
-            print(json.dumps(jobs), file=browser.stdin, flush=True)
-            response = browser.stdout.readline()
-            if not response:
-                raise RuntimeError("Chromium stopped while preparing the fire emblem display copies")
-            return json.loads(response)
-
+    with tempfile.TemporaryDirectory() as tmp, rasterizer() as render:
         work = Path(tmp)
         for asset in fire_assets():
-            entry = build_vector(asset, {}, work, out_dir, render)
+            entry = build_vector(asset, {}, work, out_dir, render=render)
             entry["source"] = hashlib.sha256(asset["path"].read_bytes()).hexdigest()
             manifest[asset["id"] + ".svg"] = entry
             print(asset["id"], "light-redrawn" if entry["light"]["recoloured"] else "", "dark-redrawn" if entry["dark"]["recoloured"] else "")
@@ -636,7 +642,7 @@ def main():
     manifest = {}
     if only and manifest_path.exists():
         manifest = json.loads(manifest_path.read_text().split("= ", 1)[1])
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, rasterizer() as render:
         work = Path(tmp)
         for asset in assets:
             if only and asset["id"] not in only:
@@ -649,7 +655,7 @@ def main():
             # Every SVG and EPS, including an SVG that embeds a photograph (Innovate BC's disc).
             if asset["format"] not in ("svg", "eps") or settings.get("skip"):
                 continue
-            entry = build_vector(asset, settings, work)
+            entry = build_vector(asset, settings, work, render=render)
             manifest[asset["id"]] = entry
             print(asset["id"],
                   "light-redrawn" if entry["light"]["recoloured"] else "", "dark-redrawn" if entry["dark"]["recoloured"] else "")

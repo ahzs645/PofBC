@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { armorialExamples, armorialLinks, armsLinkForMark, galleryLinksForArms, indexedInArms } from '../site/armorialLinks.js'
 import { holderById, provinceStoryEntries } from '../arms/armsData.js'
@@ -9,7 +10,44 @@ import { movedGalleryPlace } from './movedGalleryPlaces.js'
 import { comparisonFor } from './comparisonSources.js'
 import { UNSETTLED_LOGOS, logoKeyOf } from './logoFamilies.js'
 import impressions from '../../artwork/shared/energy-impressions.json' with { type: 'json' }
+import { websiteWordmark } from '../../artwork/shared/website-wordmark.mjs'
 import sourceArms from '../../research/identity/arms-variants-2026-11-14/catalogue.json' with { type: 'json' }
+import studies from '../../research/identity/arms-review-2026-12-27/imagegen/manifest.json' with { type: 'json' }
+import reviews from '../../research/identity/arms-review-2026-12-27/studies.json' with { type: 'json' }
+import museum from '../../research/identity/arms-review-2026-12-27/museum.json' with { type: 'json' }
+
+const read = path => readFileSync(new URL('../../' + path, import.meta.url))
+const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+
+test('study sheets keep the cited inputs, prompt and review separate from the published artwork', () => {
+  assert.deepEqual(Object.keys(studies).sort(), Object.keys(reviews).sort())
+  for (const [id, { prompt, originals, study }] of Object.entries(studies)) {
+    assert.ok(prompt.trim() && reviews[id].trim() && originals.length, id)
+    assert.equal(study.file, 'research/identity/arms-review-2026-12-27/imagegen/' + id + '.png')
+    const sheet = read(study.file)
+    assert.equal(sha(sheet), study.sha256, id)
+    assert.deepEqual([sheet.readUInt32BE(16), sheet.readUInt32BE(20)], [study.width, study.height], id)
+    for (const input of originals) {
+      assert.notEqual(input.sha256, study.sha256, id)
+      assert.equal(sha(read(input.file)), input.sha256, input.file)
+    }
+  }
+  for (const print of museum) {
+    const crop = read('research/identity/arms-review-2026-12-27/' + print.file)
+    assert.equal(sha(crop), print.sha256, print.file)
+    assert.deepEqual([crop.readUInt32BE(16), crop.readUInt32BE(20)], print.rect.slice(2), print.file)
+  }
+})
+
+test('the black website wordmark retains all 19 lettering paths of the shipping guide', () => {
+  const id = 'source-expanded-bc-cannabis-wholesale-website-logo'
+  const entry = findGalleryEntry(id)
+  const svg = read('public/' + entry.asset.file).toString()
+  assert.equal(svg, websiteWordmark())
+  assert.equal(sha(svg), entry.asset.sha256)
+  assert.equal(comparisonFor(entry).original.id, id)
+  assert.equal(entry.asset.reconstruction, false)
+})
 
 function checkPlace({ view, logos, mark }) {
   assert.equal(view, 'gallery')
@@ -58,9 +96,11 @@ test('the Energy Commission seal keeps No. 33 inside its own inscription', () =>
     const proof = impressions.find(v => v.id === id + '-' + year)
     assert.equal(proof.variantOf, id)
     assert.equal(proof.page, 2)
-    // The crops can be installed from the Library PDFs. Check registration
-    // with the saved measurements even when the crop files are absent.
-    const report = entry.versions.find(v => v.id === proof.id) ?? proof
+    const report = entry.versions.find(v => v.id === proof.id)
+    assert.ok(report, proof.id)
+    assert.equal(report.sha256, proof.sha256)
+    assert.equal(sha(read('public/' + report.file)), proof.sha256, proof.id)
+    assert.deepEqual(report.comparisonFrame, proof.comparisonFrame)
     const pair = comparisonFor(entry, report)
     assert.equal(pair.original, report)
     assert.equal(pair.drawing, entry.asset)

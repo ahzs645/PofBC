@@ -26,7 +26,13 @@ test('gallery links from fire emblems return to the correct badge', () => {
   const crest = findGalleryEntry('district-of-port-hardy-crest')
   assert.ok(crest.asset.preliminary)
   const source = fireDepartmentById('port-hardy-fire-rescue').logos.find(item => item.id === 'port-hardy-fire-rescue-crest')
-  assert.equal(comparisonFor(crest).original.file, source.file)
+  assert.equal(comparisonFor(crest).original.publisher, 'District of Port Hardy')
+  const badge = crest.versions.find(asset => asset.file === source.file)
+  const fromBadge = comparisonFor(crest, badge)
+  assert.equal(fromBadge.original.file, source.file)
+  assert.equal(fromBadge.drawing, crest.asset)
+  assert.deepEqual(fromBadge.crop.rect, [175, 184, 180, 162])
+  assert.deepEqual(fromBadge.frame.slice(0, 2), [180, 162])
 })
 
 test('the isolated arms are the original vector selections on the badge canvas', () => {

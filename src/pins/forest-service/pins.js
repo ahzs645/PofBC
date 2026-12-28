@@ -41,6 +41,10 @@ const OVAL_LINK = {
   note: 'Departmental Logos · Forests: the vector used for the lower emblem',
   to: { view: 'internal', internal: 'forests', 'internal-logo': 'forest-service' }
 }
+const OVAL_PRINT = {
+  label: 'The tree oval in print', note: 'Nadina Forest District burn plan, 2002',
+  to: { view: 'internal', internal: 'forests', 'internal-logo': 'bcfs-tree-oval-2002' }
+}
 
 export const FOREST_SERVICE_PINS = pinSeries(
   ANNIVERSARY_1987_PIN,
@@ -76,7 +80,7 @@ export const FOREST_SERVICE_PINS = pinSeries(
             ] },
             { note: 'The wording connects the button to the 1993 milestone. No located record confirms who made it, how many were produced, or whether this specimen was distributed at the Kamloops ceremony.' },
             { sources: [ANNOUNCEMENT, REPORT, MILESTONES, PHOTOGRAPHS] },
-            { links: [OVAL_LINK] },
+            { links: [OVAL_LINK, OVAL_PRINT] },
             { figure: 'front-photo', alt: 'Original photograph of the cream Three Billionth Tree button', caption: 'The supplied front photograph. Colour, perspective and glare are retained as evidence.' }
           ]
         },

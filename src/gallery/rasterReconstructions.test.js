@@ -64,8 +64,14 @@ test('reviewed reconstructions open first on cards and detail pages while retain
       assert.ok(read(drawing.file).toString().includes(`data-source="${master.id}" data-sha256="${hash}"`))
     }
   }
-  assert.deepEqual(replaced.sort(), ['redrawn-c2t2-wave', 'redrawn-hctf-foundation-horizontal',
-    'redrawn-hctf-foundation-stacked', 'redrawn-historical-source-provincial-capital-2014-grey'])
+  assert.deepEqual(replaced.sort(), [
+    'agriculture-classroom-book', 'agriculture-council-landscape', 'c2t2-wave',
+    'childrens-commission-figures', 'fisheries-renewal-black', 'hctf-foundation-horizontal',
+    'hctf-foundation-stacked', 'historical-source-electoral-boundaries-2015-compass',
+    'historical-source-provincial-capital-2014-grey', 'multicultural-council-outline',
+    'rd-bulkley-nechako-website', 'source-expanded-bc-cannabis-wholesale-website-logo',
+    'wali-mosaic', 'wcat-upright'
+  ].map(id => 'redrawn-' + id))
 })
 
 // The preview may change ink and framing. It must never introduce a background shape.

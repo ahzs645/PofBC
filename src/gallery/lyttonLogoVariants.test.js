@@ -8,8 +8,8 @@ import { COLLECTED_DISPLAY } from './collectedDisplay.js'
 test('Lytton keeps the website logo and offers two separately labelled SVG variants', () => {
   const id = 'source-recovered-municipal-lytton-website-logo'
   const entry = findGalleryEntry(id)
-  assert.equal(entry.asset.id, id)
-  assert.equal(entry.asset.format, 'png')
+  assert.equal(entry.asset.id, 'lytton-communications-blue-and-brown')
+  assert.equal(entry.versions.find(v => v.id === id).format, 'png')
   const expected = [
     ['lytton-communications-white-on-blue', 'native-pdf-vector-extraction', 16],
     ['lytton-communications-blue-and-brown', 'publication-colours-on-source-vector', 15]

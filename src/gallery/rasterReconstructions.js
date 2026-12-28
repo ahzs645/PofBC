@@ -41,6 +41,12 @@ export const withRasterReconstructions = (body) => {
       sourceLocator: source.sourceLocator,
       observedDate: source.observedDate,
       sourceDate: source.sourceDate,
+      // A magazine can show an earlier design. Keep both the date of
+      // the printing and the historical label when the drawing opens.
+      ...(source.sourceReproduction && {
+        sourceReproduction: true, historicalDateLabel: source.historicalDateLabel,
+      }),
+      ...('useDate' in source && { useDate: source.useDate }),
       role: asset.role,
       dateNote: source.dateNote,
       rights: source.rights,

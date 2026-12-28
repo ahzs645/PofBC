@@ -97,12 +97,12 @@ The website reads the reviewed SVGs directly. Rebuilding the catalogue does not 
 
 ```sh
 npm ci
-npm install --prefix artwork/reconstruction
-PROOF_DIR=./proofs node artwork/reconstruction/build-nations.mjs haida-nation-logo haida-nation-logo-2
+npm ci --prefix artwork/reconstruction
+POFBC_FITTER=potrace PROOF_DIR=/tmp/pofbc-proofs node artwork/reconstruction/build-nations.mjs haida-nation-logo haida-nation-logo-2
 npm run build:first-nations
 npm run check:first-nations
 ```
 
 The proof shows the original, a 50% overlay and the standalone drawing. Compare lettering, counters, ground, silhouette and the number of small features at full resolution. A lower colour difference cannot establish the shape of a missing feature. Keep uncertain details marked for review. Rebuild every use of a changed source together.
 
-The portable fitter in [curves.mjs](../../artwork/reconstruction/curves.mjs) walks each mask and fits line and quadratic segments. The source review used a separate JavaScript image reader. A local rebuild uses Sharp and Resvg, so small changes in antialiasing, colour conversion or SVG bounds can change paths and digests. Inspect the resulting files before committing them. Local rebuilds also generate optional WebP thumbnails. Set `POFBC_FITTER=potrace` with Potrace 1.16 available to compare the tracing methods.
+The reviewed SVGs use Sharp, Resvg and Potrace 1.16. Install Potrace on the command path or set `POTRACE` to its location. The portable fitter in [curves.mjs](../../artwork/reconstruction/curves.mjs) walks each mask and fits line and quadratic segments. Select it with `POFBC_FITTER=curves` for comparison. Changes in the fitter, antialiasing, colour conversion or SVG bounds can change paths and digests. Inspect the resulting files and WebP thumbnails before committing them.

@@ -78,6 +78,8 @@ function transfer(id, name, previous, {
   const serialise = new XMLSerializer()
   const content = Array.from(root.childNodes).filter(n => n.nodeType === 1 && !['title', 'desc', 'metadata'].includes(n.nodeName))
     .map(n => serialise.serializeToString(n)).join('\n')
+    // Removing an unselected path can leave a line of indentation behind.
+    .replace(/^[ \t]+\n/gm, '')
     .replace(/\sxmlns(?::[\w-]+)?="[^"]*"/g, '')
     .replace(/\s(?:inkscape|sodipodi):[\w-]+="[^"]*"/g, '')
     .replace(/\bid="([^"]+)"/g, `id="${name}-$1"`)

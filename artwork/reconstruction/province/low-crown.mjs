@@ -167,7 +167,7 @@ async function block() {
   return cached
 }
 
-const note = 'The low, open crown and forked scroll follow the 1935 museum report. Stippling follows the tone of the available impressions. The crown details, engraved lines and individually outlined letters are interpretive.'
+const note = 'The low, open crown and forked scroll follow the 1935 museum report. Stippling is fitted to four impressions. The crown details, engraved lines and individually outlined letters are interpretive.'
 export const lowCrown = {
   10: {
     async build(input) {

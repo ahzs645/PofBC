@@ -12,8 +12,6 @@ import { shareParts, componentSource } from './nation-parts.mjs'
 import { reviewFor } from './nation-review.mjs'
 import { enhancement, localFit } from './nation-adjustments.mjs'
 
-process.env.POFBC_FITTER ??= 'curves'
-
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const dir = resolve(root, 'public/first-nations')
 const output = resolve(dir, 'reconstructions')

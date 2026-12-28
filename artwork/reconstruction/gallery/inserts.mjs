@@ -65,10 +65,10 @@ async function terrace({ drawing: { native } }) {
   const line = (id, select) => contour(native,
     (r,g,b,x,y) => select(x,y) ? (Math.min(r,g,b) - 136) / 112 : 0,
     { id, fill: '#ffffff', corner: .83, tolerance: .7, scale: 3, dust: 65 })
-  const script = (x,y) => x > 118 && y < 114
+  const script = (x,y) => x > 148 && y < 180
   return [
     await line('visit', script),
-    await line('terrace', (x,y) => !script(x,y) && x > 46 && y > 78),
+    await line('terrace', (x,y) => !script(x,y) && x > 66 && y > 110),
   ].join('\n')
 }
 
@@ -85,7 +85,7 @@ export const inserts = {
   },
   'visit-terrace-2015': {
     notes: 'The 2015 guide uses white script above a bold Terrace, with the smaller green bear mark in the upper corner of the same advertisement.',
-    fidelityNote: 'The final e touches the right edge of the guide crop. The fine script and the end of the line are approximate. The photograph remains in the original.',
+    fidelityNote: 'The complete line includes the right edge of the final e, which ran beyond the first crop. The page detail retains the photograph.',
     body: terrace,
   },
 }

@@ -7,7 +7,11 @@ import { Resvg } from '@resvg/resvg-js'
 import sharp from 'sharp'
 import { adjustInks, outline, sampleGrid } from './curves.mjs'
 
-const useCurves = () => process.env.POFBC_FITTER === 'curves'
+// All five builders share one setting. Supplying a Potrace executable is
+// enough to reproduce the archived fits. The JS fitter works without it.
+const fitter = process.env.POFBC_FITTER ?? (process.env.POTRACE ? 'potrace' : 'curves')
+if (!['potrace', 'curves'].includes(fitter)) throw Error('Unknown POFBC_FITTER: ' + fitter)
+export const useCurves = () => fitter === 'curves'
 
 export const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 export const escapeXml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')

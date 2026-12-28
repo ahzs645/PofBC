@@ -130,6 +130,7 @@ const SHELF_SIGNATURES = {
   'airport-cyxt': 'airport-cyxt-advertising-signature-2024',
   'municipality-radium-hot-springs': 'recovered-radium-community-colour-2012',
   'municipality-gibsons': 'municipal-gibsons-annual-report-salmon-seal',
+  'municipality-keremeos': 'keremeos-development-guide-2011',
   'tourism-prince-george': 'pg-moose-white-2015'
 }
 
@@ -322,9 +323,11 @@ const collectionOf = (body) => {
     : (body.current ? latestLogo(vectors) : undefined) ?? coverOf(vectors)
   const cover = verifiedCover ?? vectorCover ?? candidate(body.cover) ?? (body.current ? latestLogo(candidates) : undefined) ?? coverOf(candidates)
   // A gallery card can feature a dated historical vector while the district or government
-  // record keeps its verified current signature. A matching vector always keeps that cover.
+  // record keeps its verified current signature. Keep an explicit selection
+  // when a reconstruction is added to the current image.
   const coverEntry = entries.find((entry) => entry.id === cover)
-  const shelfSpecimen = coverEntry && !coverEntry.asset.isVector
+  const shelfSpecimen = coverEntry && (!coverEntry.asset.isVector ||
+    (coverEntry.asset.reconstruction && SHELF_SIGNATURES[body.id]))
     ? sourceVectors.find((entry) => entry.id === SHELF_SIGNATURES[body.id])?.id ?? coverOf(vectors) ?? coverOf(sourceVectors)
     : undefined
   const artworkSections = body.artworkSections?.map(({ marks, ...section }) => ({

@@ -6,7 +6,7 @@
 
 The Commission printed an achievement inside a circular inscription. The government history illustration in No. 17 and its supplied reconstruction in No. 33 give the same arrangement of shield, supporters, crown and ribbon. Use the paths of No. 33 for the centre, taking the black key lines, white openings, lower edge of the sun and lettering from the printed examples. The commission name belongs to the seal alone. Its letters are fitted to the print around the central artwork.
 
-The [builder](../../../artwork/shared/energy-seal.mjs) reads the existing reconstruction. Changing that drawing and rebuilding updates the related artwork. The forecast cover remains the primary comparison. The 1975 annual report also shows the ram and the clear centre of the sun. The label **reconstruction** applies to the assembled drawing. No. 33 was supplied to the project. Neither the date it was supplied nor the date of the report records the original adoption of this drawing.
+The [builder](../../../artwork/shared/energy-seal.mjs) reads the existing reconstruction. Changing that drawing and rebuilding updates the [downloadable SVG](../../../public/identity-collected/reconstructions/energy-commission-seal.svg). The forecast cover remains the primary comparison. The 1975 annual report also shows the ram and the clear centre of the sun. The label **reconstruction** applies to the assembled drawing. No. 33 was supplied to the project. Neither the date it was supplied nor the date of the report records the original adoption of this drawing.
 
 ### Annual report covers
 
@@ -43,10 +43,10 @@ Run `node artwork/shared/energy-impressions.mjs` to compare the report crops wit
 
 - [Library and Archives Canada, e010767157](https://www.flickr.com/photos/lac-bac/32652584240/) supplies a larger view of the trial shields. The catalogue retains the photocopy of the full sheet. The positions and colours in the study refer to the manuscript.
 - The Legislative Assembly’s [Diamond Jubilee Window](https://www.leg.bc.ca/learn/discover-your-legislature/building-tour/interior-features/hall-of-honour/diamond-jubilee-window) and Speaker’s Chair photographs help distinguish actual leadwork and carving from the shadows of the architectural setting.
-- The [museum annual report archive](https://rbcm.ca/corporate-information/reports-policies/annual-report-archive/) contains more than one edition of the engraving. No. 11 uses the 1935 crop. The drawing program can combine the 1935, 1939, 1940 and 1941 impressions if the additional research scans are available.
+- The [museum annual report archive](https://rbcm.ca/corporate-information/reports-policies/annual-report-archive/) contains more than one edition of the engraving. No. 11 combines the 1935, 1939, 1940 and 1941 impressions. The [crop records](museum.json) give the page, source image and coordinates for each print.
 - The [Winter 2012 Blazon](https://bc-yukon.heraldry.ca/archives/blazon/issues/Blazon-2012-2-Winter.pdf) reproduces both government illustrations on PDF page 3. The larger illustrations make fine linework easier to compare.
-- The [Legislative Assembly fact sheet](https://www.leg.bc.ca/sites/default/files/images/pdf/peo/The-Coat-of-Arms-Fact-Sheet-English.pdf) supplies the painted image and soft mask on page 2. This edition uses the catalogue PNG.
-- The [coronation programme](https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/organizational-structure/office-of-the-premier/intergovernmental-relations-secretariat/protocol/official-visits-to-bc/coronation_pp_sovereign_his_majesty_king_charles_iii.pdf) contains a larger image of the Great Seal on PDF page 32. This edition uses the corresponding area of the catalogue slide.
+- The [Legislative Assembly fact sheet](https://www.leg.bc.ca/sites/default/files/images/pdf/peo/The-Coat-of-Arms-Fact-Sheet-English.pdf) supplies the [painted image](educational-bilingual.jpeg) and [soft mask](educational-mask.jpeg) on page 2. The catalogue PNG remains available for comparison.
+- The [coronation programme](https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/organizational-structure/office-of-the-premier/intergovernmental-relations-secretariat/protocol/official-visits-to-bc/coronation_pp_sovereign_his_majesty_king_charles_iii.pdf) supplies a [larger image](seal.png) of the Great Seal on PDF page 32.
 
 ## Arms printed inside fire badges
 
@@ -62,9 +62,11 @@ The [selection list](../../../artwork/shared/badge-arms.json) describes five nat
 
 Run `node artwork/shared/badge-arms.mjs` to check the selections and their metadata. Use `--write` to refresh them, then rebuild gallery previews with `scripts/build_collected_display.py`. The gallery offers the isolated SVG, full badge, publisher and PDF page, and a 50% comparison in the badge’s coordinates. Each badge links back to the exact selection.
 
-[Port Hardy](../../../public/identity-collected/reconstructions/district-of-port-hardy-crest.svg) has a photographic reference. The comparison uses the central 180 × 162 area of the 533 × 535 badge. The district’s other print helps check the supporters, central shield and scroll. The drawing is preliminary.
+[Port Hardy](../../../public/identity-collected/reconstructions/district-of-port-hardy-crest.svg) uses the district’s 509-pixel colour print as its primary reference. Select the full Fire Rescue badge to compare the central 180 × 162 area of the 533 × 535 image. The earlier drawing of that badge supplies seven paths in the right supporter. Fine lines in the figures, implements and fins remain uncertain.
 
 ## Comparison method
+
+The [15 ImageGen studies](imagegen/) include the ordered references, exact prompts, returned sheets and review notes. For the seal, the generated reference changed several crown details. The editable drawing retains the paths from No. 33.
 
 Start with the unmodified publication or photograph. Check for a vector of exactly that design. Inspect paths, clipping, lettering and overprinting inside any purported vector. A bitmap wrapped in an SVG still needs a source check.
 

@@ -35,6 +35,9 @@ import { documentLayoutFor } from '../documentArms/specimens.js'
 const SPECIMEN_IMAGES = import.meta.glob('../../research/identity/arms-variants-2026-11-14/reference/*', { eager: true, query: '?url', import: 'default' })
 const HOLDER_IMAGES = import.meta.glob('./images/*', { eager: true, query: '?url', import: 'default' })
 const COMPARISON_IMAGES = import.meta.glob([
+  '../../research/identity/arms-review-2026-12-27/*.jpg',
+  '../../research/identity/arms-review-2026-12-27/museum-*.png',
+  '../../research/identity/arms-review-2026-12-27/blazon-*.jpeg',
   '../../research/identity/arms-acquisition-2026-11-16/assets/provincial/bc-1895-window-makaristos.jpg',
   '../../research/identity/arms-reconstructions-2026-11-27/*/*.png',
   '../../research/identity/arms-reconstructions-2026-12-01/hatched-line/reference/supplied-reference.jpg'
