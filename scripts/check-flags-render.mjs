@@ -82,7 +82,8 @@ try {
 
   const render = (params) => {
     globalThis.location = new URL(`${origin}${base}?${new URLSearchParams({ view: 'flags', ...params })}`)
-    const html = renderToStaticMarkup(React.createElement(FlagsView))
+    // React 19 puts image preload links ahead of the view's own element; the view is what is checked.
+    const html = renderToStaticMarkup(React.createElement(FlagsView)).replace(/^(?:<link rel="preload"[^>]*\/>)+/, '')
     const document = new DOMParser({
       onError: (level, message) => { throw new Error(`Invalid rendered markup (${level}): ${message}`) }
     }).parseFromString(html, 'application/xml')

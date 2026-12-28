@@ -75,6 +75,19 @@
 .guide-tools__brand > span { font-size: 12px; color: var(--ink-muted); }
 .guide-tools__tabs { margin-left: auto; }
 .guide-tools__tabs [aria-current="page"] { border-color: var(--ink); background: var(--hover); }
+/* The site styles its text boxes by type="text"; brandkit's tools use plain, search and number ones. */
+.guide-tools input:is(:not([type]), [type='search'], [type='number']) {
+  width: 100%;
+  min-height: var(--control);
+  padding: 7px 12px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--hover);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.guide-tools input:is(:not([type]), [type='search'], [type='number']):hover { border-color: var(--mid); }
 .guide-tools__message { padding: 24px; border: 1px solid var(--outline); border-radius: var(--radius); }
 @media (max-width: 720px) {
   .guides-tools-entry__actions { width: 100%; }

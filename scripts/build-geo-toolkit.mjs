@@ -23,7 +23,12 @@ if (!existsSync(at('package.json'))) {
     console.log(`  geo-toolkit        ${pinned.slice(0, 7)} restored from the deploy cache`)
     process.exit(0)
   }
-  console.error('vendor/geo-toolkit is empty. Run: git submodule update --init vendor/geo-toolkit')
+  console.error('vendor/geo-toolkit is empty. Run: git submodule update --init --recursive vendor/geo-toolkit')
+  process.exit(1)
+}
+// The toolkit draws its charts with a submodule of its own, which a plain update leaves empty.
+if (existsSync(at('.gitmodules')) && !existsSync(at('src/graph-kit/package.json'))) {
+  console.error('vendor/geo-toolkit/src/graph-kit is empty. Run: git submodule update --init --recursive vendor/geo-toolkit')
   process.exit(1)
 }
 
