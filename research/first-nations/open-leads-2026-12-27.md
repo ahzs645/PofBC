@@ -13,7 +13,7 @@ The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) 
 | [Gitwinksihlkw Village Government](https://www.nisgaanation.ca/government/nisgaa-village-governments/gitwinksihlkw/) | The village page shows the Nisg̱a’a Lisims Government emblem. The village needs its own published example. |
 | [Gwawaenuk Tribe](https://www.mdtc.ca/blank-4) | The page is hosted by the Musgamagw Dzawada’enuxw Tribal Council. Its own branding belongs to the council. |
 | Kwaw-kwaw-Apilt | Community listings did not yield a verifiable image from the Nation. |
-| Lhtako Dene Nation | A government letterhead or a working first-party site is needed to verify a logo. |
+| [Lhtako Dene Nation](https://www.ldnenviroupdates.com/) | A first-party raster emblem and dated Nation-issued letterhead are now verified as sources; see the follow-up below. Native vector and reuse clearance remain open. |
 | [Lower Nicola Indian Band](https://www.lnib.net/) | The listed site did not yield a verifiable file. A regional council mark would give the wrong attribution. |
 | [Nadleh Whut’en](https://www.nadleh.ca/) | The address found in the regional directory did not yield a usable first-party file. |
 | Oregon Jack Creek Band | Regional directories identify the community. A source for the individual government’s artwork remains open. |
@@ -26,12 +26,28 @@ The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) 
 | [T’exelc (Williams Lake First Nation)](https://www.wlfn.ca/) | The listed website has yet to yield a qualifying file from the Nation. |
 | [Tl’esqox](https://carrierchilcotin.org/tlesqox-of-the-tsilhqotin/) | The regional profile is a lead for the community. A logo published by the Nation is still needed. |
 | [Tsal’alh](https://www.statimc.net/communities/) | The regional listing did not establish an individual identity file. |
-| [Tseshaht First Nation](https://tseshaht.com/) | The original site check encountered a certificate problem. The follow-up directory search did not produce a verified logo. |
+| [Tseshaht First Nation](https://tseshaht.com/) | The official identity history, media kit and February 2025 branding policy are located. File format and use clearance remain unverified; see the follow-up below. |
 | [Tseycum First Nation](https://www.tseycum.ca/) | The website lead did not produce a usable first-party file. |
 | [Union Bar First Nation](https://unionbarfirstnation.ca/) | The site icon appears generic. Its use as a Nation logo remains unverified. |
 | [Yakweakwioose First Nation](https://labrc.com/first-nation/yakweakwioose/) | The land management profile identifies the community. A government-issued example of its artwork is still needed. |
 
 Keep the records open until a published example can be attributed to that Nation. Save its address, the original bytes, the date observed, any usage guidance and the file digest before making a comparison drawing.
+
+## Follow-up source checks · 28 December 2026
+
+These are provenance and publication leads, not gallery acquisitions. Both records remain in the 26 unfilled catalogue entries. No image bytes or reconstruction were added.
+
+### Lhtako Dene Nation (`lhtako-dene`)
+
+- The Nation's [environment updates website](https://www.ldnenviroupdates.com/) displays a bear-and-fish emblem in its header and identifies Lhtako Dené Nation in its heading and copyright. The header's HTML references the same Wix asset at 114 × 67 and 228 × 134. The [original served PNG](https://static.wixstatic.com/media/9d8272_98983e5718e04597bc8d557da5ae3120~mv2.png) was retrieved and visually inspected on 28 December 2026: 293 × 172 pixels, 6,397 bytes, SHA-256 `19ab1bf13e5f9e9d6fb03d1a3209c04fb7666756c04b871e0f8f6a2f48c1abc4`. It contains a dark right-facing bear with a red fish inside; the name is separate website text. This is a first-party, source-hosted raster emblem, not a vector or a complete letterhead signature.
+- The Nation's management letter in its [2023–24 financial statements, physical PDF p. 2](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=715&DOC=Audited+consolidated+financial+statements&FY=2023-2024&lang=eng#page=2), hosted by Indigenous Services Canada, shows the same bear-and-fish motif with the Nation name above it. The [2024–25 (p. 2)](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=715&DOC=Audited+consolidated+financial+statements&FY=2024-2025&lang=eng#page=2) and [2016–17 (p. 3)](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=715&DOC=Audited+consolidated+financial+statements&FY=2016-2017&lang=eng#page=3) statements provide indexed corroboration, the latter in grey/red. The federal copies are evidence of dated Nation-issued usage; they do not establish identical colours, a native vector, a first-use date, or an artwork licence.
+- The website reserves rights. Keep the source links and hash rather than rehosting or tracing the image until suitable reuse clearance is documented.
+
+### Tseshaht First Nation (`tseshaht`)
+
+- The official [media-kit landing page](https://tseshaht.com/tseshaht-media-kit/) and [media kit, p. 4](https://tseshaht.com/wp-content/uploads/2025/02/Tseshaht-Media-Kit.pdf#page=4) identify full-colour and greyscale logo assets. The indexed document title indicates February 2023 while the upload path indicates February 2025; neither is an adoption date. Direct PDF retrieval returned HTTP 503 and a normal browser failed with an HTTP/2 protocol error on 28 December 2026. Asset links and the vector/raster encoding remain unverified; do not bypass the refusal.
+- The Nation's [Tiic̓kin logo history page](https://tseshaht.com/tseshaht-tiic%CC%93kin-logo/) attributes the original painting to George Clutesi Sr. and explains the mark in the Nation's own words. Its [March 2019 newsletter, p. 16](https://tseshaht.com/wp-content/uploads/2019/03/March-2019.pdf#page=16), [7 February 2020 protocol, p. 2](https://tseshaht.com/wp-content/uploads/2021/03/2020-02-07-TseshahtHuuayaht-EconomicDevelopmentProtocol.pdf#page=2), [9 September 2024 Council notice](https://tseshaht.com/wp-content/uploads/2024/09/2024-09-09-Community-Notice-Appointment-of-Electoral-Officer-One-Feather.pdf#page=1) and [31 July 2025 Somass Hall release](https://tseshaht.com/wp-content/uploads/2025/07/2025-07-31-Somass-Hall-Grand-Opening-final.pdf#page=1) provide indexed examples of the circular blue, black and white design. These dates establish published examples, not adoption.
+- Official brand reference: the Nation's [Communications, Social Media and Branding and Logo Use Policy](https://tseshaht.com/wp-content/uploads/2025/03/Communications-Policy.pdf), Council approval **20 February 2025** (cover); logo governance p. 9; usage, ownership and permission conditions pp. 12–13. Indexed policy text identifies the Nation as the owner, restricts alterations and commercial use, requires appropriate attribution and prohibits misleading affiliation. Greyscale versions are specifically noted. Its public availability does not grant permission to rehost or reconstruct artwork. Keep the policy and provenance links; no asset is copied or modified.
 
 ## Published files added during review
 
