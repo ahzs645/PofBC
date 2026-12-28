@@ -7,7 +7,8 @@
 //
 // The open book is kept in the address (`?view=publications&publication=wilderness-survival`), so
 // a link opens it. On the shelf a book can also be taken down where it stands (Lectern.jsx): it
-// comes forward, its cover opens and closes, and it goes back, without leaving the shelf. That
+// comes forward, its cover opens and closes, and it goes back, without leaving the shelf. Selecting
+// it again fills the window with it (FullBook.jsx). A book held in several printings is listed once. That
 // book is in the address too (`?view=publications&open=<id>`), replaced rather than added to the
 // history, so a link opens the shelf with it down and Back still leaves the shelf. How the index was being browsed is kept with its history entry, so coming back
 // from a book finds the index as it was left. The page follows the site's light or dark theme
@@ -31,7 +32,7 @@ import { SearchIcon } from '../site/icons.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import {
   BINDINGS, EVIDENCE, GROUPINGS, MEASURE, RELATIONSHIPS, SORTS, SURFACES, SURFACE_LABELS,
-  bylineOf, facetOptions, groupRecords, matchesFilters, matchesQuery, proportionsOf, seriesMembers, surfaceChoicesOf, surfacesOf, wrapRegions
+  bylineOf, facetOptions, groupRecords, matchesFilters, matchesQuery, proportionsOf, seriesMembers, surfaceChoicesOf, surfacesOf, worksOf, wrapRegions
 } from './catalogue.js'
 import { LISTED, PUBLICATIONS } from './records.js'
 import { assetUrl, previewOf } from './assets.js'
@@ -39,6 +40,8 @@ import { FlatCover } from './CssBook.jsx'
 import { ArtworkDialog, artworkShape, fileName, inspectable } from './Artwork.jsx'
 import { canUnfold } from './handbook.js'
 import { CoverGrid, CoverGridTools, PARTS } from './CoverGrid.jsx'
+import { FullBook } from './FullBook.jsx'
+import { printingLabel } from './Printings.jsx'
 import { LayoutIcon, Shelf } from './Shelf.jsx'
 import './publications.css'
 
@@ -47,6 +50,7 @@ const loadStage = () => import('./BookStage.jsx').catch(() => {})
 
 const PARAM = 'publication'
 const OPEN = 'open'
+const COPIES = 'printings'
 const DESCRIPTION = 'Books, handbooks and reports issued by or about the Province, with their covers, spines and backs in 3D'
 const KIND_LABELS = { Handbook: 'Handbooks', 'Annual report': 'Annual reports', Brochure: 'Brochures' }
 const kindId = (kind) => kind ? encodeURIComponent(kind) : 'all'
@@ -54,7 +58,7 @@ const LAYOUTS = ['shelf', 'covers', 'grid'].map((value) => {
   const name = value[0].toUpperCase() + value.slice(1)
   return { value, title: name, ariaLabel: name, label: <><LayoutIcon layout={value} /><span>{name}</span></> }
 })
-const BROWSE_DEFAULTS = { layout: 'shelf', part: 'front', query: '', filters: {}, sort: 'series', grouping: 'series', facing: {} }
+const BROWSE_DEFAULTS = { layout: 'shelf', part: 'front', printings: 'one', query: '', filters: {}, sort: 'series', grouping: 'series', facing: {} }
 
 const readPlace = () => {
   const id = new URLSearchParams(globalThis.location?.search ?? '').get(PARAM)
@@ -73,21 +77,31 @@ const readBrowse = () => {
   if (PARTS.some(option => option.value === part)) {
     browse.layout = 'grid'
     browse.part = part
+    browse.printings = readAddressText(COPIES) === 'all' ? 'all' : 'one'
   }
   if (readOpen() && browse.layout === 'grid') browse.layout = 'shelf'
   return browse
 }
 
+/** The grid's part and printings, in the address while the grid is showing. */
+const writeGrid = (url, browse) => {
+  url.searchParams.delete('part')
+  url.searchParams.delete(COPIES)
+  if (browse?.layout !== 'grid') return
+  url.searchParams.set('part', browse.part)
+  if (browse.printings === 'all') url.searchParams.set(COPIES, 'all')
+}
+
 const kindOf = (record) => record.kind === 'Handbook' && record.series?.number ? 'Handbook ' + record.series.number : record.kind
 const kindLine = (record) => [kindOf(record), BINDINGS[record.binding]?.label, formatDate(record.when)].filter(Boolean).join(' · ')
 const ratio = (value) => value.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')
-const plural = (n) => `${n} ${n === 1 ? 'publication' : 'publications'}`
+const plural = (n, noun = 'publication') => `${n} ${noun}${n === 1 ? '' : 's'}`
 const linkTo = (id) => ({ view: 'publications', [PARAM]: id })
 /** A series member in its series' list: its number where the title doesn't already carry it (a handbook's, not a report's year). */
 const memberLabel = (member) => {
   const number = member.series?.number
   const prefix = number && !member.title.includes(String(number)) ? `No. ${number} · ` : ''
-  return `${prefix}${member.title}${member.edition ? ` · ${member.edition}` : ''}`
+  return `${prefix}${member.title}`
 }
 
 export const PublicationsView = () => {
@@ -112,8 +126,7 @@ export const PublicationsView = () => {
       const next = { ...before, ...patch }
       const state = { ...(globalThis.history?.state ?? {}), publicationsIndex: next }
       const url = new URL(globalThis.location.href)
-      if (next.layout === 'grid') url.searchParams.set('part', next.part)
-      else url.searchParams.delete('part')
+      writeGrid(url, next)
       writeHistory(url, { state, replace: true })
       return next
     })
@@ -126,10 +139,9 @@ export const PublicationsView = () => {
     if (next) url.searchParams.set(PARAM, next)
     else url.searchParams.delete(PARAM)
     url.searchParams.delete(OPEN)
-    url.searchParams.delete('part')
+    writeGrid(url, next ? null : browse)
     url.searchParams.delete(SEARCH_KEY)
     if (!next) {
-      if (browse.layout === 'grid') url.searchParams.set('part', browse.part)
       if (browse.query) url.searchParams.set(SEARCH_KEY, browse.query)
     }
     setOpenId(null)
@@ -168,12 +180,19 @@ const PublicationIndex = ({ browse, onBrowse, openId, onOpen }) => {
   const { kind, ...otherFilters } = filters
   const filtered = LISTED.filter((record) => matchesQuery(record, query) && matchesFilters(record, otherFilters))
   const found = filtered.filter((record) => !kind || kind === record.kind)
-  if (layout === 'grid') found.sort(SORTS[sort]?.compare ?? SORTS.date.compare)
+  // A book held in several printings is listed once. Only the grid can lay every printing out.
+  const separate = layout === 'grid' && browse.printings === 'all'
+  const gather = (records) => separate ? records.map((record) => ({ lead: record, printings: [record] })) : worksOf(records)
+  const works = gather(found)
+  if (layout === 'grid') {
+    const { compare } = SORTS[sort] ?? SORTS.date
+    works.sort((a, b) => compare(a.lead, b.lead))
+  }
   const active = Object.values(otherFilters).filter(Boolean).length
   const narrowed = Boolean(query.trim() || kind || active)
   const selected = kindId(kind)
   const tabs = [null, ...ordered].map((value) => {
-    const count = value ? filtered.filter((record) => record.kind === value).length : filtered.length
+    const count = gather(value ? filtered.filter((record) => record.kind === value) : filtered).length
     const label = value ? KIND_LABELS[value] ?? value : 'All'
     return { id: kindId(value), label: <>{label}<sup>{count}</sup></> }
   })
@@ -223,30 +242,32 @@ const PublicationIndex = ({ browse, onBrowse, openId, onOpen }) => {
         </div>
       </DirectoryTools>
       <div role="tabpanel" id={`pub-kind-panel-${selected}`} aria-labelledby={`pub-kind-tab-${selected}`}>
-        {narrowed && <DirectoryStatus count={`${found.length} of ${plural(LISTED.length)}`} onClear={clear} />}
-        {layout === 'grid' && <CoverGridTools records={found} part={browse.part} onChange={part => change({ part })} />}
+        {narrowed && <DirectoryStatus count={`${works.length} of ${plural(gather(LISTED).length, separate ? 'printing' : 'publication')}`} onClear={clear} />}
+        {layout === 'grid' && <CoverGridTools records={found} part={browse.part} printings={browse.printings} onChange={change} />}
         {!found.length
           ? <div className="pubs__panel"><p className="pubs__none">No publication matches.</p></div>
           : layout === 'grid'
-            ? browse.part === 'front' ? <Covers records={found} /> : <CoverGrid records={found} part={browse.part} linkTo={linkTo} />
-            : <Shelves records={found} grouping={grouping} covers={layout === 'covers'} openId={openId} onOpen={onOpen}
+            ? browse.part === 'front' ? <Covers works={works} /> : <CoverGrid works={works} part={browse.part} linkTo={linkTo} />
+            : <Shelves works={works} grouping={grouping} covers={layout === 'covers'} openId={openId} onOpen={onOpen}
                 facing={facing} onFace={(id, face) => onBrowse({ facing: { ...facing, [id]: face } })} />}
       </div>
     </section>
   )
 }
 
-const Covers = ({ records }) => (
+const Covers = ({ works }) => (
   <div className="pubs__panel">
     <div className="pubs__grid">
-      {records.map((record) => (
+      {works.map(({ lead: record, printings }) => (
         <SiteLink key={record.id} to={linkTo(record.id)} className="pubs__card" onPointerEnter={loadStage} onFocus={loadStage}>
           <span className="pubs__thumb"><FlatCover record={record} surfaces={surfacesOf(record)} /></span>
           <span className="pubs__card-text">
-            <span className="pubs__title">{record.title}{record.edition ? <span className="pubs__edition"> · {datesInText(record.edition)}</span> : null}</span>
+            <span className="pubs__title">{record.title}{record.edition && printings.length === 1 ? <span className="pubs__edition"> · {datesInText(record.edition)}</span> : null}</span>
             {record.authors.length > 0 ? <span className="pubs__issuer">{bylineOf(record)}</span> :
               record.issuers[0] && !record.title.includes(record.issuers[0].name) && <span className="pubs__issuer">{record.issuers[0].name}</span>}
-            <span className="pubs__dated">{[record.artworkCode ?? kindOf(record), formatDate(record.when)].filter(Boolean).join(' · ')}</span>
+            <span className="pubs__dated">{(printings.length > 1
+              ? [kindOf(record), plural(printings.length, 'printing')]
+              : [record.artworkCode ?? kindOf(record), formatDate(record.when)]).filter(Boolean).join(' · ')}</span>
           </span>
         </SiteLink>
       ))}
@@ -254,12 +275,14 @@ const Covers = ({ records }) => (
   </div>
 )
 
-const Shelves = ({ records, grouping, covers, openId, onOpen, facing, onFace }) => {
-  const groups = groupRecords(records, grouping)
+const Shelves = ({ works, grouping, covers, openId, onOpen, facing, onFace }) => {
+  const groups = groupRecords(works.map(({ lead }) => lead), grouping)
+  const byLead = new Map(works.map((work) => [work.lead, work.printings]))
+  const printingsOf = (lead) => byLead.get(lead)
   // When a book goes back, the reader's place returns to its spine.
   const putBack = useRef(null)
   const take = (id) => {
-    if (!id) putBack.current = openId
+    if (!id) putBack.current = works.find(({ printings }) => printings.some((record) => record.id === openId))?.lead.id
     onOpen(id)
   }
   useEffect(() => {
@@ -271,13 +294,14 @@ const Shelves = ({ records, grouping, covers, openId, onOpen, facing, onFace }) 
     <div className="pubs__shelves">
       {groups.map((group) => (
         <Shelf key={group.id} group={group} covers={covers} openId={openId} onOpen={take}
-          face={facing[group.id]} onFace={onFace} kindLine={kindLine} />
+          face={facing[group.id]} onFace={onFace} kindLine={kindLine} printingsOf={printingsOf} />
       ))}
       <div className="pubs__shelf-info">
         <InfoDialog title="How the shelf works" label="How the shelf works">
-          <p>Swipe or drag a row to browse. Select a book to see its cover and details, or use the arrow keys to move between books. Escape puts it back.</p>
+          <p>Swipe or drag a row to browse. Select a book to see its cover and details, and select it again to see it full screen. Use the arrow keys to move between books. Escape puts it back.</p>
+          <p>A handbook printed more than once stands on the shelf once. Take it down to switch between its printings.</p>
           <p>Search for HB11 to see the covers of Handbook 11. Use the artwork code HB11B to find the April 1960 copy with a handwritten title on its spine.</p>
-          <p>Search for HB and choose Grid to compare fronts, spines, backs and full covers. Filters can separate documented sides from inferred designs. Plain and inferred spines have browsing labels on the shelf. Open the book for the drawings, sources and estimates.</p>
+          <p>Search for HB and choose Grid to compare fronts, spines, backs and full covers. Every printing lays them all out side by side. Filters can separate documented sides from inferred designs. Plain and inferred spines have browsing labels on the shelf. Open the book for the drawings, sources and estimates.</p>
         </InfoDialog>
       </div>
     </div>
@@ -291,16 +315,20 @@ const PublicationPage = ({ record }) => {
   const theme = useSiteTheme()
   const [selectedArtwork, setSelectedArtwork] = useState({})
   const [inspect, setInspect] = useState(null)
+  const [full, setFull] = useState(false)
   const surfaces = useMemo(() => surfacesOf(record, selectedArtwork), [record, selectedArtwork])
   const p = proportionsOf(record)
   const wrap = assetUrl(record, record.wrap?.file)
   const series = seriesMembers(record, LISTED)
-  const otherCopies = record.series?.number == null ? [] : series.filter(other =>
-    other.id !== record.id && other.series.number === record.series.number)
-  const sequence = series.length > 1 ? series : LISTED
-  const at = sequence.indexOf(record)
-  const previous = at > 0 ? sequence[at - 1] : null
-  const next = at >= 0 && at < sequence.length - 1 ? sequence[at + 1] : null
+  // The steps and the series list go book by book; this book's other printings have their own list.
+  const seriesWorks = worksOf(series)
+  const inSeries = seriesWorks.length > 1
+  const sequence = inSeries ? seriesWorks : worksOf(LISTED)
+  const at = sequence.findIndex(({ printings }) => printings.includes(record))
+  const printings = sequence[at]?.printings ?? [record]
+  const otherCopies = printings.filter(other => other !== record)
+  const previous = sequence[at - 1]?.lead
+  const next = at >= 0 ? sequence[at + 1]?.lead : null
   const available = SURFACES.filter(name => inspectable(record, surfaces[name]))
   const binding = BINDINGS[record.binding]
   return (
@@ -312,7 +340,7 @@ const PublicationPage = ({ record }) => {
             {previous
               ? <SiteLink to={linkTo(previous.id)} className="pub__step" title={previous.title} aria-label={`Previous: ${previous.title}`}>‹</SiteLink>
               : <span className="pub__step" aria-hidden="true">‹</span>}
-            <span className="pub__step-at">{sequence === series ? 'Series · ' : ''}{at + 1} / {sequence.length}</span>
+            <span className="pub__step-at">{inSeries ? 'Series · ' : ''}{at + 1} / {sequence.length}</span>
             {next
               ? <SiteLink to={linkTo(next.id)} className="pub__step" title={next.title} aria-label={`Next: ${next.title}`}>›</SiteLink>
               : <span className="pub__step" aria-hidden="true">›</span>}
@@ -322,12 +350,13 @@ const PublicationPage = ({ record }) => {
       <div className="pub__layout">
         <div className="pub__stage">
           <Suspense fallback={<div className="pub-stage"><div className="pub-stage__frame"><p className="pub-stage__status" role="status">Loading the 3D view…</p></div></div>}>
-            <BookStage record={record} surfaces={surfaces} theme={theme.name} />
+            <BookStage record={record} surfaces={surfaces} theme={theme.name} onExpand={() => setFull(true)} />
           </Suspense>
-          {available.length > 0 && <div className="pub__stage-links" role="group" aria-label="Inspect artwork">
+          <div className="pub__stage-links" role="group" aria-label="Inspect artwork">
+            <button type="button" aria-haspopup="dialog" onClick={() => setFull(true)}>Full screen</button>
             {canUnfold(record, surfaces) && <button type="button" aria-haspopup="dialog" onClick={() => setInspect('binding')}>Full cover</button>}
             {available.map(name => <button type="button" key={name} aria-haspopup="dialog" onClick={() => setInspect(name)}>View {SURFACE_LABELS[name].toLowerCase()}</button>)}
-          </div>}
+          </div>
           {binding && !binding.built && (
             <p className="pub__model-note">{record.binding === 'unknown'
               ? 'Binding unknown. The model uses a plain page block.'
@@ -349,7 +378,7 @@ const PublicationPage = ({ record }) => {
                 {otherCopies.map(other => (
                   <SiteLink key={other.id} to={linkTo(other.id)}>
                     <FlatCover record={other} surfaces={surfacesOf(other)} />
-                    <span>{datesInText(other.edition) || formatDate(other.when) || other.title}</span>
+                    <span>{printingLabel(other)}</span>
                   </SiteLink>
                 ))}
               </div>
@@ -488,15 +517,15 @@ const PublicationPage = ({ record }) => {
             </section>
           )}
 
-          {series.length > 1 && (
-            <Disclosure className="pub__section" summary={`In this series (${series.length})`} defaultOpen={series.length <= 8}>
+          {inSeries && (
+            <Disclosure className="pub__section" summary={`In this series (${seriesWorks.length})`} defaultOpen={seriesWorks.length <= 8}>
               <ol className="pub__series">
-                {series.map((member) => (
+                {seriesWorks.map(({ lead: member, printings: copies }) => (
                   <li key={member.id}>
-                    {member === record
+                    {copies === printings
                       ? <span aria-current="page">{memberLabel(member)}</span>
                       : <SiteLink to={linkTo(member.id)}>{memberLabel(member)}</SiteLink>}
-                    {member.when && <span className="pub__small">{formatDate(member.when)}</span>}
+                    {(copies.length > 1 || member.when) && <span className="pub__small">{copies.length > 1 ? plural(copies.length, 'printing') : formatDate(member.when)}</span>}
                   </li>
                 ))}
               </ol>
@@ -513,6 +542,7 @@ const PublicationPage = ({ record }) => {
           )}
         </div>
       </div>
+      {full && <FullBook record={record} surfaces={surfaces} printings={printings} onClose={() => setFull(false)} />}
       {inspect && <ArtworkDialog record={record} initial={inspect} surfaces={surfaces} onClose={() => setInspect(null)} />}
     </article>
   )

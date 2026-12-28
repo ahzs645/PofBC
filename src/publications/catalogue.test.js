@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import {
   RASTER, SURFACES, bylineOf, compareRecords, facetOptions, groupRecords, matchesFilters, matchesQuery, modelBindingOf,
   normaliseRecord, proportionsOf, recordProblems, seriesMembers, seriesProblems, surfacesOf, thumbFileOf, withSeries,
-  wrapRegions, yearIn, isShared, SHARED_ARTWORK, filesOf, surfaceChoicesOf
+  wrapRegions, yearIn, isShared, SHARED_ARTWORK, filesOf, surfaceChoicesOf, worksOf
 } from './catalogue.js'
 import { BINDING_ORDER, canUnfold, handbookFile, inferredParts, unfoldHandbook } from './handbook.js'
 import { handbookArchive } from './handbookArchive.js'
@@ -253,6 +253,24 @@ test('numbered shelves keep printings together and the largest series first with
 })
 
 const museum = records.filter(book => book.series?.id === 'bc-provincial-museum-handbooks')
+
+test('the printings of one handbook number are one book, and nothing is lost in gathering them', () => {
+  const works = worksOf(records)
+  assert.deepEqual(works.flatMap(work => work.printings).map(book => book.id).sort(), records.map(book => book.id).sort())
+  assert.ok(works.every(({ lead, printings }) => printings.includes(lead)))
+  const handbooks = worksOf(museum)
+  assert.equal(handbooks.length, 45)
+  assert.equal(new Set(handbooks.map(({ lead }) => lead.series.number)).size, 45)
+  // Annual reports of different years, and books in no series, stay separate.
+  assert.equal(works.length - handbooks.length, records.length - museum.length)
+  // The colour cover stands for the book rather than the microfilm, whatever order they come in.
+  const twenty = museum.filter(book => book.series.number === 20)
+  assert.equal(worksOf(twenty)[0].lead.artworkCode, 'HB20B')
+  assert.equal(worksOf([...twenty].reverse())[0].lead.artworkCode, 'HB20B')
+  assert.deepEqual(worksOf(twenty)[0].printings.map(book => book.artworkCode), ['HB20A', 'HB20B', 'HB20C'])
+  // A search for one printing shows that printing.
+  assert.equal(worksOf(records.filter(book => matchesQuery(book, 'HB20A')))[0].lead.artworkCode, 'HB20A')
+})
 
 test('every museum handbook number has an illustrated cover and keeps its source', () => {
   const numbers = new Set(museum.map(book => book.series.number))

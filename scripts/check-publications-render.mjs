@@ -10,7 +10,7 @@ import react from '@vitejs/plugin-react'
 import { strFromU8, unzipSync } from 'fflate'
 import { Resvg } from '@resvg/resvg-js'
 import { handbookArchive } from '../src/publications/handbookArchive.js'
-import { surfacesOf } from '../src/publications/catalogue.js'
+import { surfacesOf, worksOf } from '../src/publications/catalogue.js'
 import { BINDING_ORDER, HANDBOOK_SERIES, handbookFile, unfoldHandbook } from '../src/publications/handbook.js'
 
 const base = '/PofBC/'
@@ -35,17 +35,42 @@ try {
   }
 
   for (const part of ['front', 'spine', 'back', 'binding', 'margins']) {
-    const html = render({ q: 'HB', part })
+    const html = render({ q: 'HB', part, printings: 'all' })
     assert.equal(html.match(/class="pubs__card"/g)?.length, books.length, part)
-    assert.ok(html.includes('Download ' + books.length + ' handbooks'), part)
+    assert.ok(html.includes('Download ' + books.length + ' printings'), part)
     if (part !== 'front') assert.ok(html.includes('data-part="' + part + '"'))
     for (const book of books) assert.ok(html.includes(book.artworkCode), book.id)
   }
-  const margins = render({ q: 'HB07', part: 'margins' })
+  // By default a book is one card, one spine and one entry in its series, however many printings it has.
+  const works = worksOf(books)
+  for (const part of ['front', 'spine', 'back', 'binding', 'margins']) {
+    const html = render({ q: 'HB', part })
+    assert.equal(html.match(/class="pubs__card"/g)?.length, works.length, part)
+    assert.ok(html.includes('Download ' + books.length + ' printings'), part)
+  }
+  const shelf = render({})
+  assert.equal(shelf.match(/data-book="/g)?.length, worksOf(LISTED).length)
+  // Any printing's link takes its book down, showing that printing, with the others beside it.
+  for (const { lead, printings } of works) {
+    for (const record of printings) {
+      const html = render({ open: record.id })
+      assert.equal(html.match(/data-out="true"/g)?.length, 1, record.id)
+      assert.ok(html.includes('id="lectern-' + record.id + '"'), record.id)
+      assert.ok(html.includes('data-book="' + lead.id + '"'), record.id)
+      assert.equal(html.includes('class="pub-printings"'), printings.length > 1, record.id)
+      assert.ok(html.includes('Full screen'), record.id)
+    }
+  }
+  const page = render({ publication: 'museum-handbook-20-edible-plants-1962' })
+  assert.ok(page.includes('In this series (' + works.length + ')'))
+  assert.ok(page.includes('20 / ' + works.length))
+  assert.ok(page.includes('Full screen'))
+
+  const margins = render({ q: 'HB07', part: 'margins', printings: 'all' })
   assert.equal(margins.match(/class="pub-art__guides"/g)?.length, 3)
   assert.ok(margins.includes('First text 123 from top'))
   assert.ok(margins.includes('First text 83 from top'))
-  const seven = render({ q: 'HB07', part: 'binding' })
+  const seven = render({ q: 'HB07', part: 'binding', printings: 'all' })
   for (const code of ['HB07A', 'HB07B', 'HB07C']) assert.ok(seven.includes('Enlarge ' + code + ' full cover'))
   assert.ok(!seven.includes('HB08A'))
   assert.ok(seven.includes('Inferred spine and back'))

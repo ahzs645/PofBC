@@ -315,6 +315,39 @@ export const seriesMembers = (record, records) => (record.series
   ? records.filter((other) => other.series?.id === record.series.id).sort(byVolume)
   : [])
 
+/**
+ * Copies of one numbered volume are the same book in different printings. A run of annual reports
+ * numbers its members by year, so each stays a book of its own; so does anything unnumbered.
+ */
+const workOf = (record) => (record.series?.number == null ? record.id : `${record.series.id}#${record.series.number}`)
+
+/** How much of a hexadecimal paper colour is colour: near 0 for the greys of a microfilmed cover. */
+const colourOf = (stock) => {
+  const channels = String(stock ?? '').match(/[a-f\d]{2}/gi)?.map((value) => parseInt(value, 16)) ?? [0]
+  return Math.max(...channels) - Math.min(...channels)
+}
+
+/** Which printing stands for the book: a cover in colour first, then the most sides on record. */
+const standing = (record) => (colourOf(record.stock) >= 40 ? 1.5 : 0) +
+  Object.values(record.surfaces).filter((surface) => surface.file && surface.evidence !== 'inferred').length
+
+/**
+ * Records gathered into books, in incoming order: each `{ lead, printings }`, where `lead` is the
+ * printing shown for the book. Pass only the records that match a search, and the lead matches too.
+ */
+export const worksOf = (records) => {
+  const works = new Map()
+  for (const record of records) {
+    const key = workOf(record)
+    if (!works.has(key)) works.set(key, [])
+    works.get(key).push(record)
+  }
+  return [...works.values()].map((copies) => {
+    const printings = copies.sort(compareBySeries)
+    return { printings, lead: printings.reduce((best, record) => (standing(record) > standing(best) ? record : best)) }
+  })
+}
+
 /** Problems with a record, in words. An empty list means it can be shown. */
 export const recordProblems = (record) => {
   const problems = []

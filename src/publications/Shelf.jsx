@@ -4,6 +4,7 @@ import { datesInText } from '../site/dates.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { surfacesOf } from './catalogue.js'
 import { CssBook } from './CssBook.jsx'
+import { FullBook } from './FullBook.jsx'
 import { Lectern } from './Lectern.jsx'
 
 const TITLES = {
@@ -69,11 +70,13 @@ const centre = (row, book) => {
   row.scrollLeft = book.offsetLeft + (book.offsetWidth - row.clientWidth) / 2
 }
 
-export const Shelf = ({ group, covers, openId, onOpen, face, onFace, kindLine }) => {
+/** `printingsOf` gives every printing of a book on the shelf; the one taken down shows in its place. */
+export const Shelf = ({ group, covers, openId, onOpen, face, onFace, kindLine, printingsOf }) => {
   const { records } = group
+  const [full, setFull] = useState(false)
   const title = TITLES[group.id] ?? group.title
-  const at = records.findIndex((record) => record.id === openId)
-  const down = records[at]
+  const at = records.findIndex((record) => printingsOf(record).some(({ id }) => id === openId))
+  const down = at < 0 ? undefined : printingsOf(records[at]).find(({ id }) => id === openId)
   const short = records.length <= 4
   const faceOut = face ?? (covers || short)
   // Give the long run some face-out illustrations at first. A deliberate turn of the
@@ -183,30 +186,39 @@ export const Shelf = ({ group, covers, openId, onOpen, face, onFace, kindLine })
       <div className="pubs__row" ref={row} onPointerDown={start} onPointerMove={move} onKeyDown={handleKeys}
         onWheel={() => { anchor.current = null }} onDragStart={(event) => event.preventDefault()}>
         <div className="pubs__strip">
-          {records.map((record) => (
-            <SiteLink
-              key={record.id}
+          {records.map((lead, i) => {
+            const isDown = i === at
+            const record = isDown ? down : lead
+            const count = printingsOf(lead).length
+            const copy = isDown || count === 1 ? datesInText(record.edition) : `${count} printings`
+            return <SiteLink
+              key={lead.id}
               to={{ view: 'publications', publication: record.id }}
               className="pubs__book"
               {...displayProps(record)}
-              data-book={record.id}
-              data-out={record === down || undefined}
-              data-face={faceOut || record === down || samples?.has(record) || undefined}
-              title={[record.title, datesInText(record.edition)].filter(Boolean).join(' · ')}
-              aria-label={[record.title, datesInText(record.edition), kindLine(record)].filter(Boolean).join(', ')}
-              aria-expanded={record === down}
+              data-book={lead.id}
+              data-out={isDown || undefined}
+              data-face={faceOut || isDown || samples?.has(lead) || undefined}
+              title={[record.title, copy, isDown && 'Open full screen'].filter(Boolean).join(' · ')}
+              aria-label={[record.title, copy, kindLine(record), isDown && 'open full screen'].filter(Boolean).join(', ')}
+              aria-expanded={isDown}
               onClick={(event) => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
                 event.preventDefault()
-                if (!event.detail || !drag.current?.moved) onOpen(record === down ? null : record.id)
+                if (event.detail && drag.current?.moved) return
+                // The first selection takes the book down; selecting it again fills the screen.
+                if (isDown) setFull(true)
+                else onOpen(record.id)
               }}
             >
               <CssBook record={record} surfaces={surfacesOf(record)} size="shelf" />
             </SiteLink>
-          ))}
+          })}
         </div>
       </div>
-      {down && <Lectern record={down} surfaces={surfacesOf(down)} previous={records[at - 1]} next={records[at + 1]} kindLine={kindLine(down)} onOpen={onOpen} />}
+      {down && <Lectern record={down} surfaces={surfacesOf(down)} previous={records[at - 1]} next={records[at + 1]} kindLine={kindLine(down)} onOpen={onOpen}
+        printings={printingsOf(records[at])} bookId={records[at].id} onFull={() => setFull(true)} />}
+      {down && full && <FullBook record={down} printings={printingsOf(records[at])} onClose={(id) => { setFull(false); if (id !== down.id) onOpen(id) }} />}
     </section>
   )
 }

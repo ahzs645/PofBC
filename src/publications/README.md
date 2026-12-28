@@ -5,19 +5,24 @@ Books, handbooks and reports at `?view=publications`. Each publication is one fo
 ## Browsing
 
 The shelf opens by series, ordered by volume number. Short rows show the covers. The museum
-handbook row mixes illustrated fronts with spines and keeps printings of one number together.
+handbook row mixes illustrated fronts with spines. A handbook held in several printings is one
+book on the shelf, in the grid and in its series list (`worksOf` in `catalogue.js`). A colour cover
+stands for it before a microfilmed one, then the printing with the most sides on record. Each
+printing keeps its own record, address and artwork code, and is chosen from the book.
 Use the book icon on a row to turn just that row, or the switch at the top to change all rows.
 Drag, swipe or use the arrow keys to browse. Select a publication to see its summary, inspect
-the cover or open the record and 3D model. Escape returns focus to the selected book.
+the cover or open the record and 3D model. Select it again, or press **Full screen**, to fill the
+window with the 3D model. Clicking the model on a record page does the same. Escape returns focus
+to the selected book.
 
 Search for `HB05`, `No. 5` or `Handbook 5` to see all the copies of one number. Enter an
 artwork code such as `HB05B` or a full export filename to locate one printing. A search can
 also include names, title words and dates. The Series and Artwork filters narrow the list
 to a single series, to recorded spines, to books with back covers or to gaps in the evidence.
-Search for `HB` in Grid to see all the printings. Select Fronts, Spines, Backs, Full covers or Margins.
-A link such as `?view=publications&q=HB07&part=binding` opens a comparison. Download the visible
+Search for `HB` in Grid and choose **Every printing** to see them all. Select Fronts, Spines, Backs, Full covers or Margins.
+A link such as `?view=publications&q=HB07&part=binding&printings=all` opens a comparison. Download the visible
 handbooks as a ZIP of individual drawings, assembled covers and a source catalogue.
-`?view=publications&q=HB07&part=margins` compares the positions of the three headings.
+`?view=publications&q=HB07&part=margins&printings=all` compares the positions of the three headings.
 **Show margins** in the front viewer compares the drawing with the source on a common frame.
 **View spine** turns the recorded edge horizontally for reading. **Enlarge front** and
 **Enlarge back** open the same viewer. Use +, − and 0 to zoom or fit. Downloads keep the
@@ -195,4 +200,5 @@ its record ID, evidence and sources. Keep using the record IDs in links.
 - `Lectern.jsx`: a book taken down from the shelf, in place: it comes forward to its cover, the cover
   opens on a lettered title page (marked generated until the inside is scanned), it turns over, and
   steps along its shelf. On every screen the summary sits below its own row. Its address is `?view=publications&open=<id>`, replaced in place.
+- `FullBook.jsx` fills the window with the 3D book. `Printings.jsx` switches between a book's printings, there and on the shelf.
 - `BookStage.jsx`, `bookScene.js` and `bookModel.js`: the WebGL book. three.js loads only when a book is opened.
