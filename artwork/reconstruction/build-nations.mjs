@@ -1,4 +1,4 @@
-// Run npm install in this directory and npm ci at the repository root.
+// Run npm ci in this directory and at the repository root.
 // POFBC_FITTER=potrace selects the external Potrace 1.16 contour fitter.
 // Rebuilding the website itself uses only the committed paths and thumbnails.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -32,8 +32,9 @@ for (const nation of catalogue.nations) {
     if (logo.isVector) vectors.set(key, { logo, source })
     if (logo.isVector || logo.preferredSource) continue
     const master = componentSource(key)
-    const localOnly = !master || !held.has(master)
-    const { note, attention } = reviewFor(key, logo, localOnly)
+    if (master && !held.has(master)) throw Error('Check the source of ' + key + ' in ' + nation.id)
+    const localOnly = !master
+    const { note, attention } = reviewFor(key, logo)
     const title = logo.label
     records.set(key, { localOnly, id: logo.id, source, title, note, attention, logo, settings: localOnly ? localFit(key, fitFor(key)) : fitFor(key) })
   }

@@ -218,28 +218,63 @@ const rings = drawing => drawing.svg.replace('</svg>', `  <g id="rings" stroke="
   </g>
 </svg>`)
 
-// Follow the alpha channel for the recessed edge. Two gradients preserve the
-// warm vertical change and the off-centre light across the right wing.
+// The published alpha channel separates the face from the recessed edges.
 const relief = ({ data }) => {
   for (let i = 0; i < data.length; i += 4) {
     data.set(data[i + 3] >= 235 ? [198, 107, 80] : [116, 64, 41], i)
   }
 }
 const copper = drawing => {
+  // Fit the central reflections and the warm ends of the wings separately.
+  // One path cuts all the reflected colours to the same face. The soft
+  // shadow belongs to the relief, and leaves the openings transparent.
   const face = drawing.svg.match(/    <path id="ink-2".+/)[0]
-  const shade = face.replace('id="ink-2" fill="#c66b50"', 'id="highlight" fill="url(#glow)"')
-  return drawing.svg.replace('  <g id="artwork"', `  <defs>
+  const mask = face.replace('id="ink-2" fill="#c66b50"', 'clip-rule="evenodd"')
+  const [sx, sy] = drawing.svg.match(/scale\(([\d.]+) -([\d.]+)\)/).slice(1).map(Number)
+  const rect = (id) => `<rect width="${Math.round(drawing.width / sx)}" height="${Math.round(drawing.height / sy)}" fill="url(#${id})"/>`
+  const reflection = (id, x, y, radius, ink, opacity) =>
+    `<radialGradient id="${id}" cx="${x}" cy="${y}" r="${radius}">
+      <stop stop-color="${ink}" stop-opacity="${opacity}"/>
+      <stop offset=".45" stop-color="${ink}" stop-opacity="${opacity * .73}"/>
+      <stop offset="1" stop-color="${ink}" stop-opacity="0"/>
+    </radialGradient>`
+  const gradients = `  <defs>
     <linearGradient id="copper" x1="0" x2="0" y1="1" y2="0">
-      <stop stop-color="#522818"/><stop offset=".18" stop-color="#aa562e"/><stop offset=".36" stop-color="#ba624e"/>
-      <stop offset=".49" stop-color="#f58058"/><stop offset=".59" stop-color="#f9a560"/>
-      <stop offset=".74" stop-color="#b35b4b"/><stop offset=".95" stop-color="#412422"/><stop offset="1" stop-color="#251917"/>
+      <stop stop-color="#4b2219"/><stop offset=".16" stop-color="#a85431"/>
+      <stop offset=".29" stop-color="#a95239"/><stop offset=".42" stop-color="#c0654a"/>
+      <stop offset=".54" stop-color="#ce7053"/><stop offset=".68" stop-color="#b15c49"/>
+      <stop offset=".81" stop-color="#743933"/><stop offset=".96" stop-color="#321d1a"/>
+      <stop offset="1" stop-color="#23191a"/>
     </linearGradient>
-    <radialGradient id="glow" cx=".86" cy=".56" r=".34">
-      <stop stop-color="#ffe078" stop-opacity=".94"/><stop offset="1" stop-color="#ffbb53" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <g id="artwork"`).replace(face, () =>
-    face.replace('fill="#c66b50"', 'fill="url(#copper)" stroke="#ffdda4" stroke-opacity=".58" stroke-width="12" stroke-linejoin="round"') + '\n' + shade)
+    ${reflection('left', .105, .51, .258, '#ff985a', 1)}
+    ${reflection('right', .861, .587, .26, '#ffac4c', 1)}
+    ${reflection('centre', .488, .362, .312, '#ffb165', 1)}
+    <filter id="relief" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.17"/>
+      <feOffset dy="1.8" result="base"/>
+      <feFlood flood-color="#471909" flood-opacity=".76"/>
+      <feComposite in2="base" operator="in" result="cast"/>
+      <feOffset in="SourceAlpha" dx="-.52" dy=".82" result="top"/>
+      <feComposite in="SourceAlpha" in2="top" operator="out" result="light"/>
+      <feFlood flood-color="#ffc88a" flood-opacity=".72"/>
+      <feComposite in2="light" operator="in" result="glint"/>
+      <feOffset in="SourceAlpha" dx=".9" dy="-1.45" result="lower"/>
+      <feComposite in="SourceAlpha" in2="lower" operator="out" result="edge"/>
+      <feFlood flood-color="#3e1405" flood-opacity=".74"/>
+      <feComposite in2="edge" operator="in" result="shade"/>
+      <feMerge>
+        <feMergeNode in="cast"/><feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="shade"/><feMergeNode in="glint"/>
+      </feMerge>
+    </filter>
+  </defs>`
+  return drawing.svg.replace('  <g id="artwork"', gradients + '\n  <g filter="url(#relief)">\n  <g id="artwork"')
+    .replace('fill="#744029"', 'fill="#622a19" opacity=".52"')
+    .replace(face, () => `    <clipPath id="surface">${mask.trim()}</clipPath>
+    <g clip-path="url(#surface)">
+      ${['copper', 'left', 'right', 'centre'].map(rect).join('\n      ')}
+    </g>`)
+    .replace('</svg>', '  </g>\n</svg>')
 }
 
 // The hairline in the 131-pixel header is less than one source pixel high.

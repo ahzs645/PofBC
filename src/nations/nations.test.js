@@ -175,6 +175,9 @@ test('related artwork links are reciprocal and scoped to the same Nation', () =>
       for (const related of uses) assert.ok(artworkLinks(nation, related).sources.includes(logo))
     }
   }
+  const spuzzum = nationById('spuzzum')
+  const horizontal = spuzzum.logos.find(logo => logo.file.endsWith('spuzzum-horizontal.png'))
+  assert.deepEqual(artworkLinks(spuzzum, horizontal).sources.map(s => s.kind).sort(), ['emblem', 'wordmark'])
   for (const [id, dependent, primary] of [
     ['haida-nation', 'haida-nation-logo-2', 'haida-nation-logo'],
     ['kitsumkalum', 'kitsumkalum-logo-2', 'kitsumkalum-emblem'],

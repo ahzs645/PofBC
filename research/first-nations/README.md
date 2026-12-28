@@ -9,7 +9,7 @@ Names, other names, languages, websites, band numbers, treaties and acknowledgem
 once, in the registry in [bcdatamapper](https://github.com/ahzs645/bcdatamapper/tree/main/datascrapers/manual).
 [PGMaps](https://pgmaps.ahmadjalil.com/dev/acknowledgement) reads the same file. `registry/` is a copy,
 pinned in `pin.json` to one commit; **never edit it here**: the build and the tests refuse a changed copy.
-Only the logos are PofBC's own, filed under the registry's permanent ids.
+PofBC files each Nation’s published artwork under the registry’s permanent ID. The artwork belongs to the Nation.
 
 To correct a Nation's name, website, language or wording, change it in bcdatamapper, merge, then run
 
@@ -70,15 +70,15 @@ Rules for every file:
 Each logo belongs to the Nation that published it. If a Nation asks for its logo to be changed or
 removed, delete the file, change the record's status and rebuild.
 
-## Artwork review on 27 December 2026
+## Artwork review on 27 and 28 December 2026
 
-All 210 records were checked. The [catalogue](CATALOGUE.md) preserves the 178 published files available here for 165 governments. Eighteen source vectors open directly. For each of the other 160 files, the record opens on a preliminary vector study with the original, a 50% overlay, a comparison note and separate downloads. The two SVG files that embed bitmaps are in this latter group. The view keeps the light or dark ground specified by the publisher.
+The [catalogue](CATALOGUE.md) covers all 210 records. After the [follow-up search](artwork-2026-12-27.json), it holds 322 published files from 184 Nations. The [open leads](open-leads-2026-12-27.md) describe the remaining 26. The table above records the earlier search on 25 December.
 
-The [study inventory](reconstructions.json) records source and drawing digests. The review filter covers 97 drawings across 94 records. It calls attention to such details as small lettering, crests on a narrow header, and features blurred by a small source. Every reconstruction remains unofficial. Ask the Nation before using it.
+The directory opens 58 source vectors directly. Seventeen smaller images point to larger published versions. The remaining 247 files have separate, unofficial SVG studies, including studies of SVG files containing bitmaps. The original file and its credit remain available. Each drawing opens with a 50% comparison on its intended ground. The [PGMaps index](../../public/first-nations/logos.json) continues to use the published files.
 
-Haida Nation, Kitsumkalum, Lyackson and Tobacco Plains each have a second layout that uses a component from another source in the same record. Follow the links under each drawing in either direction. Each exported SVG contains its own paths. A shared group names its source and carries that source’s SHA-256. The build checks the reference, publisher record and embedded group. The [PGMaps index](../../public/first-nations/logos.json) still points to the published files.
+The [study inventory](reconstructions.json) records source, preview and drawing digests. The review filter identifies 98 drawings across 81 Nations where lettering, shading or other details still need care. The [ImageGen studies](../identity/arms-review-2026-12-27/imagegen/) show why the published originals govern fine details. Ask the Nation before using its artwork.
 
-A follow-up review found additional material for 19 governments and more variants for others. [Open leads](open-leads-2026-12-27.md) separates those 19 from the 26 still needing a first-party example. The wider review had 322 source files, including 144 additions that are absent from this branch. The catalogue only counts available originals. Some of the drawing instructions retain measurements for these further variants.
+Seventy drawings reuse components from another version published by the same Nation. For example, the Spuzzum horizontal arrangement combines its separate emblem and wordmark. Follow the links in either direction. The standalone SVG includes the shared paths, their source IDs and checksums. The build checks the references against the Nation’s own files.
 
 ## Rebuilding
 

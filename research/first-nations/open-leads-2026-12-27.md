@@ -1,6 +1,6 @@
 # Open artwork leads · 27 December 2026
 
-The [catalogue](CATALOGUE.md) has 45 records without a published file in this snapshot. The source review found artwork for 19 of those records. A further 26 remain open. The review covered the original leads and the [BC Assembly of First Nations directory](https://www.bcafn.ca/first-nations-bc). Each link below identifies a site or profile to check. A directory entry can establish where to look. It does not establish ownership of artwork shown alongside it.
+The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) now includes published examples for 19 of those Nations. The following 26 remain open. The review covered the original leads and the [BC Assembly of First Nations directory](https://www.bcafn.ca/first-nations-bc). Each link below identifies a site or profile to check. A directory entry can establish where to look. It does not establish ownership of artwork shown alongside it.
 
 | Nation | Finding |
 | --- | --- |
@@ -33,9 +33,9 @@ The [catalogue](CATALOGUE.md) has 45 records without a published file in this sn
 
 Keep the records open until a published example can be attributed to that Nation. Save its address, the original bytes, the date observed, any usage guidance and the file digest before making a comparison drawing.
 
-## Additional sources identified during review
+## Published files added during review
 
-These 19 records have leads or files from the follow-up review. Their original bytes have not been restored to this branch. The descriptions are research notes. They do not authorize a reconstructed substitute. The acquisition statuses in the catalogue are the original 25 December observations.
+The [source register](artwork-2026-12-27.json) records the files acquired for these 19 Nations. See the [catalogue](CATALOGUE.md) for links to the published files and their corresponding drawings.
 
 | Nation | What to check |
 | --- | --- |
