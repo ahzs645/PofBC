@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { brandFolder } from './paths.mjs'
-import { updateManifest } from './common.mjs'
+import { updateManifest } from '../../../vendor/brandkit/scripts/brands/common.mjs'
 
 const TEX_GYRE = ['GUST-FONT-LICENSE.txt', 'FONT-NOTICE.txt', 'texgyreheros-regular.otf', 'texgyreheros-bold.otf', 'texgyreheros-italic.otf', 'texgyreheros-bolditalic.otf']
 
@@ -28,7 +28,7 @@ export const folderOf = (id) => fileURLToPath(brandFolder(id))
 export const writeEraBrand = (brand) => {
   const url = new URL('brand.json', brandFolder(brand.id))
   writeFileSync(url, `${JSON.stringify(brand, null, 1)}\n`)
-  updateManifest(brand)
+  updateManifest(brand, new URL('../index.json', url))
   console.log(`${brand.id}: ${brand.templates?.length ?? 0} templates, ${brand.signatures?.length ?? 0} signatures, ${brand.departments?.items?.length ?? 0} ${brand.departments?.label?.toLowerCase() ?? 'department'} entries`)
 }
 

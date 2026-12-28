@@ -4,7 +4,7 @@
 // they give them and, where they give none (publications, advertising, insignia), proportions
 // measured from the drawings, as recorded in each template's description.
 
-import { g, HEROS_CAP as CAPR, inch, line, locked, pt, round, shelf, text } from './common.mjs'
+import { g, HEROS_CAP as CAPR, inch, line, locked, pt, round, shelf, text } from '../../../vendor/brandkit/scripts/brands/common.mjs'
 
 const W = 215.9 // letter
 const H = 279.4

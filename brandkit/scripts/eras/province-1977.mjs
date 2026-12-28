@@ -9,8 +9,9 @@
 //
 //   npm run brandkit:build -- bc-province-1977
 
-import { extendBrandPatterns } from '../lib/pattern-collections.mjs'
-import { box, cite, HEROS_CAP, hung, locked, pt, readJson, round, writeBrand } from '../lib/common.mjs'
+import { extendBrandPatterns } from '../../../vendor/brandkit/scripts/brands/pattern-collections.mjs'
+import { box, cite, HEROS_CAP, hung, locked, pt, readJson, round, writeBrand } from '../../../vendor/brandkit/scripts/brands/common.mjs'
+import * as patterns from '../lib/patterns/bc-province-1977.mjs'
 import { applications, guide } from '../lib/bc-province-1977-applications.mjs'
 import { illustrated } from '../lib/illustrations.mjs'
 import { provinceLibrary, writeMotion } from '../lib/bc-motion.mjs'
@@ -499,5 +500,5 @@ const motion = writeMotion(folder, provinceLibrary(brand, await loadBrandFontsFr
 brand.motion = motion.entry
 brand.files.push(...motion.files)
 
-await extendBrandPatterns(brand, folder)
+await extendBrandPatterns(brand, folder, patterns)
 writeBrand(new URL('brand.json', folder), brand)
