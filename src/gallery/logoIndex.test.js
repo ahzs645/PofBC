@@ -26,6 +26,15 @@ test('the Fisheries Renewal print and its preferred vector have distinct directo
   assert.deepEqual(placeOfEntry(collection, print, print.id), { ...design, 'mark-file': '1' })
 })
 
+test('departmental files retain the design in the address while opening a specific printing', () => {
+  const collection = GALLERY_COLLECTIONS.find(c => c.id === 'collected-shared-services-bc')
+  const design = entriesOf(collection).find(e => e.id === 'shared-services-bc-2015-rebuilt')
+  const place = placeOfEntry(collection, design)
+  assert.equal(place['internal-logo'], design.id)
+  assert.deepEqual(placeOfEntry(collection, design, design.id), { ...place, 'mark-file': '1' })
+  assert.deepEqual(placeOfEntry(collection, design, 'shared-services-bc-2015'), { ...place, 'mark-file': 'shared-services-bc-2015' })
+})
+
 test('holdings join on a shared link, through one another, and on nothing else', () => {
   const holding = (key, ...links) => ({ key, links, label: 'The same name' })
   const groups = (holdings) => joinHoldings(holdings).map((group) => group.map(({ key }) => key).join('+'))

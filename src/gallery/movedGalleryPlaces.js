@@ -55,6 +55,14 @@ export const departmentalPlace = (id, mark) => ({
   internal: DEPARTMENT_ADDRESSES[id] ?? id,
   ...(mark ? { 'internal-logo': mark } : {})
 })
+
+// The older departments accept only a design ID in internal-logo. Keep that
+// address valid and name an alternate file separately when one is selected.
+export const departmentalArtwork = (id, entryId, { mark, asFile }) => {
+  const design = isProgramCollection(id) ? mark : entryId
+  const file = mark !== design ? mark : asFile ? '1' : null
+  return { ...departmentalPlace(id, design), ...(file ? { 'mark-file': file } : {}) }
+}
 export const TRAVEL_PLACE = departmentalPlace(TRAVEL_COLLECTION, TRAVEL_LOGO)
 
 // Kept for the links written before the other departments moved.

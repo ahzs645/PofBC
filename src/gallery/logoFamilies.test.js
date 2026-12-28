@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { GALLERY_COLLECTIONS, collectionById, entriesOf, findGalleryEntry } from './collections.js'
 import {
   LOGO_APPLICATIONS, LOGO_FAMILIES, UNSETTLED_LOGOS, applicationOf, colourNamed, familyOf, isLogo, logoKeyOf,
-  nextSetup, preferredEntry, setupAddress, setupAt, setupsOf
+  nextSetup, preferredEntry, setupAddress, setupAt, setupsOf, versionAt
 } from './logoFamilies.js'
 
 const held = new Map(GALLERY_COLLECTIONS.map((collection) => [collection.id, new Set(entriesOf(collection).map(({ id }) => id))]))
@@ -58,6 +58,24 @@ test('an application is kept on its collection’s page, in a section of its own
     const listed = [...(collection.applications ?? []), ...(collection.artworkSections ?? []).filter(({ secondary }) => !secondary).flatMap((section) => section.entries)]
     for (const entry of applications) assert.ok(listed.includes(entry), `${collection.id}: ${entry.id}`)
   }
+})
+
+test('standalone marks keep their preferred artwork and give every source a working address', () => {
+  for (const entry of GALLERY_COLLECTIONS.flatMap(entriesOf)) {
+    if (entry.kind !== 'collected' || familyOf(entry) || entry.paletteGroup || !entry.versions) continue
+    assert.equal(versionAt(entry, entry.id), null, entry.id)
+    if (entry.asset.reconstructionOf) assert.equal(versionAt(entry, entry.asset.reconstructionOf), null)
+    for (const { id } of entry.versions) {
+      const { mark, asFile } = setupAddress({ entry, version: id })
+      assert.equal(findGalleryEntry(mark).id, entry.id)
+      assert.equal(versionAt(entry, mark, asFile), id, entry.id)
+    }
+  }
+  const seal = findGalleryEntry('energy-commission-seal')
+  assert.equal(seal.asset.id, 'redrawn-energy-commission-seal')
+  assert.equal(versionAt(seal, seal.id, true), seal.id)
+  assert.equal(versionAt(seal, 'energy-commission-seal-1973'), 'energy-commission-seal-1973')
+  assert.equal(versionAt(seal, 'fisheries-renewal-black', true), null)
 })
 
 test('a family’s page offers each file of each entry once, by layout and colour', () => {

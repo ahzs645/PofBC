@@ -43,9 +43,9 @@ const PublishedSources = ({ designId }) => {
  * A collected mark. For a logo held in several layouts or colours, `setup` is the version open,
  * `choices` its controls and `title` the logo's name; one held as a single entry has its own.
  */
-export const CollectedMarkView = ({ entry, setup, choices, title }) => entry.paletteGroup
+export const CollectedMarkView = ({ entry, setup, choices, title, onChooseFile }) => entry.paletteGroup
   ? <CollectedPaletteView key={entry.id} entry={entry} choices={choices} title={title} />
-  : <SourceMarkView entry={entry} setup={setup} choices={choices} title={title} />
+  : <SourceMarkView entry={entry} setup={setup} choices={choices} title={title} onChooseFile={onChooseFile} />
 
 /** How the file was made and what the preview does to it, for the "i" beside the name. */
 export const AboutArtwork = ({ asset, display, theme }) => (
@@ -70,15 +70,8 @@ export const AboutArtwork = ({ asset, display, theme }) => (
   </dl>
 )
 
-const SourceMarkView = ({ entry, setup, choices, title }) => {
-  const [chosen, setVersion] = useState(() => {
-    const params = new URLSearchParams(globalThis.location?.search ?? '')
-    const requested = params.get('mark')
-    // A design link opens its default artwork. Individual alternate versions remain selectable.
-    if (params.get('mark-file') !== '1' && (requested === entry.id || (requested && requested === entry.asset.reconstructionOf))) return null
-    return entry.versions?.find((each) => each.id === requested)?.id ?? null
-  })
-  const version = setup ? setup.version : chosen
+const SourceMarkView = ({ entry, setup, choices, title, onChooseFile }) => {
+  const version = setup?.version
   const { name: siteTheme } = useSiteTheme()
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
@@ -143,8 +136,9 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
               type="button"
               aria-pressed={each.id === asset.id}
               onClick={(event) => {
-                if (each.id !== asset.id) holdScrollFrom(event)
-                setVersion(each.id)
+                if (each.id === asset.id) return
+                holdScrollFrom(event)
+                onChooseFile(each.id)
               }}
             >
               {each.versionLabel}

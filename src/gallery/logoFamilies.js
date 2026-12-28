@@ -109,9 +109,14 @@ export const setupsOf = (family, entries) => toldApart(family.members.flatMap((m
 
 // A design can keep the original file's ID when a better vector takes the
 // lead. Only a deliberate choice of that file should bypass the new default.
+const opensDesign = (entry, id) => id === entry.id || id === entry.asset?.reconstructionOf
 export const setupAddress = ({ entry, version }) => ({
-  mark: version ?? entry.id, asFile: version === entry.id
+  mark: version ?? entry.id, asFile: Boolean(version && opensDesign(entry, version))
 })
+
+/** The active version of a standalone mark. Older links can name the scan a drawing superseded. */
+export const versionAt = (entry, requested, asFile = false) =>
+  !asFile && opensDesign(entry, requested) ? null : entry.versions?.find(file => file.id === requested)?.id ?? null
 
 export const setupAt = (setups, entry, requested, asFile = false) =>
   ((asFile || requested !== entry.id) && setups.find(({ key }) => key === requested)) ||

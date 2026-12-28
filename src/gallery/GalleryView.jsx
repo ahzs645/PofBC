@@ -85,7 +85,7 @@ import { PRESENT_YEAR, isGalleryMode } from './galleryModes.js'
 import { MARK_ROLE_LABELS } from './markRoles.js'
 import { DIRECTORY_CATEGORIES, isDirectoryCategory } from './logoCategories.js'
 import { LogoSetup } from './LogoSetup.jsx'
-import { applicationOf, familyOf, setupAddress, setupAt, setupsOf } from './logoFamilies.js'
+import { applicationOf, familyOf, setupAddress, setupAt, setupsOf, versionAt } from './logoFamilies.js'
 
 // It reads every directory's records, so the first page does not wait for it.
 const AllLogos = lazy(() => import('./AllLogos.jsx'))
@@ -464,24 +464,20 @@ const Detail = ({ entry, onClose }) => {
 export const OpenMark = ({ entry, openId, asFile, onChooseVersion, onSetup }) => {
   const family = familyOf(entry)
   const setups = useMemo(() => (family ? setupsOf(family, family.members.map((member) => findGalleryEntry(member.entry))) : []), [family])
-  if (family) {
-    const setup = setupAt(setups, entry, openId, asFile)
-    const choices = <LogoSetup setups={setups} open={setup} onChoose={(choice) => {
-      const { mark, asFile } = setupAddress(choice)
-      if (onSetup) onSetup(mark, asFile)
-      else onChooseVersion(mark)
-    }} />
-    // The choices stay in place, and keep the keyboard, as the artwork under them changes.
-    if (entry.kind === 'collected') return <CollectedMarkView key={family.id} entry={entry} setup={setup} choices={choices} title={family.label} />
-    return <>{choices}<MarkView entry={entry} openId={openId} onChooseVersion={onChooseVersion} /></>
+  const choose = (choice) => {
+    const { mark, asFile } = setupAddress(choice)
+    onSetup(mark, asFile)
   }
-  return <MarkView entry={entry} openId={openId} onChooseVersion={onChooseVersion} />
+  const setup = family ? setupAt(setups, entry, openId, asFile) : null
+  const choices = family && <LogoSetup setups={setups} open={setup} onChoose={choose} />
+  // Keep the chooser in place, including keyboard focus, as the displayed file changes.
+  if (entry.kind === 'collected') return <>
+    <CollectedMarkView key={family?.id ?? entry.id} entry={entry} setup={setup ?? { version: versionAt(entry, openId, asFile) }} choices={choices} title={family?.label}
+      onChooseFile={(version) => choose({ entry, version })} />
+    {!family && entry.paletteGroup && <RelatedArtwork id={entry.id} />}
+  </>
+  return <>{choices}<MarkDetail entry={entry} openId={openId} onChooseVersion={onChooseVersion} /><RelatedArtwork id={entry.id} /></>
 }
-
-const MarkView = (props) => <>
-  <MarkDetail {...props} />
-  {(props.entry.kind !== 'collected' || props.entry.paletteGroup) && <RelatedArtwork id={props.entry.id} />}
-</>
 
 const MarkDetail = ({ entry, openId, onChooseVersion }) => {
   const editorVersion = entry.editorVersions?.find((version) => version.id === openId) ?? entry.editorVersions?.[0]
@@ -491,7 +487,6 @@ const MarkDetail = ({ entry, openId, onChooseVersion }) => {
   }
   if (entry.kind === 'reconstruction') return <ReconstructionView key={entry.id} entry={entry} />
   if (entry.kind === 'supplied') return <SuppliedMarkView key={entry.id} entry={editorVersion ?? entry} family={entry} onChooseVersion={onChooseVersion} />
-  if (entry.kind === 'collected') return <CollectedMarkView key={openId} entry={entry} />
   return <Detail key={entry.id} entry={entry} />
 }
 
