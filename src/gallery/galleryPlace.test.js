@@ -9,6 +9,15 @@ test('bookmarks for the retired logo review open the gallery home', () => {
   assert.equal(movedGalleryUrl(home), null)
 })
 
+test('choosing the file with the same ID as the design survives reload, then clears on a design link', () => {
+  const place = { collection: 'collected-fisheries-renewal-bc', mark: 'fisheries-renewal-black' }
+  const file = galleryPlaceUrl('https://example.org/PofBC/', { ...place, asFile: true })
+  assert.equal(file.searchParams.get('mark-file'), '1')
+  assert.equal(file.searchParams.get('mark'), place.mark)
+  assert.equal(galleryPlaceUrl(file, place).searchParams.has('mark-file'), false)
+  assert.equal(galleryPlaceUrl(file, { subject: 'translink' }).searchParams.has('mark-file'), false)
+})
+
 test('a subject link leaves the prior mark, palette and register filters behind', () => {
   const url = galleryPlaceUrl('https://example.org/PofBC/?view=gallery&logos=old&mark=old-mark&colour=blue&coverage=1&identity-family=transit&identity-category=transport#railway-history', { subject: 'translink' })
   assert.equal(url.pathname, '/PofBC/')

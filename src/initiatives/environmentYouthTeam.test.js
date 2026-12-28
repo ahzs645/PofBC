@@ -12,8 +12,20 @@ import { constructionProblems } from '../pins/construction.js'
 import { E_TEAM_CONSTRUCTION } from '../pins/environment-youth-team/pins.js'
 import { blankGeometry } from '../pins/enamelPin.js'
 import { COLLECTED_DISPLAY } from '../gallery/collectedDisplay.js'
+import frames from '../gallery/reconstructionFrames.json' with { type: 'json' }
+import { comparisonFor } from '../gallery/comparisonSources.js'
 
 const read = (file) => readFileSync(new URL(`../../public/${file}`, import.meta.url))
+
+test('the Corps recruitment ad opens the gallery drawing and scan in the same frame', async () => {
+  const corps = await loadInitiative('environment-youth-corps')
+  const [mark] = corps.sections.find(s => s.id === 'marks').records
+  const { drawing, original, frameId } = comparisonFor(findGalleryEntry(mark.id))
+  assert.deepEqual(mark.images.map(image => image.file), [drawing.file, original.file])
+  assert.deepEqual(mark.comparison.frame, frames[frameId].frame)
+  const [width, height] = mark.comparison.frame
+  assert.equal(height, Math.round(width * original.height / original.width))
+})
 
 test('E-Team is separate from the Corps and keeps sourced reciprocal initiative links', async () => {
   assert.equal(initiativeById('environment-youth-team').parentId, undefined)

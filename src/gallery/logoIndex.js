@@ -52,7 +52,10 @@ export const placeOfEntry = (collection, entry, version) => {
   }
   const own = at(entry.id)
   // Departments and initiatives address a mark by its entry; everywhere else a version has its own.
-  return !version || (own.view !== 'gallery' && !isProgramCollection(collection.id)) ? own : at(version)
+  if (!version || (own.view !== 'gallery' && !isProgramCollection(collection.id))) return own
+  const destination = at(version)
+  if (version === entry.id && entry.asset && entry.asset.id !== version) return { ...destination, 'mark-file': '1' }
+  return destination
 }
 
 const versionsOf = (collection, entry) => {

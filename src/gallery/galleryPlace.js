@@ -2,7 +2,7 @@
 import { SEARCH_KEY } from '../site/useAddressText.js'
 
 const COVERAGE_FILTERS = ['family', 'state', 'scope', 'query', 'region', 'category']
-export const GALLERY_PLACE_KEYS = ['logos', 'mark', 'subject', 'place-items', 'coverage', 'gallery-mode', 'gallery-year', 'gallery-category', ...COVERAGE_FILTERS.map((key) => `identity-${key}`)]
+export const GALLERY_PLACE_KEYS = ['logos', 'mark', 'mark-file', 'subject', 'place-items', 'coverage', 'gallery-mode', 'gallery-year', 'gallery-category', ...COVERAGE_FILTERS.map((key) => `identity-${key}`)]
 
 export const readCoverageFilters = (search = globalThis.location?.search ?? '') => {
   const params = new URLSearchParams(search)
@@ -13,7 +13,7 @@ export const readCoverageFilters = (search = globalThis.location?.search ?? '') 
  * The gallery's address for a place. `browse` is the first page's search, category, mode and timeline year,
  * kept only on the first page: a collection, mark or register link carries none.
  */
-export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = false, filters = {}, browse = {} } = {}) => {
+export const galleryPlaceUrl = (href, { collection, mark, asFile, subject, coverage = false, filters = {}, browse = {} } = {}) => {
   const url = new URL(href)
   GALLERY_PLACE_KEYS.forEach((key) => url.searchParams.delete(key))
   for (const key of ['year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', 'initiative', 'section', 'record']) url.searchParams.delete(key)
@@ -27,6 +27,7 @@ export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = fa
   } else {
     if (collection) url.searchParams.set('logos', collection)
     if (mark) url.searchParams.set('mark', mark)
+    if (mark && asFile) url.searchParams.set('mark-file', '1')
     if (!collection && !mark && browse.query?.trim()) url.searchParams.set(SEARCH_KEY, browse.query)
     if (!collection && !mark && browse.category) url.searchParams.set('gallery-category', browse.category)
     if (!collection && !mark && browse.mode) {

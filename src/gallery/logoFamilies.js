@@ -107,9 +107,14 @@ export const setupsOf = (family, entries) => toldApart(family.members.flatMap((m
   })
 }))
 
-/** The setup an address opens: a file by its own ID, else its entry's default artwork. */
-export const setupAt = (setups, entry, requested) =>
-  (requested !== entry.id && setups.find(({ key }) => key === requested)) ||
+// A design can keep the original file's ID when a better vector takes the
+// lead. Only a deliberate choice of that file should bypass the new default.
+export const setupAddress = ({ entry, version }) => ({
+  mark: version ?? entry.id, asFile: version === entry.id
+})
+
+export const setupAt = (setups, entry, requested, asFile = false) =>
+  ((asFile || requested !== entry.id) && setups.find(({ key }) => key === requested)) ||
   setups.find((setup) => setup.entry.id === entry.id && setup.version === null) || setups[0]
 
 /** The closest setup to the open one with another layout or colour, keeping the rest where it can. */

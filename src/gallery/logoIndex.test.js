@@ -11,12 +11,20 @@ import { POLICE_RECORDS } from '../police/catalogue.js'
 import { GALLERY_COLLECTIONS, entriesOf } from './collections.js'
 import { DIRECTORY_CATEGORIES } from './logoCategories.js'
 import { LOGO_FAMILIES, UNSETTLED_LOGOS, isLogo, logoKeyOf } from './logoFamilies.js'
-import { LOGO_CATEGORIES, allLogoCards, directoryHoldings, findLogoCards, heldLine, joinHoldings } from './logoIndex.js'
+import { LOGO_CATEGORIES, allLogoCards, directoryHoldings, findLogoCards, heldLine, joinHoldings, placeOfEntry } from './logoIndex.js'
 
 const cards = allLogoCards()
 const cardsByHolding = Map.groupBy(cards.flatMap((card) => card.holdings.map(({ key }) => ({ key, card }))), ({ key }) => key)
 const cardOfEntry = (id) => cards.filter(({ holdings }) => holdings.some(({ entry }) => entry?.id === id))
 const publicFile = (file) => new URL(`../../public/${file.replace(/^\//, '')}`, import.meta.url)
+
+test('the Fisheries Renewal print and its preferred vector have distinct directory links', () => {
+  const collection = GALLERY_COLLECTIONS.find(c => c.id === 'collected-fisheries-renewal-bc')
+  const print = entriesOf(collection).find(e => e.id === 'fisheries-renewal-black')
+  const design = placeOfEntry(collection, print)
+  assert.equal(design['mark-file'], undefined)
+  assert.deepEqual(placeOfEntry(collection, print, print.id), { ...design, 'mark-file': '1' })
+})
 
 test('holdings join on a shared link, through one another, and on nothing else', () => {
   const holding = (key, ...links) => ({ key, links, label: 'The same name' })

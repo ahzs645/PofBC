@@ -72,9 +72,10 @@ export const AboutArtwork = ({ asset, display, theme }) => (
 
 const SourceMarkView = ({ entry, setup, choices, title }) => {
   const [chosen, setVersion] = useState(() => {
-    const requested = new URLSearchParams(globalThis.location?.search ?? '').get('mark')
+    const params = new URLSearchParams(globalThis.location?.search ?? '')
+    const requested = params.get('mark')
     // A design link opens its default artwork. Individual alternate versions remain selectable.
-    if (requested === entry.id || (requested && requested === entry.asset.reconstructionOf)) return null
+    if (params.get('mark-file') !== '1' && (requested === entry.id || (requested && requested === entry.asset.reconstructionOf))) return null
     return entry.versions?.find((each) => each.id === requested)?.id ?? null
   })
   const version = setup ? setup.version : chosen

@@ -83,10 +83,13 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
   const open = held && entries.some((entry) => entry.id === held.id) ? held : null
   const place = departmentalPlace(collection.id)
   const openMark = (mark) => navigate(departmentalPlace(collection.id, mark))
-  const chooseSetup = (chosen) => {
-    setSetup({ from: markId, id: chosen })
+  const asFile = setup?.from === markId ? setup.asFile : new URLSearchParams(globalThis.location?.search).get('mark-file') === '1'
+  const chooseSetup = (chosen, file) => {
+    setSetup({ from: markId, id: chosen, asFile: file })
     const url = new URL(globalThis.location.href)
     url.searchParams.set('internal-logo', isProgramCollection(collection.id) ? chosen : findGalleryEntry(chosen).id)
+    if (file) url.searchParams.set('mark-file', '1')
+    else url.searchParams.delete('mark-file')
     writeHistory(url, { replace: true })
   }
   const markHref = (mark) => searchFor(departmentalPlace(collection.id, mark))
@@ -144,7 +147,7 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
             ? [DEPARTMENTAL_ROOT, { label: collection.label }]
             : [DEPARTMENTAL_ROOT, { label: TRAIL_LABEL[collection.id] ?? collection.label, to: place }, { label: open.label }]} />
         {timeline}
-        <OpenMark entry={open} openId={shownId} onChooseVersion={openMark} onSetup={chooseSetup} />
+        <OpenMark entry={open} openId={shownId} asFile={asFile} onChooseVersion={openMark} onSetup={chooseSetup} />
         <EventLinks kind="marks" id={open.id} className="gallery__graph-link" />
         {links}
         <GalleryHistory hasTimeline={Boolean(collection.eras)} id={historyId} theme={theme} onChooseCollection={openCollection} onOpenSubject={openSubject} successorsOnly />

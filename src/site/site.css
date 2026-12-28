@@ -1549,7 +1549,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery-preview[data-white] > :is(.stage__frame, .gallery__art--large, .gallery__recovered-preview) { background: #fff; }
 .gallery-preview[data-white] > .gallery__recovered-preview { color: #211e1a; }
 .gallery-preview[data-white] img[data-preview-ground=dark] { background: #243449; }
-.gallery__recovered { display: grid; gap: 16px; }
+.gallery__recovered { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 16px; }
 /* On the page's own ground the track is the page's colour and vanishes, leaving the chosen
    segment as a lone white pill and the others as loose text: give it the toolbar's track, sized
    to its choices. */
@@ -2771,6 +2771,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__setup > .field { margin: 0; min-width: 0; max-width: 100%; }
 .gallery__setup-only { margin: 0; padding: 8px 0; font-size: 14px; }
 .gallery__setup-select .ui-select { max-width: 100%; }
+.gallery__setup-select .ui-select__value { white-space: normal; overflow-wrap: anywhere; }
 .gallery__more-count { color: var(--ink-muted); font-weight: 400; }
 .gallery__unconfirmed { margin-top: 20px; }
 

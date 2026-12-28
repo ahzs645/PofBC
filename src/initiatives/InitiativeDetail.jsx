@@ -144,7 +144,7 @@ const SpecimenDialog = ({ item, requestedRecord, onClose, textOnly }) => {
         )}</div>}
       </>}
       {item.comparison && !textOnly && <Disclosure summary={item.comparison.label}>
-        {() => <ArtworkComparison source title={item.title} initialMode="overlay"
+        {() => <ArtworkComparison source title={item.title} initialMode="overlay" frame={item.comparison.frame}
           drawing={assetUrl(fileOf(images[0]))} reference={item.comparison.alignedPhoto ?? assetUrl(fileOf(images[1]))} />}
       </Disclosure>}
       <p className="initiative__dialog-description">{datesInText(item.description)}</p>

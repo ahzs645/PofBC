@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { GALLERY_COLLECTIONS, collectionById, entriesOf, findGalleryEntry } from './collections.js'
 import {
   LOGO_APPLICATIONS, LOGO_FAMILIES, UNSETTLED_LOGOS, applicationOf, colourNamed, familyOf, isLogo, logoKeyOf,
-  nextSetup, preferredEntry, setupAt, setupsOf
+  nextSetup, preferredEntry, setupAddress, setupAt, setupsOf
 } from './logoFamilies.js'
 
 const held = new Map(GALLERY_COLLECTIONS.map((collection) => [collection.id, new Set(entriesOf(collection).map(({ id }) => id))]))
@@ -65,6 +65,10 @@ test('a family’s page offers each file of each entry once, by layout and colou
     const entries = entriesOf(collectionById(family.collection))
     const setups = setupsOf(family, entries)
     assert.equal(new Set(setups.map(({ key }) => key)).size, setups.length, family.id)
+    for (const setup of setups) {
+      const { mark, asFile } = setupAddress(setup)
+      assert.equal(setupAt(setups, setup.entry, mark, asFile), setup, family.id + ' / ' + setup.key)
+    }
     for (const { entry } of family.members) {
       const own = entries.find(({ id }) => id === entry)
       // The address of an entry opens that entry, in its default artwork.
