@@ -47,6 +47,7 @@ import { BCTS_FOREST, BCTS_TEAL } from './oneOffs.js'
 import { ReconstructionView } from './ReconstructionView.jsx'
 import { SuppliedMarkView } from './SuppliedMarkView.jsx'
 import { CollectedMarkView } from './CollectedMarkView.jsx'
+import { RelatedArtwork } from './RelatedArtwork.jsx'
 import { supportProvidedBy } from '../government/forrex.js'
 import { FundingHistory, SupportProvided, RuralHealthConnections } from '../government/FundingHistory.jsx'
 import { ParksFoundationHistory } from './ParksFoundationHistory.jsx'
@@ -473,7 +474,12 @@ export const OpenMark = ({ entry, openId, onChooseVersion, onSetup }) => {
   return <MarkView entry={entry} openId={openId} onChooseVersion={onChooseVersion} />
 }
 
-const MarkView = ({ entry, openId, onChooseVersion }) => {
+const MarkView = (props) => <>
+  <MarkDetail {...props} />
+  {(props.entry.kind !== 'collected' || props.entry.paletteGroup) && <RelatedArtwork id={props.entry.id} />}
+</>
+
+const MarkDetail = ({ entry, openId, onChooseVersion }) => {
   const editorVersion = entry.editorVersions?.find((version) => version.id === openId) ?? entry.editorVersions?.[0]
   if (entry.kind === 'hydro') return <HydroStudio initialPreset={entry.preset} />
   if (entry.kind === 'hydro-mark') {

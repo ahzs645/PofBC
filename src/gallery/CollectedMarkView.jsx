@@ -1,7 +1,7 @@
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
-import { armsLinkForMark } from '../site/armorialLinks.js'
+import { RelatedArtwork } from './RelatedArtwork.jsx'
+import { additionalSources } from './artworkRelationships.js'
 import { comparisonFor } from './comparisonSources.js'
-import { SiteLink } from '../site/navigation.jsx'
 import frames from './reconstructionFrames.json' with { type: 'json' }
 
 import { datesInText, formatDate } from '../site/dates.js'
@@ -19,8 +19,9 @@ import vectorOptions from './vectorOptions.json' with { type: 'json' }
 import logoSources from './logoSources.json' with { type: 'json' }
 
 const PublishedSources = ({ designId }) => {
-  const sources = logoSources[designId]
-  if (!sources) return null
+  const sources = [...(logoSources[designId] ?? []), ...additionalSources(designId)]
+    .filter(({ url }, index, rows) => rows.findIndex(row => row.url === url) === index)
+  if (!sources.length) return null
   return (
     <Disclosure summary="Published sources">
       <dl className="gallery__asset-source">
@@ -28,7 +29,7 @@ const PublishedSources = ({ designId }) => {
           <div key={url}>
             <dt>{relation}</dt>
             <dd>
-              <a href={url} target="_blank" rel="noreferrer">{label}</a>
+              <a href={url} target="_blank" rel="noreferrer">{datesInText(label)}</a>
               {file && <><br /><a href={assetUrl(file)} download>Download archived {file.split('.').pop().toUpperCase()}</a></>}
             </dd>
           </div>
@@ -81,7 +82,6 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
   const asset = entry.versions?.find((each) => each.id === version) ?? defaultCollectedAsset(entry, theme)
-  const arms = armsLinkForMark(entry.id)
   const { drawing: reconstruction, original, frameId, frame, reverse, note: comparisonNote } = comparisonFor(entry, asset) ?? {}
   const study = !entry.asset.isVector && vectorOptions[asset.id]
   const specimenDate = parseSpecimenDate(specimenDateOf(asset))
@@ -166,7 +166,7 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
         </div>
       ) : preview}
       <p>{datesInText(asset.notes)}</p>
-      {arms && <p className="gallery__note">{arms.shared ? 'Shared drawing' : 'Related arms'} · <SiteLink to={arms.arms}>{arms.description}</SiteLink></p>}
+      <RelatedArtwork id={entry.id} />
       {reconstruction?.references?.map(({ label, url }) => <p className="gallery__note" key={url}>
         <a href={url} target="_blank" rel="noreferrer">{datesInText(label)}</a>
       </p>)}
