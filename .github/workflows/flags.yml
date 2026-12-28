@@ -9,6 +9,7 @@ on:
       - 'README.md'
       - 'AGENTS.md'
       - 'src/flags/**'
+      - 'src/export/download.js'
       - 'src/arms/**'
       - 'src/site/**'
       - 'scripts/**'
@@ -24,6 +25,7 @@ on:
       - 'package-lock.json'
       - '.gitmodules'
       - 'vendor/json-url'
+      - 'vendor/brandkit'
   pull_request:
     paths:
       - '.github/workflows/flags.yml'
@@ -31,6 +33,7 @@ on:
       - 'README.md'
       - 'AGENTS.md'
       - 'src/flags/**'
+      - 'src/export/download.js'
       - 'src/arms/**'
       - 'src/site/**'
       - 'scripts/**'
@@ -46,6 +49,7 @@ on:
       - 'package-lock.json'
       - '.gitmodules'
       - 'vendor/json-url'
+      - 'vendor/brandkit'
   workflow_dispatch:
 
 permissions:
@@ -83,6 +87,9 @@ jobs:
           python-version: '3.12'
       - name: Fetch the pinned JSON URL dependency
         run: bash .github/scripts/fetch-submodule.sh vendor/json-url
+      # The downloads save files with brandkit's export module (src/export/download.js).
+      - name: Fetch brandkit's export module
+        run: bash .github/scripts/fetch-submodule.sh vendor/brandkit src/export
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check imported source files
         run: python3 scripts/import-flag-sources.py --check

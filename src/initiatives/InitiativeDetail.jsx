@@ -13,6 +13,7 @@ import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { Select } from '../site/ui/Select.jsx'
+import { downloadBlob } from '../export/download.js'
 
 const InitiativeContext = createContext(null)
 const useInitiative = () => useContext(InitiativeContext)
@@ -217,12 +218,7 @@ const Publications = ({ section, onOpen }) => <>
 
 const downloadInventory = (inventory, sourceMap) => {
   const blob = new Blob([JSON.stringify({ title: inventory.downloadTitle ?? inventory.title, source: sourceMap.get(inventory.sourceId), entries: inventory.entries }, null, 2) + '\n'], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = inventory.filename ?? 'address-inventory.json'
-  anchor.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  downloadBlob(blob, inventory.filename ?? 'address-inventory.json')
 }
 
 const AddressInventory = ({ inventory }) => {

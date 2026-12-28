@@ -86,6 +86,7 @@ import { MARK_ROLE_LABELS } from './markRoles.js'
 import { DIRECTORY_CATEGORIES, isDirectoryCategory } from './logoCategories.js'
 import { LogoSetup } from './LogoSetup.jsx'
 import { applicationOf, familyOf, setupAddress, setupAt, setupsOf, versionAt } from './logoFamilies.js'
+import { downloadBlob } from '../export/download.js'
 
 // It reads every directory's records, so the first page does not wait for it.
 const AllLogos = lazy(() => import('./AllLogos.jsx'))
@@ -220,14 +221,7 @@ const samePreset = (preset, colours) => JSON.stringify(preset) === JSON.stringif
 
 const download = (entry, colours, suffix) => {
   const blob = new Blob([drawing(entry, colours)], { type: 'image/svg+xml;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `bc-${entry.id}${suffix ? `-${suffix}` : ''}.svg`
-  document.body.append(link)
-  link.click()
-  link.remove()
-  URL.revokeObjectURL(url)
+  downloadBlob(blob, `bc-${entry.id}${suffix ? `-${suffix}` : ''}.svg`)
 }
 
 // ── What each mark is ────────────────────────────────────────────────────────────────────────────

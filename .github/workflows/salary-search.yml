@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      # The CSV download saves its file with brandkit's export module (src/export/download.js).
+      - name: Fetch brandkit's export module
+        run: bash .github/scripts/fetch-submodule.sh vendor/brandkit src/export
       - run: npm ci --ignore-scripts
       - name: Test matching, filters, links and deterministic directory builds
         if: github.event_name == 'workflow_dispatch'

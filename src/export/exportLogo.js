@@ -7,6 +7,8 @@
 import { renderLockupSvg, resolveLockup } from '../logo/renderLogoSvg.js'
 import { flagSize, renderFlagSvg } from '../flag/renderFlagSvg.js'
 import { crestSize, renderCrestSvg } from '../crest/renderCrestSvg.js'
+import { canEncode, pdf, rasteriseBlob } from '../../vendor/brandkit/src/export/render.js'
+import { downloadBlob } from './download.js'
 import { BRAND_FONT_FAMILY, getEmbeddedFaces, getEmbeddedFontCss } from './fontEmbed.js'
 import { getGlyphOutlines } from './fontOutlines.js'
 
@@ -33,13 +35,7 @@ const DEFAULT_PIXEL_WIDTH = 2048
 export const isFormatSupported = (format) => {
   const spec = EXPORT_FORMATS[format]
   if (!spec) return false
-  if (spec.vector) return true
-  if (typeof document === 'undefined') return false
-
-  const canvas = document.createElement('canvas')
-  canvas.width = 1
-  canvas.height = 1
-  return canvas.toDataURL(spec.mimeType).startsWith(`data:${spec.mimeType}`)
+  return Boolean(spec.vector) || canEncode(spec.mimeType)
 }
 
 // "Ministry of Forests" → "ministry-of-forests", for a readable download name. Absent values yield
@@ -245,96 +241,27 @@ const buildCurrentArtwork = async ({
  * a definite intrinsic size in every browser — Firefox will not infer one from a viewBox alone.
  * Exported for the gallery, whose marks are drawn by renderers of their own.
  */
-export const rasterize = async (svgSource, { mimeType, quality, background }) => {
-  const blob = new Blob([svgSource], { type: 'image/svg+xml;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-
-  try {
-    const image = await new Promise((resolve, reject) => {
-      const element = new Image()
-      element.onload = () => resolve(element)
-      element.onerror = () => reject(new Error('Could not rasterise the lockup SVG'))
-      element.src = url
-    })
-
-    const canvas = document.createElement('canvas')
-    canvas.width = image.naturalWidth || image.width
-    canvas.height = image.naturalHeight || image.height
-
-    const context = canvas.getContext('2d')
-    if (background) {
-      context.fillStyle = background
-      context.fillRect(0, 0, canvas.width, canvas.height)
-    }
-    context.drawImage(image, 0, 0, canvas.width, canvas.height)
-
-    return await new Promise((resolve, reject) => {
-      canvas.toBlob(
-        (result) => (result ? resolve(result) : reject(new Error(`This browser cannot encode ${mimeType}`))),
-        mimeType,
-        quality
-      )
-    })
-  } finally {
-    URL.revokeObjectURL(url)
-  }
-}
+export const rasterize = (svgSource, { mimeType, quality, background }) =>
+  rasteriseBlob(svgSource, null, { type: mimeType, quality, background })
 
 /**
  * Renders to PDF: a real vector page at the lockup's own proportions, with the type still live
- * text rather than outlines, so it stays selectable and scales cleanly in print.
+ * text rather than outlines, so it stays selectable and scales cleanly in print. The page is exactly
+ * the size of the lockup: this is artwork to be placed, not a document to read.
  *
- * jsPDF and svg2pdf are ~200 KB between them and are only needed for this one format, so they are
- * imported on demand rather than bundled into the initial load. Exported for the gallery, like
- * rasterize(); `resolved` needs only its viewBox.
+ * Exported for the gallery, like rasterize(); `resolved` needs only its viewBox.
  */
 export const renderPdf = async (svgSource, resolved, { outlined }) => {
-  const [{ jsPDF }, { svg2pdf }, faces] = await Promise.all([
-    import('jspdf'),
-    import('svg2pdf.js'),
-    // Outlined artwork has no text for jsPDF to set, so the faces are not fetched at all.
-    outlined ? null : getEmbeddedFaces()
-  ])
-
-
+  // Outlined artwork has no text for the PDF writer to set, so the faces are not fetched at all.
+  // Live text needs both under the family name the SVG asks for: without them it falls back to
+  // Helvetica's built-in metrics and the line breaks shift.
+  const faces = outlined ? null : await getEmbeddedFaces()
+  const fonts = Object.entries(faces ?? {}).map(([weight, data]) => ({
+    family: BRAND_FONT_FAMILY, style: weight === '700' ? 'bold' : 'normal', data
+  }))
   const { width, height } = resolved.viewBox
-  const document_ = new jsPDF({
-    orientation: width >= height ? 'landscape' : 'portrait',
-    unit: 'pt',
-    // A page exactly the size of the lockup: this is artwork to be placed, not a document to read.
-    format: [width, height]
-  })
-
-  // svg2pdf draws <text> with whatever jsPDF has registered, so both faces are handed over under
-  // the same family name the SVG asks for. Without this the PDF falls back to Helvetica's
-  // built-in metrics and the line breaks shift.
-  if (faces) {
-    for (const [weight, base64] of Object.entries(faces)) {
-      const style = weight === '700' ? 'bold' : 'normal'
-      const fileName = `${BRAND_FONT_FAMILY}-${style}.ttf`
-      document_.addFileToVFS(fileName, base64)
-      document_.addFont(fileName, BRAND_FONT_FAMILY, style)
-    }
-  }
-
-  // svg2pdf resolves styling through getComputedStyle, which only answers for an element that is
-  // actually in a document. Parsing to a detached tree silently yields a blank page, so the SVG is
-  // adopted into the page out of view for the duration of the conversion.
-  const parsed = new DOMParser().parseFromString(svgSource, 'image/svg+xml').documentElement
-  const element = document.importNode(parsed, true)
-  const holder = document.createElement('div')
-  holder.setAttribute('aria-hidden', 'true')
-  holder.style.cssText = 'position:fixed;left:-99999px;top:0;width:0;height:0;overflow:hidden'
-  holder.appendChild(element)
-  document.body.appendChild(holder)
-
-  try {
-    await svg2pdf(element, document_, { x: 0, y: 0, width, height })
-  } finally {
-    holder.remove()
-  }
-
-  return document_.output('blob')
+  const bytes = await pdf([{ svg: svgSource, width, height, unit: 'pt' }], { creator: '', fonts })
+  return new Blob([bytes], { type: 'application/pdf' })
 }
 
 /**
@@ -386,18 +313,8 @@ export const renderLogoBlob = async ({
   return rasterize(svgSource, { mimeType: spec.mimeType, quality, background })
 }
 
-/** Saves a Blob under `fileName` via a temporary object URL. */
-export const downloadBlob = (blob, fileName) => {
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = fileName
-  document.body.appendChild(link)
-  link.click()
-  link.remove()
-  // Revoking synchronously can cancel the download in Safari; defer past the click.
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
-}
+/** Saves a Blob under `fileName`. */
+export { downloadBlob }
 
 /** Renders and downloads a lockup in one call. Returns the filename it saved. */
 export const exportLogo = async (options = {}) => {

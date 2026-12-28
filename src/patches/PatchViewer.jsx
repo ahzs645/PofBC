@@ -24,6 +24,7 @@ import { placesForRecord } from '../places/localObjects.js'
 import { linksFor } from '../pins/objectLinks.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { downloadBlob } from '../export/download.js'
 
 /** Patcher's own site, which opens a library patch with every digitizing setting exposed. */
 const PATCHER_URL = 'https://ahzs645.github.io/patcher/'
@@ -71,14 +72,6 @@ const SEWN_LIMIT = 8
 const storage = () => { try { return globalThis.localStorage } catch { return null } }
 
 const mergedLabels = new Map(LIBRARY.merged.map((m) => [m.id, m.label]))
-
-const download = (blob, name) => {
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(blob)
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-}
 
 // A profile is what the patch's source photograph shows about how it was made (vendor/patcher
 // library/profiles.json): the thread a drawn colour really is, the cloth, the edge.
@@ -270,7 +263,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
   const exportPng = () => {
     if (!ready) return
     const png = textured(result, profile, finish, view.lightDeg, exportScale(result))
-    png.toBlob((blob) => blob && download(blob, `${name}-embroidered.png`), 'image/png')
+    png.toBlob((blob) => blob && downloadBlob(blob, `${name}-embroidered.png`), 'image/png')
   }
 
   const sourcePane = {
@@ -387,8 +380,8 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
           <div className="patch__exports">
             {sew && <>
               <button type="button" className="button button--primary" disabled={!ready} onClick={exportPng} title={size ? `Rendered afresh at ${size.width} × ${size.height} px` : undefined}>PNG</button>
-              <button type="button" className="button" disabled={!ready} onClick={() => download(new Blob([writeDst(result, name)]), `${name}.dst`)} title="Tajima machine file">DST</button>
-              <button type="button" className="button" disabled={!ready} onClick={() => download(new Blob([writeExp(result)]), `${name}.exp`)} title="Melco machine file">EXP</button>
+              <button type="button" className="button" disabled={!ready} onClick={() => downloadBlob(new Blob([writeDst(result, name)]), `${name}.dst`)} title="Tajima machine file">DST</button>
+              <button type="button" className="button" disabled={!ready} onClick={() => downloadBlob(new Blob([writeExp(result)]), `${name}.exp`)} title="Melco machine file">EXP</button>
             </>}
             {drawing
               ? <a className="button" href={drawing.url} download={`${name}.svg`}>SVG</a>

@@ -6,6 +6,7 @@ import { assetUrl, readHandbook } from './assets.js'
 import { BINDING_ORDER, canUnfold, handbookFile, inferredParts, unfoldHandbook } from './handbook.js'
 import { MarginGuides, MarginTable, measurementFor } from './CoverMargins.jsx'
 import { EVIDENCE, SURFACE_LABELS } from './catalogue.js'
+import { downloadBlob } from '../export/download.js'
 
 // The download must be the complete displayed surface. A cropped file or a wrap
 // contains other artwork, so the record offers the original file separately.
@@ -27,11 +28,7 @@ const savePng = async (url, filename) => {
   canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
   if (!blob) throw Error('No image')
-  const anchor = document.createElement('a')
-  anchor.download = filename.replace(/\.svg$/i, '.png')
-  anchor.href = URL.createObjectURL(blob)
-  anchor.click()
-  setTimeout(() => URL.revokeObjectURL(anchor.href), 10000)
+  downloadBlob(blob, filename.replace(/\.svg$/i, '.png'))
 }
 
 // In the viewer, every spine reads left to right. The stored orientation stays intact.

@@ -1,6 +1,8 @@
 // Records as CSV, for a spreadsheet. Cells that a spreadsheet would run as a formula are prefixed
 // with an apostrophe; amounts stay numbers.
 
+import { downloadBlob } from '../export/download.js'
+
 const cell = (value) => {
   if (value === null || value === undefined) return ''
   if (typeof value === 'number') return Number.isFinite(value) ? String(value) : ''
@@ -21,12 +23,7 @@ export const employerCsv = (rows, { employer, years, sources }) => csvText(
 
 /** Save text as a file in the browser. */
 export const saveText = (text, filename, type = 'text/csv;charset=utf-8') => {
-  const url = URL.createObjectURL(new Blob(['﻿', text], { type }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = filename
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  downloadBlob(new Blob(['﻿', text], { type }), filename)
 }
 
 /**

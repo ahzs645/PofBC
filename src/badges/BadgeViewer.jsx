@@ -36,6 +36,7 @@ import './badges.css'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { downloadBlob } from '../export/download.js'
 
 const REVIEW_URL = `${import.meta.env.BASE_URL}badge-review/index.json`
 const REVIEW_LABELS = { refine: 'Needs refinement', reconstruct: 'Needs reconstruction', reviewed: 'Reviewed', unreviewed: 'Not yet reviewed' }
@@ -99,14 +100,6 @@ function Specimen ({ sources, title }) {
 }
 
 const storage = () => { try { return globalThis.localStorage } catch { return null } }
-
-const download = (blob, name) => {
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(blob)
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-}
 
 /**
  * @param {object} props  As PatchViewer's: a library badge, its organization, where it sits among
@@ -297,7 +290,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
         ...(ownBack && { backChosenByReader: true })
       })
       if (exportRequest.current !== request || exportCurrent.current !== snapshot) return
-      download(blob, `${name}-${built.metal}-${snapshot.result.mode}-${snapshot.result.rise.toFixed(1)}mm${study ? '-study' : ''}.${format}`)
+      downloadBlob(blob, `${name}-${built.metal}-${snapshot.result.mode}-${snapshot.result.rise.toFixed(1)}mm${study ? '-study' : ''}.${format}`)
     } catch (error) {
       if (exportRequest.current === request && exportCurrent.current === snapshot) {
         console.error(error)

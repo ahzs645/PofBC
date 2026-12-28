@@ -11,6 +11,7 @@ import {
   policeHistoryCsv, policeHistoryExport, searchPoliceEvents
 } from './catalogue.js'
 import { policeEventSides } from './historyModel.js'
+import { downloadBlob } from '../export/download.js'
 
 const typeLabels = new Map(POLICE_EVENT_TYPES.map((type) => [type.id, type.label]))
 const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
@@ -88,12 +89,8 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
   const download = (format) => {
     try {
       const value = format === 'csv' ? policeHistoryCsv(exportEvents) : JSON.stringify(policeHistoryExport(exportEvents), null, 2)
-      const url = URL.createObjectURL(new Blob([value], { type: format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' }))
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `pofbc-police-history-${place.family || 'all'}.${format}`
-      document.body.append(a); a.click(); a.remove()
-      globalThis.setTimeout(() => URL.revokeObjectURL(url), 1000)
+      const blob = new Blob([value], { type: format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' })
+      downloadBlob(blob, `pofbc-police-history-${place.family || 'all'}.${format}`)
       setNotice(`Downloaded ${exportEvents.length} sourced transitions as ${format.toUpperCase()}.`)
     } catch { setNotice('The history download could not be created. Please try again.') }
   }

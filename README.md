@@ -1550,7 +1550,11 @@ is a project of its own, with its own site: brand kits (logos, business cards, l
 graphics, a brand guide, web files) generated in the browser from one `brand.json`. Vite aliases
 its source (`brandkit`, `brandkit/studio`, `brandkit/manuals`) as it does Patcher's, with React
 deduplicated so its components share this app's; modules Node's test runner loads import it by
-relative path. To take a newer brandkit:
+relative path. Its export module (`src/export/render.js`) makes this site's PNG, JPEG, WebP and PDF
+files and saves every download (`src/export/download.js`), and its pattern scripts
+(`scripts/brands/`) draw the 1977 era's pattern studies from the data in
+`brandkit/scripts/lib/patterns/`. A newer brandkit may import packages this site does not have yet:
+the build names each one, and it belongs in this site's `package.json`. To take a newer brandkit:
 
 ```
 git -C vendor/brandkit fetch && git -C vendor/brandkit checkout origin/main

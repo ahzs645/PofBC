@@ -17,6 +17,7 @@ import { Segmented } from '../../site/Segmented.jsx'
 import { buildInstallation } from './installation.js'
 import { transitionPose } from './installations.js'
 import '../../pins/pinModel.css'
+import { downloadBlob } from '../../export/download.js'
 
 const CAMERAS = [
   { value: 'front', label: 'Front' },
@@ -53,14 +54,6 @@ export function piecesOf (svgRaw, referenceLevel) {
     waterSvg: wrap(of('water')),
     banSvg: wrap(of('ban'))
   }
-}
-
-const download = (blob, name) => {
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(blob)
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }
 
 /** The smallest region whose box holds a point of the drawing. */
@@ -238,7 +231,7 @@ export default function SignModel ({ meta, module, variation, current = 'overvie
     try {
       const stem = `${meta.id}${variation ? `-${variation}` : ''}`
       if (format === 'png') {
-        download(await built.scene.png(), `${stem}.png`)
+        downloadBlob(await built.scene.png(), `${stem}.png`)
       } else {
         const { installation } = built
         const clip = installation.motionClip()
@@ -247,7 +240,7 @@ export default function SignModel ({ meta, module, variation, current = 'overvie
         root.userData = { ...saved, sign: meta.id, title: meta.title, rating: variation, mechanism: spec.mechanismLabel, limitations: spec.scaleNote }
         try {
           const buffer = await new GLTFExporter().parseAsync(root, { binary: true, onlyVisible: true, animations: clip ? [clip] : [] })
-          download(new Blob([buffer], { type: 'model/gltf-binary' }), `${stem}.glb`)
+          downloadBlob(new Blob([buffer], { type: 'model/gltf-binary' }), `${stem}.glb`)
         } finally {
           root.userData = saved
         }

@@ -25,6 +25,7 @@ import { PoliceMap } from './PoliceMap.jsx'
 import { TabList } from '../site/ui/TabList.jsx'
 import { DirectoryTools, DirectorySearch, DirectoryFilter, DirectoryStatus, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import './police.css'
+import { downloadBlob } from '../export/download.js'
 
 const MODES = [
   { id: 'directory', label: 'Directory' },
@@ -304,14 +305,8 @@ export const PoliceView = () => {
         boundaryReference: POLICE_BOUNDARY_REFERENCE,
         records: results
       }, null, 2)
-      const objectUrl = URL.createObjectURL(new Blob([payload], { type: format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' }))
-      const anchor = document.createElement('a')
-      anchor.href = objectUrl
-      anchor.download = `pofbc-police-${place.category || 'all'}-${POLICE_AS_OF}.${format}`
-      document.body.append(anchor)
-      anchor.click()
-      anchor.remove()
-      globalThis.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+      const blob = new Blob([payload], { type: format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' })
+      downloadBlob(blob, `pofbc-police-${place.category || 'all'}-${POLICE_AS_OF}.${format}`)
       setDownloadNotice(`Downloaded ${results.length} ${results.length === 1 ? 'entry' : 'entries'} as ${format.toUpperCase()}.`)
     } catch {
       setDownloadNotice('The download could not be created. Please try again in a browser that supports file downloads.')

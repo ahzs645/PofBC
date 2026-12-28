@@ -9,6 +9,7 @@ import { ArtworkDialog, artworkShape, inspectable } from './Artwork.jsx'
 import { MarginGuides, measurementFor } from './CoverMargins.jsx'
 import { FlatCover } from './CssBook.jsx'
 import { BINDING_ORDER, canUnfold, inferredParts } from './handbook.js'
+import { downloadBlob } from '../export/download.js'
 
 export const PARTS = [
   { value: 'front', label: 'Fronts' },
@@ -37,11 +38,7 @@ const Download = ({ books }) => {
       const { handbookArchive } = await import('./handbookArchive.js')
       const file = await handbookArchive(books, readHandbook, setCount, abort.signal)
       if (abort.signal.aborted) return
-      const link = document.createElement('a')
-      link.href = URL.createObjectURL(file)
-      link.download = 'BC-Museum-' + (books.length === 1 ? books[0].artworkCode : books.length + '-handbooks') + '.zip'
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+      downloadBlob(file, 'BC-Museum-' + (books.length === 1 ? books[0].artworkCode : books.length + '-handbooks') + '.zip')
     } catch {
       if (!abort.signal.aborted) setFailed(true)
     } finally {

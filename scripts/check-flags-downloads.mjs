@@ -39,8 +39,9 @@ try {
     blobs.set(url, blob)
     return url
   }
+  const attach = (anchor) => { anchor.attached = true }
   globalThis.document = {
-    body: { append: (anchor) => { anchor.attached = true } },
+    body: { append: attach, appendChild: attach },
     createElement: (tag) => {
       assert.equal(tag, 'a')
       return {

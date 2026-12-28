@@ -12,6 +12,7 @@ import { REVIEWED_AT, SOURCES, COURT_BODIES, COURT_ROUTES, COURT_SCENARIOS } fro
 import { ROUTE_TYPE_LABELS, getFilteredBodies, getScenarioGraph, getBodyGraph, readCourtsPlace, courtsPlaceUrl, makeCourtsExport } from './courtsModel.js'
 import { CourtsGraph } from './CourtsGraph.jsx'
 import './courts.css'
+import { downloadBlob } from '../export/download.js'
 
 const bodiesById = new Map(COURT_BODIES.map((body) => [body.id, body]))
 const routesById = new Map(COURT_ROUTES.map((route) => [route.id, route]))
@@ -134,12 +135,7 @@ export const CourtsView = () => {
   }
   const download = () => {
     const blob = new Blob([JSON.stringify(makeCourtsExport(graph), null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'pofbc-courts-and-tribunals.json'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    downloadBlob(blob, 'pofbc-courts-and-tribunals.json')
     setNotice('Downloaded the visible bodies, routes and their source records.')
   }
   const copyLink = async () => {

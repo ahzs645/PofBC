@@ -19,6 +19,7 @@ import { faceCanvas, faceTexture, pointOnFace } from './printedButton.js'
 import { spotlitMarkup } from '../posters/stage/spotlight.js'
 import { diameterWords } from './construction.js'
 import './pinModel.css'
+import { downloadBlob } from '../export/download.js'
 
 const cameras = (back) => [
   { value: 'front', label: 'Front' },
@@ -32,14 +33,6 @@ const NOTE = 'The face uses the printed artwork. The photograph leaves the diame
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** The drawing and its ground colour with a variation's colour swaps applied. */
 const swapped = (text, swap) => (swap ?? []).reduce((out, [from, to]) => out.replace(new RegExp(escape(from), 'gi'), to), text)
-
-const download = (blob, name) => {
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(blob)
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-}
 
 /** The smallest region whose box holds a point of the drawing: the part a click on the face means. */
 const regionAt = (regions, point) => regions
@@ -228,7 +221,7 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
         physicalMeasurements: false,
         limitations: note
       })
-      download(blob, `${stem}.${format}`)
+      downloadBlob(blob, `${stem}.${format}`)
     } catch (error) {
       console.error(error)
       setExportError(`The ${format.toUpperCase()} export could not be created.`)

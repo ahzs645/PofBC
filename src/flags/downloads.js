@@ -1,17 +1,7 @@
 // Bundles contain the source files and their attribution. No raster is wrapped in an SVG.
 import { catalogueExport, isVector } from './catalogue.js'
 import { assetUrl } from './assets.js'
-
-const saveBlob = (blob, name) => {
-  const url = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = name
-  document.body.append(anchor)
-  anchor.click()
-  anchor.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
+import { downloadBlob } from '../export/download.js'
 
 const fetchSvg = async (file, title) => {
   const url = assetUrl(file)
@@ -26,7 +16,7 @@ const fetchSvg = async (file, title) => {
 }
 
 export const downloadCatalogue = (flags) => {
-  saveBlob(new Blob([JSON.stringify(catalogueExport(flags), null, 2) + '\n'], { type: 'application/json' }), 'pofbc-flags-catalogue.json')
+  downloadBlob(new Blob([JSON.stringify(catalogueExport(flags), null, 2) + '\n'], { type: 'application/json' }), 'pofbc-flags-catalogue.json')
 }
 
 export const downloadVectorBundle = async (flags, onProgress = () => {}) => {
@@ -55,7 +45,7 @@ export const downloadVectorBundle = async (flags, onProgress = () => {}) => {
     ...(flag.artwork.elements ?? []).map((item) => [item.credit, item.license, item.licenseUrl, item.sourceUrl].filter(Boolean).join(' · ')),
     ...flag.sources.map((source) => `- ${source.title}: ${source.url}`)
   ].filter(Boolean).join('\n\n')).join('\n\n'))
-  saveBlob(new Blob([zipSync(files, { level: 6 })], { type: 'application/zip' }), 'pofbc-flags-svg.zip')
+  downloadBlob(new Blob([zipSync(files, { level: 6 })], { type: 'application/zip' }), 'pofbc-flags-svg.zip')
 }
 
 export const downloadPieceBundle = async (pieces, onProgress = () => {}) => {
@@ -78,5 +68,5 @@ export const downloadPieceBundle = async (pieces, onProgress = () => {}) => {
     piece.licenseUrl ? `Terms: ${piece.licenseUrl}` : '', `Source: ${piece.sourceUrl}`,
     ...piece.sources.map((source) => `- ${source.title}: ${source.url}`)
   ].filter(Boolean).join('\n\n')).join('\n\n'))
-  saveBlob(new Blob([zipSync(files, { level: 6 })], { type: 'application/zip' }), 'pofbc-flag-pieces-svg.zip')
+  downloadBlob(new Blob([zipSync(files, { level: 6 })], { type: 'application/zip' }), 'pofbc-flag-pieces-svg.zip')
 }
