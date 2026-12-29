@@ -14,7 +14,8 @@ export const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLow
 
 const FIELD_NAMES = { number: 'Number', distance: 'Distance', time: 'Time', text: 'Wording' }
 const fieldName = (key) => `${FIELD_NAMES[key.replace(/\d+$/, '')] ?? key} ${key.replace(/^\D+/, '')}`.trim()
-const wording = (sign) => sign.items.flatMap((item) => (item.t && 'f' in item ? [item.t] : [])).join(' ')
+/** Everything a sign says, with the signs shown on it. */
+const wording = (sign) => sign.items.flatMap((item) => ('sign' in item ? [wording(findRoadSign(item.sign))] : item.t && 'f' in item ? [item.t] : [])).join(' ')
 /** Values typed so far, with the fields left empty taken out. */
 const filled = (values) => Object.fromEntries(Object.entries(values).filter(([, value]) => String(value).trim()))
 const millimetres = ({ width, height }) => ({ width: Math.round(width * 1000), height: Math.round(height * 1000) })
