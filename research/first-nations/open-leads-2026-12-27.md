@@ -7,7 +7,7 @@ The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) 
 | Acho Dene Koe First Nation | The earlier Nation site was under construction. Verify a current government masthead or letterhead. |
 | Aitchelitz First Nation | The registry and regional listings did not lead to a published Nation logo. |
 | [Boothroyd Indian Band](https://boothroydband.wixsite.com/mysite) | The older Wix address returned a missing page. Look for a current government publication. |
-| Dease River First Nation | A listing establishes the community name. A government publication bearing its own logo remains to be found. |
+| [Dease River First Nation](https://www.deaseriverfirstnation.com/) | Current Nation website and two 24 April 2025 government PDFs with identical high-resolution raster emblem verified; native vector and rights remain open. |
 | [ʔEsdilagh First Nation](https://esdilaghfn.com/) | Current Nation site found; native stacked header SVG and horizontal footer raster verified. Reuse clearance remains open; see follow-up. |
 | Gitanyow | Check that future material belongs to the community government. Other Gitanyow organizations also publish artwork. |
 | [Gitwinksihlkw Village Government](https://www.nisgaanation.ca/government/nisgaa-village-governments/gitwinksihlkw/) | The village page shows the Nisg̱a’a Lisims Government emblem. The village needs its own published example. |
@@ -27,7 +27,7 @@ The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) 
 | [Tl’esqox](https://carrierchilcotin.org/tlesqox-of-the-tsilhqotin/) | The regional profile is a lead for the community. A logo published by the Nation is still needed. |
 | [Tsal’alh](https://www.statimc.net/communities/) | The regional listing did not establish an individual identity file. |
 | [Tseshaht First Nation](https://tseshaht.com/) | The official identity history, media kit and February 2025 branding policy are located. File format and use clearance remain unverified; see the follow-up below. |
-| [Tseycum First Nation](https://www.tseycum.ca/) | The website lead did not produce a usable first-party file. |
+| [Tseycum First Nation](https://www.tseycum.ca/) | Native eagle paths in a 2024 Nation-authored letter and a 2026 MOU raster variant verified; current standalone issuer asset/reuse clearance remain open. |
 | [Union Bar First Nation](https://unionbarfirstnation.ca/) | The site icon appears generic. Its use as a Nation logo remains unverified. |
 | [Yakweakwioose First Nation](https://labrc.com/first-nation/yakweakwioose/) | The land management profile identifies the community. A government-issued example of its artwork is still needed. |
 
@@ -35,7 +35,7 @@ Keep the records open until a published example can be attributed to that Nation
 
 ## Follow-up source checks · 28 December 2026
 
-These are provenance and publication leads, not gallery acquisitions. All four records remain in the 26 unfilled catalogue entries. No image bytes or reconstruction were added.
+These are provenance and publication leads, not gallery acquisitions. These records remain in the 26 unfilled catalogue entries. No image bytes or reconstruction were added.
 
 ### Lhtako Dene Nation (`lhtako-dene`)
 
@@ -61,6 +61,24 @@ These are provenance and publication leads, not gallery acquisitions. All four r
 
 - The Nation-hosted [RFP for authorship of its history book](https://www.wlfn.ca/wp-content/uploads/2026/01/Request-for-Proposal-WLFN-Book.pdf#page=1), issued 16 January 2026 per p. 6, has a large stacked colour signature on its cover: a left-facing portrait with two feathers above the Williams Lake / FIRST NATION lettering. The cover was visually inspected via the indexed PDF renderer; direct retrieval returned HTTP 403, so original logo object format, file digest and standalone art remain unverified. The [2023 burn permit application, p. 1](https://www.wlfn.ca/wp-content/uploads/2023/10/WLFN-BURN-PERMIT-APPLICATION-fillable-20231023.pdf#page=1) and [2021–22 financial statements cover](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=719&DOC=Audited+consolidated+financial+statements&FY=2021-2022&lang=eng#page=1) provide earlier dated usage leads, not proof of identical artwork or an adoption date.
 - The Nation's [terms of use, Copyright Notice](https://www.wlfn.ca/terms-of-use/#:~:text=Copyright%20Notice) restrict copying, transmission and alteration; no permission specific to the RFP mark was verified. Keep this as a source link only. No extraction, reconstruction, asset publication or change to catalogue status.
+
+## Source checks · 29 December 2026
+
+### Dease River First Nation (`dease-river`)
+
+- The Nation's [current government website](https://www.deaseriverfirstnation.com/) links a [Constitution Committee](https://www.deaseriverfirstnation.com/constitution-committee) page. Its [constitution overview, Schedule A, p. 1](https://www.deaseriverfirstnation.com/s/Constitution-Overview.pdf#page=1) and [committee terms of reference, Schedule B, p. 1](https://www.deaseriverfirstnation.com/s/Terms-of-refernce-fo-the-constitutional-process.pdf#page=1), both explicitly dated **24 April 2025**, carry a black wolf-and-bird mark at the upper right. Both issuer PDFs were downloaded and rendered. The actual placed object (xref 12, alpha mask xref 14) is a 699 × 1024 bitmap; both PDFs contain identical decoded RGB pixels (SHA-256 `ff352d1783669e036733178992523a346ec4f8c4387458a0224945935b41196a`) and mask pixels (`303881f31424549f6863e8780fcf79b1deebaecc9e20695658ddea46c9b3e8ab`). The PDF digests are respectively `7269f0f90c387687efb8a158afba220e7082c14aaf252d9fcbd40e2aad9d03a7` and `3237a254a7fb1752038bfe5a06767bffdd4927745af9ac3d3cba0560df5ce2f3`. This is a high-resolution first-party raster, not native paths.
+- The [Executive Director's open letter, p. 1](https://www.deaseriverfirstnation.com/s/Executive-Director-Cassiar-Cemetery-Letter.pdf#page=1), still linked from the home page, shows the same composition on the Nation letterhead as a smaller 160 × 160 bitmap (xref 6; PDF metadata August 19, 2025, not an adoption date). The linked employment advertisement is third-party Coeur Silvertip artwork, not the Nation mark; the July 2025 draft governance act cover is text-only. No native vector or reuse clearance found. Preserve the references without rehosting or tracing.
+
+### Tseycum First Nation (`tseycum`)
+
+- The Nation's **14 December 2024** [letter to the Canada Energy Regulator, pp. 1–2](https://www.cer-rec.gc.ca/en/about/acts-regulations/cer-act-regulations-guidance-notes-related-documents/onshore-pipeline/onshore-pipeline-regulations-review/discussion-paper/phase-2-submissions/indigenous-groups/track-b/tseycum-opr-comments.pdf#page=1) displays the black flying-eagle emblem with brown, white and yellow details and bold title-case Nation name. Downloaded and visually verified. PDF SHA-256 `13e9fb693f08abbc0a8893272305929dff6dbb7bfa5b1e4035afa068fbf4522b`. Each page has no image objects and the eagle itself is 22 fills plus 22 corresponding strokes (drawings 13–56 from PyMuPDF, bounds approximately x=258–355, y=36–88 pt). The name immediately below is live Tahoma-Bold text, not outlined artwork. The cropped rendering confirms that the shapes are the eagle, not unrelated page rules or letter text. The eagle is **native vector artwork in the Nation-authored letter**, federally hosted; neither a standalone first-party asset nor a reuse grant.
+- The signed [Central Saanich / Tsartlip / Tseycum MOU, p. 1](https://www.centralsaanich.ca/sites/default/files/2026-07/District%20of%20Central%20Saanich%20Tsartlip%20Tseycum%20MOU.pdf#page=1), dated for reference 10 July 2026, visually corroborates the eagle with a distinct uppercase, spaced wordmark. The right-hand logo is actually a 259 × 194 bitmap (xref 16, mask 17); not an exact vector of that newer typography. The direct Nation domain did not respond with a usable page. Keep the 2024 and 2026 layouts separate; no adoption date, current standalone asset or rehosting rights inferred.
+
+### Dated-use references (not qualifying current art)
+
+- `nadleh-whuten`: the Nation's March 2019 [financial statements, p. 1](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=612&DOC=Audited+consolidated+financial+statements&FY=2018-2019&lang=eng#page=1) and March 2020 [statements, p. 2](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=612&DOC=Audited+consolidated+financial+statements&FY=2019-2020&lang=eng#page=2) show an emblem with dark interlinked forms around a red flame. Both covers visually inspected; government-hosted Nation records establish dated usage, not current equivalence, vector format, or permission. Both `nadleh.ca` and `nadleh.com` did not yield a working issuer page at this check.
+- `stswecemc-xgettem`: the Nation's [FY 2021–22 statements, p. 3](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=723&DOC=Audited+consolidated+financial+statements&FY=2021-2022&lang=eng#page=3) bear a signed 16 August 2022 management letter with a circular sun, trees, eagle and name banner emblem. Visually inspected from the government-hosted copy; distinct from the initials visible on the current website. The [Nation site forms page](https://sxfn.ca/forms/) indexed earlier annual report links but the live browser displayed no downloadable reports at this check. Keep the historical reference separate and seek a currently published Nation asset.
+- `shuswap`: the live Nation home markup still names [its primary CMYK PNG](https://www.shuswapband.net/wp-content/uploads/2022/09/Shuswap-Band-Logo-Primary-CMYK.png), but the file request returned HTTP 403. No bytes inspected or assumed from the filename; no bypass attempted.
 
 ## Published files added during review
 
