@@ -8,7 +8,7 @@ export const TIMELINE = 'timeline'
 
 /**
  * @param {string} search The address's query string.
- * @param {{ sections: { id: string }[], families: { id: string }[], findSign: (number: string) => { id: string } | undefined, streets: { id: string }[] }} known
+ * @param {{ sections: { id: string }[], families: { id: string }[], findSign: (number: string) => { id: string } | undefined, streets: { id: string, examples?: object[], extraSample?: boolean }[] }} known
  */
 export const readSignPlace = (search, { sections, families, findSign, streets }) => {
   const params = new URLSearchParams(search)
@@ -16,20 +16,27 @@ export const readSignPlace = (search, { sections, families, findSign, streets })
   // A size's own number (R-001-1) opens the sign it is a size of.
   const selected = params.get('sign') ? findSign(params.get('sign')) : null
   const sign = selected?.id ?? null
-  const street = sign ? null : one(streets, 'street')
+  const record = !sign && streets.find(({ id }) => id === params.get('street'))
+  const street = record?.id ?? null
+  const sample = params.get('example') === 'measured' && record?.extraSample
+  const example = Number(params.get('example'))
   const names = !sign && (Boolean(street) || params.get('section') === STREET_NAMES)
+  const kind = params.get('kind')
   return {
     section: names ? STREET_NAMES : selected?.year || params.get('section') === TIMELINE ? TIMELINE : one(sections, 'section'),
     family: names ? one(families, 'family') : null,
+    ...(names && ['custom', 'regular'].includes(kind) ? { kind } : {}),
+    ...(sample ? { example: 'measured' } : record?.examples?.[example - 1] && Number.isInteger(example) ? { example } : {}),
     sign,
     street
   }
 }
 
-export const signUrl = (base, { section, family, sign, street }) => {
+export const signUrl = (base, { section, family, kind, sign, street, example }) => {
   const url = new URL(base)
   url.searchParams.set('view', 'road-signs')
-  for (const [key, value] of Object.entries({ section, family: section === STREET_NAMES ? family : null, sign, street })) {
+  const names = section === STREET_NAMES
+  for (const [key, value] of Object.entries({ section, family: names ? family : null, kind: names ? kind : null, sign, street, example: street ? example : null })) {
     if (value) url.searchParams.set(key, value)
     else url.searchParams.delete(key)
   }

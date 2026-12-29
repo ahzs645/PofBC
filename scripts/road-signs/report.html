@@ -86,7 +86,7 @@ function choose(id){
   const similar=records.filter(s=>s.related===r.id)
   const links=similar.map(s=>go(s.id,s.id)).join(' · ')
   const previous=r.before!=null?percent(r.before)+' → ':''
-  const score=r.now==null?(r.year?'No comparison score':'No verified image for scoring'):previous+percent(r.now)+' overlap'
+  const score=r.now==null?(r.year?'No comparison score':'No whole-sign score'):previous+percent(r.now)+' overlap'
   const marks=(r.marks||[]).map(([type,label,prev,now],i)=>'<button data-mark="'+i+'"><span>'+esc(label.replace(/^text /,'').replaceAll('-',' '))+'</span><span>'+(prev==null?'—':percent(prev))+'</span><span>'+percent(now)+'</span></button>').join('')
   panel.innerHTML='<div><small>'+esc(r.collection)+' · '+esc(r.id)+'</small><h2>'+esc(r.name)+'</h2></div>'+
     '<div class="links"><span class="score">'+score+'</span><a class="link" download href="'+esc(r.svg)+'">Save SVG</a>'+a(r.source,'Open source')+'</div>'+

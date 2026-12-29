@@ -848,8 +848,9 @@ loading and viewer, given a catalogue. A sign is added as a poster is: its drawi
 
 - **Road signs** has 1,877 drawings in the ministry’s thirteen sections. Open `&sign=PS-001` and choose **Overlap**
   to see shared ink, missing ink, extra ink and colour differences. Pick a labelled area or drag a box on the map.
-- **Street names** has 33 editable designs. A measured example is available for 27. Open `&section=street-names`
-  or use a direct link such as `&street=victoria`.
+- **Street names** covers 133 designs with 213 examples, including 54 custom designs. Whole-sign measurements
+  are available for 27 designs. The register covers 162 entries in the local government directory. There are 26 research
+  notes on signs that still lack a drawing.
 - **Timeline** at `&section=timeline` links 65 historical drawings to 21 dated events from 1927 to 2026.
   For example, `&section=timeline&sign=2000-SP-1` opens the school sign from the 2000 manual.
   A date on an illustrated manual records the edition. Approval, enactment and withdrawal dates are labelled separately.
@@ -862,6 +863,37 @@ The [sheetmetalsigns](https://github.com/ahzs645/sheetmetalsigns) submodule supp
 lettering, drawing tools and street-name formats. The site loads the new faces by section. Edits replace only the requested
 sample wording and hide the score until the measured example is restored. Editable letters use the library’s alphabets.
 [Rebuild and audit the drawings](scripts/road-signs/README.md) before changing an edition, a crop or an outline.
+
+Search by title, sign number, place or inscription. In **Street names**, choose **Custom** to see neighbourhood signs,
+commemorations, bilingual names and other special designs together. With both filters set to **All**, open **Research by place**
+to check coverage, including places without a drawing. Notes explain what the evidence leaves open.
+
+The cards and viewer show the example matching a search. The viewer has editable fields, a choice of examples where available,
+PNG and SVG downloads, measurements, sources and limitations. Whole-sign overlap compares the ink in place.
+Where a design has changed, **Show measured example** opens the exact drawing and wording used for that comparison.
+Open **Compare street icons** to compare any two of 49 SVGs and 72 measured details, with an optional horizontal reflection.
+These comparisons centre the two shapes and scale by their longer edges. A high score can hide different subjects.
+Open an individual street sign for icon downloads, evidence and other examples that use the drawing.
+
+| Address | Opens |
+| --- | --- |
+| `?view=road-signs&section=warning` | The ministry's warning signs |
+| `?view=road-signs&sign=R-001-u` | A ministry sign, also found by the number of any of its sizes |
+| `?view=road-signs&section=street-names&family=island` | Vancouver Island |
+| `?view=road-signs&section=street-names&kind=custom&q=Prince+George` | Prince George's custom signs and notes |
+| `?view=road-signs&street=prince-george-punjabi&example=3` | The English and Punjabi Kelly Street example |
+| `?view=road-signs&street=ubc-okanagan&example=measured` | The campus sign used for the whole-sign comparison |
+| `?view=road-signs&section=street-names&q=poppy` | Remembrance signs and notes |
+
+Local street signs can carry civic and community marks. The [icon research](research/road-signs/README.md#street-sign-icons)
+distinguishes published vector paths, adapted artwork, reconstructions and unresolved details.
+Rights remain with the creators and issuers. These drawings are for reference.
+
+In `src/road-signs/`, `catalogue.js` combines the library's catalogues with the local designs, `place.js` reads the address
+and `signFonts.js` loads typefaces as needed. The view shares the licence plates' layout and styles.
+Vite aliases `sheetmetalsigns/bc` and `sheetmetalsigns/roads` to the submodule's source. The catalogue loads with the
+view or site search. The comparison masks load when visitors open **Compare street icons**. `src/road-signs/roadSigns.test.js` draws every example.
+For locally researched signs, edit `src/road-signs/streets/`.
 
 ---
 

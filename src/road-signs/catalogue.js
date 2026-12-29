@@ -7,6 +7,11 @@ import { withStreetEvidence } from './streetEvidence.js'
 import { loadArtwork } from './loadArtwork.js'
 import { faceSVG } from './face.js'
 import { customFields } from './customFields.js'
+import { notes } from './streets/notes.js'
+import { places } from './streets/places.js'
+import { formats } from './streets/records.js'
+import { localRenderer } from './streets/render.js'
+import { iconTerms } from './streets/icons/index.js'
 import scores from './artwork/scores.json'
 import pedestrian from './artwork/pedestrian-index.json'
 import supplement from './artwork/supplement.json'
@@ -17,8 +22,19 @@ for (const sign of extraSigns) for (const [code] of sign.sizes) {
   if (!extraSizes.has(code)) extraSizes.set(code, sign)
 }
 
-/** Text as the search compares it: no accents, no capitals. */
-export const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+/** Fold Latin accents only. Vowel signs are significant in Gurmukhi. */
+export const fold = (text) => text.normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').replace(/[’‘]/g, "'").toLowerCase()
+
+// Keep geographic searches separate from a search through the sign lettering.
+// In particular a place with a source lead should not count as a drawn sign.
+const aliases = { 'Northern Rockies': 'Fort Nelson', 'Daajing Giids': 'Queen Charlotte' }
+const placeIndex = places.map((row) => ({
+  ...row, text: fold([row.name, aliases[row.name]].filter(Boolean).join(' '))
+}))
+export const placesFor = (query = '') => {
+  const words = fold(query).split(/\s+/).filter(Boolean)
+  return placeIndex.filter(({ text }) => words.every((word) => text.includes(word)))
+}
 
 const FIELD_NAMES = { number: 'Number', distance: 'Distance', time: 'Time', text: 'Wording' }
 const fieldName = (key) => `${FIELD_NAMES[key.replace(/\d+$/, '')] ?? key} ${key.replace(/^\D+/, '')}`.trim()
@@ -55,20 +71,62 @@ const roadSign = (section) => (sign) => {
   }
 }
 
-const streetSign = (family) => (format) => ({
-  key: `street:${format.id}`, kind: 'street', id: format.id, name: format.label, number: format.period ? formatPeriod(format.period) : null,
-  text: fold([format.id, format.label, format.place, family.label, format.description, ...format.examples.flatMap(({ name, name2 }) => [name, name2 ?? ''])].join(' ')),
-  fields: [{ key: 'name', label: 'Street name', maxLength: 60 }, ...format.fields],
-  example: format.examples[0],
-  examples: format.examples,
-  draw: (values) => toSVG(format.id, filled(values)),
-  fonts: (values) => fontsFor(format.id, filled(values)),
-  size: (values) => millimetres(measure(format.id, filled(values))),
-  match: format.match ?? null,
-  description: format.description, limitations: format.limitations, evidence: format.evidence, observed: format.observed,
-  note: family.id === 'languages' ? family.summary : null,
-  sources: format.references
+const standardRenderer = { toSVG, fontsFor, measure }
+const rendererFor = (id, render) => ({
+  draw: (values) => render.toSVG(id, filled(values)),
+  fonts: (values) => render.fontsFor(id, filled(values)),
+  size: (values) => millimetres(render.measure(id, filled(values)))
 })
+const design = (custom) => custom ? 'custom' : 'regular'
+
+// Both 176 A Street and 176A Street occur in records of the same Surrey sign.
+const exampleText = (example, aliases) => {
+  const wording = fold([...Object.values(example), aliases?.[example.name]].join(' ').trim())
+  const compact = wording.replace(/\b(\d+) ([a-z])\b/g, '$1$2')
+  return compact === wording ? wording : [wording, compact].join(' ')
+}
+
+/** Show the example that best matches a search, even if the match is on the second line. */
+export const matchingExample = (record, query = '') => {
+  if (!query.trim() || !record.examples || record.examples.length < 2) return record.example
+  const words = fold(query).split(/\s+/).filter(Boolean)
+  let best = record.example
+  let score = 0
+  for (const [index, text] of record.exampleTerms.entries()) {
+    const tokens = text.split(/\s+/)
+    // A word printed on the street name takes priority over a shared icon tag.
+    // Every UBC example has a university shield, only one reads University Way.
+    const name = fold(record.examples[index].name).split(/\s+/)
+    const found = words.reduce((sum, word) =>
+      sum + (name.includes(word) ? 3 : tokens.includes(word) ? 2 : text.includes(word) ? 1 : 0), 0)
+    if (found > score) {
+      best = record.examples[index]
+      score = found
+    }
+  }
+  return best
+}
+
+const streetSign = (family) => (format) => {
+  const { id, place, examples, custom, period } = format
+  const local = localRenderer.handles(id)
+  const language = family.id === 'languages'
+  const exampleTerms = examples.map((example, index) =>
+    exampleText(example, format.aliases) + fold(iconTerms(id, index + 1)))
+  const record = {
+    key: `street:${id}`, kind: 'street', id, place, name: format.label, design: design(custom),
+    number: period ? formatPeriod(period) : null,
+    text: fold([id, format.label, place, family.label, format.description, format.keywords, design(custom),
+      language ? 'bilingual' : '', ...exampleTerms].join(' ')),
+    fields: [{ key: 'name', label: 'Street name', maxLength: 60 }, ...format.fields],
+    example: examples[0], examples, exampleTerms,
+    ...rendererFor(id, local ? localRenderer : standardRenderer),
+    description: format.description, limitations: format.limitations, evidence: format.evidence, observed: format.observed,
+    note: language ? family.summary : null,
+    sources: format.references
+  }
+  return withStreetEvidence(record, local ? rendererFor(id, standardRenderer) : null)
+}
 
 /** The ministry's catalogue. `gaps` are the numbers in it that are not drawn, with the reason. */
 export const ROAD_GROUPS = roadSections.map(section => {
@@ -86,12 +144,18 @@ export const ROAD_GROUPS = roadSections.map(section => {
   }
 })
 
-/** Street-name signs. A gap is a place whose sign is known but not drawn. */
-export const STREET_GROUPS = britishColumbia.families.map((family) => ({
-  id: family.id, label: family.label, summary: family.summary,
-  records: inOrder(britishColumbia.formats.filter((format) => format.family === family.id)).map(streetSign(family)).map(withStreetEvidence),
-  gaps: britishColumbia.gaps.filter((gap) => gap.family === family.id).map(({ label, note, sources }) => ({ label, note, sources, text: fold(`${label} ${note}`) }))
-}))
+/** Keep each place's variants together. Keep the ministry catalogue's historical order. */
+export const STREET_GROUPS = britishColumbia.families.map((family) => {
+  const members = formats.filter((format) => format.family === family.id)
+  const ordered = family.id === 'provincial' ? inOrder(members) : members.sort((a, b) => a.place.localeCompare(b.place, 'en-CA'))
+  return {
+    id: family.id, label: family.label, summary: family.summary,
+    records: ordered.map(streetSign(family)),
+    gaps: notes.filter((gap) => gap.family === family.id).map(({ id, label, note, sources, custom }) => ({
+      id, label, note, sources, design: design(custom), text: fold(`${label} ${note} ${design(custom)} ${family.label}`)
+    }))
+  }
+})
 
 export const recordsIn = (groups) => groups.flatMap(({ records }) => records)
 export const ROAD_SIGNS = recordsIn(ROAD_GROUPS)
@@ -110,10 +174,10 @@ export const KNOWN = { sections: ROAD_GROUPS, families: STREET_GROUPS, findSign:
 export const openIn = ({ sign, street }) => BY_KEY.get(sign ? `sign:${sign}` : `street:${street}`) ?? null
 
 /** The groups a place lists, cut to a search: every word must be in the sign's text. */
-export const groupsFor = ({ section, family }, query = '') => {
+export const groupsFor = ({ section, family, kind }, query = '') => {
   const words = fold(query).split(/\s+/).filter(Boolean)
-  const found = ({ text }) => words.every((word) => text.includes(word))
   const names = section === STREET_NAMES
+  const found = (record) => (!names || !kind || record.design === kind) && words.every((word) => record.text.includes(word))
   const only = names ? family : section
   return (names ? STREET_GROUPS : ROAD_GROUPS).filter(({ id }) => !only || id === only).map((group) => ({
     group,

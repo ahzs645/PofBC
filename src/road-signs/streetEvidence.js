@@ -1,8 +1,8 @@
 import faces from './streetFaces.json' with { type: 'json' }
 import scores from './streetScores.json' with { type: 'json' }
 
-/** Resolve a complete street record after its editable renderer has been attached. */
-export function withStreetEvidence(record) {
+/** Attach a whole-sign score only to the artwork and wording used in the audit. */
+export function withStreetEvidence(record, original) {
   const item = scores[record.id]
   if (!item) return record
   const { source, sourceType, sample, overlap, letters, status } = item
@@ -12,25 +12,32 @@ export function withStreetEvidence(record) {
   )
   const measured = status !== 'unverified'
   const wording = Object.values(sample).join(' / ')
-  const context = measured ? 'Overlap was measured for ' + wording + '.' : item.note
+  const context = measured ? 'Whole-sign overlap was measured for ' + wording + '.' : item.note
   const caveat = face
-    ? 'This example follows the Ministry artwork. Edited wording uses the library’s lettering and spacing.'
+    ? 'The measured example follows the ministry artwork. Edited wording uses the library’s lettering and spacing.'
     : measured && sourceType === 'photo' ? 'The angle, lighting and resolution of the photograph affect this comparison.' : ''
-  const original = face && record.id !== 'bc-creek-1955' ? '' : record.limitations ?? ''
-  const limitations = measured ? original.replace(/, not overlaid\./g, '.') : original
   const sources = record.sources.some(ref => ref.url === source)
     ? record.sources
-    : [{ title: measured ? 'Reference for ' + wording : 'Source for this design', url: source }, ...record.sources]
-  const examples = measured && !record.examples.some(fits) ? [...record.examples, sample] : record.examples
+    : [...record.sources, { title: measured ? 'Reference for ' + wording : 'Source for this design', url: source }]
+
+  // An illustrated revision can have exactly the same words as the older drawing.
+  // Keep that measured version and the four Kelowna calibration samples available
+  // separately, without changing the numbered examples used by links and icon counts.
+  const extraSample = measured && (Boolean(original) || !record.examples.some(fits))
+  const renderer = original ?? { draw: record.draw, fonts: record.fonts, size: record.size }
+  const audited = face ? {
+    ...renderer,
+    draw: values => fits(values) ? face : renderer.draw(values),
+    fonts: values => fits(values) ? [] : renderer.fonts(values)
+  } : renderer
+  const limitations = face && !extraSample && record.id !== 'bc-creek-1955' ? '' : record.limitations ?? ''
+  const note = original && measured ? 'The whole-sign score applies to the earlier drawing of this design.' : ''
   return {
     ...record,
-    example: face ? sample : record.example,
-    examples,
-    sources,
-    limitations: [limitations, context, caveat].filter(Boolean).join(' '),
-    match: measured ? { overlap, letters, sample, beforeOverlap: item.beforeOverlap } : null,
-    fitsSample: values => measured && fits(values),
-    draw: values => face && fits(values) ? face : record.draw(values),
-    fonts: values => face && fits(values) ? [] : record.fonts(values)
+    ...(extraSample ? {} : audited),
+    sources, extraSample,
+    limitations: [measured ? limitations.replace(/, not overlaid\./g, '.') : limitations, context, caveat, note].filter(Boolean).join(' '),
+    match: measured ? { overlap, letters, sample, beforeOverlap: item.beforeOverlap, renderer: audited } : null,
+    fitsSample: values => measured && fits(values)
   }
 }

@@ -14,6 +14,7 @@ const { outputFiles: [entry] } = await build({
     export { atEvent, signEvents } from './src/road-signs/history/catalogue.js'
   `, resolveDir: process.cwd() },
   alias: { 'sheetmetalsigns/roads': vendor + '/src/roads.ts', 'sheetmetalsigns/bc': vendor + '/src/british-columbia.ts' },
+  loader: { '.svg': 'text' },
   bundle: true, format: 'esm', write: false
 })
 const { ROAD_GROUPS, STREET_SIGNS, signEvents, atEvent, openIn } = await import('data:text/javascript;base64,' + Buffer.from(entry.contents).toString('base64'))
@@ -21,9 +22,12 @@ const street = JSON.parse(readFileSync('src/road-signs/streetScores.json'))
 mkdirSync(path('svg'), { recursive: true })
 cpSync('public/road-signs/overlaps', path('overlaps'), { recursive: true })
 cpSync('research/road-signs', path('research'), { recursive: true })
-for (const face of ['arimo', 'tinos', 'noto-sans', 'overpass', 'archivo-narrow']) {
+for (const face of ['arimo', 'tinos', 'noto-sans', 'overpass', 'archivo-narrow', 'MetroSong']) {
   cpSync(vendor + '/fonts/' + face + '-OFL.txt', path('licences/' + face + '-OFL.txt'))
 }
+cpSync(vendor + '/fonts/roboto-slab-Apache.txt', path('licences/roboto-slab-Apache.txt'))
+cpSync('src/road-signs/fonts/noto-sans-gurmukhi-OFL.txt', path('licences/noto-sans-gurmukhi-OFL.txt'))
+cpSync(vendor + '/LICENSE', path('licences/sheetmetalsigns.txt'))
 
 function csv(file, rows) {
   const quote = item => '"' + String(item ?? '').replaceAll('"','""') + '"'
@@ -39,11 +43,13 @@ async function save(record, collection) {
   await record.load?.()
   const { name, id, match, sources, year, related } = record
   const values = match?.sample ?? record.example
-  let svg = record.draw(values)
-  const fonts = record.fonts(values)
+  const renderer = match?.renderer ?? record
+  let svg = renderer.draw(values)
+  const fonts = renderer.fonts(values)
   if (fonts.length) {
     const rules = fonts.map(font => {
-      const base64 = readFileSync(vendor + '/fonts/' + font.file).toString('base64')
+      const local = resolve('src/road-signs/fonts', font.file)
+      const base64 = readFileSync(existsSync(local) ? local : vendor + '/fonts/' + font.file).toString('base64')
       return `@font-face{font-family:"${font.family}";font-weight:${font.weight};src:url(data:font/woff2;base64,${base64}) format("woff2")}`
     })
     svg = svg.replace(/<svg\b[^>]*>/, x => x + '<style>' + rules.join('') + '</style>')
@@ -57,7 +63,7 @@ async function save(record, collection) {
     id, name, collection, year, related, svg: file, source: ref?.source ?? sources[0].url,
     note: ref ? record.limitations : record.description ?? record.note, example: ref && Object.values(ref.sample).join(' / '),
     before: match?.before ?? ref?.beforeOverlap, now: match?.overlap, marks: match?.marks,
-    method: match?.method ?? (ref ? ref.sourceType : year === '2000' ? 'vector' : 'reconstruction')
+    method: match?.method ?? ref?.sourceType ?? record.evidence ?? (year === '2000' ? 'vector' : 'reconstruction')
   }
   records.push(row)
   if (!match?.file) return

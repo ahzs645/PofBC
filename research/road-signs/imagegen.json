@@ -1,0 +1,321 @@
+{
+  "reviewedBy": "Codex",
+  "method": "scripts/pins/imagegen.md",
+  "files": "The PNGs, input references and overlays are in BC-street-icons.zip. The reference IDs are in reference-checks.csv.",
+  "sheets": [
+    {
+      "sheet": "01",
+      "referenceOrder": [
+        "surrey",
+        "sooke",
+        "chilliwack",
+        "clinton"
+      ],
+      "prompt": "Use the four attached reference crops of remembrance symbols on Canadian street-name signs to make one high-resolution square reference sheet of four flat graphics. Restore each design independently as faithfully as possible. 2 x 2 grid on opaque white, with generous white gutters and outer margins. Read references left to right, top to bottom. Centre each on its own plain square of its original sign ground colour with a little breathing room.\nUpper left, Surrey. On solid black, a bright red asymmetric four-petal poppy with black centre and fine black tapered petal cuts, and two separate small spiky red maple leaves emerging behind, one pointing up and one pointing upper left. Keep the relative shapes, angles and gaps.\nUpper right, Sooke. On white, simple dark red round poppy with four very broad rounded lobes, four short faint diagonal crease lines and a small scalloped black centre. No outline.\nLower left, Chilliwack. On medium green, asymmetric slightly rotated scalloped four-part vivid red poppy with black centre, slender white tapered gaps swept between petals, white keyline then broken black contour then white outer keyline. No surrounding lettering.\nLower right, Clinton. On dark green, a very compact deep-red scalloped poppy with black centre, delicate dark cuts between petals, black contour and white outer keyline.\nMatch the actual photographed art including the irregular organic contours. Preserve the differences between examples even if very slight. Remove perspective, blur, glare and digital artefacts. Flat solid spot colours. No text, captions, extra decoration, outlines other than shown, shading or shadows. Keep the full edges visible. Keep ambiguous details simple.",
+      "background": "opaque",
+      "file": "studies/01.png",
+      "sha256": "fa547545cb6a8960a802aa71937dd7ef4dc33bf6fcb19a56fdda633c0a1be902",
+      "positions": [
+        {
+          "art": "poppy-surrey",
+          "position": "Upper left",
+          "check": "The study separates the leaves clearly. The left tips, top leaf notches and inner flower cut were set again from appendix B. The square black ground belongs to the lower sign and was removed from the icon. The proposal does not demonstrate installation."
+        },
+        {
+          "art": "poppy-sooke",
+          "position": "Upper right",
+          "check": "The four lobes and scalloped centre are legible on the drawing. The generated cuts were much darker. The diagram shows weaker red creases and a smaller centre."
+        },
+        {
+          "art": "poppy-main",
+          "position": "Lower left",
+          "check": "The study identifies the white gaps between petals. White and black keylines are retained. The breaks in the contour are indistinct in the blown highlights, so the width and dark arcs are approximate."
+        },
+        {
+          "art": "poppy-compact",
+          "position": "Lower right",
+          "check": "The compact scallops and two outlines agree with the photograph. The study made the black cuts prominent. I narrowed the cuts and tested the shape on both Richmond samples. Sheet 08 checks their different outline."
+        }
+      ]
+    },
+    {
+      "sheet": "02",
+      "referenceOrder": [
+        "lakewood",
+        "yukon",
+        "walker",
+        "silk"
+      ],
+      "prompt": "Create a single square, high-resolution flat artwork reference sheet from these four Canadian street-name sign pictogram crops. Four equal square solid green swatches on opaque white in a 2 x 2 grid with a generous white gutter and at least 5 percent outer margin. Place one white pictogram on each green swatch with ample space all around, in the reference order. Treat each as an individual restoration. Preserve the sign designer's simple silhouettes, small asymmetries, wheel diameter, frame angles, corners and line weights. Match exactly rather than adopting modern cycling pictograms.\nUpper left, Lakewood Drive. Fine white bicycle facing LEFT. Thin open circular tyres, hollow frame with flat top tube and a rear triangle, angular high handlebar at the left, flat wedge saddle at the right. No pedals or spokes.\nUpper right, Yukon Street. Slightly bolder white bicycle facing RIGHT. Handlebar at right. Preserve the steeper tubes, wedge saddle on left and position of crank. \nLower left, Silk Road pedestrian. Match the flat white silhouette walking LEFT with a separated round head and solid upper body, bent front arm and elbow of trailing arm with a narrow open triangular gap beside the torso, two angled legs and blunt ends. No shoes, no clothing details.\nLower right, W Pender Street. A bolder rounded white bicycle facing RIGHT with wider saddle and thick wheels. Retain the original low triangle, spacing and angular handlebar.\nRemove perspective, blur, dark exposure, photo texture and glare. Flat graphic study only. No captions, letters, borders, added symbols, shadows or bevels. All four artworks and their edges must remain visible.",
+      "background": "opaque",
+      "file": "studies/02.png",
+      "sha256": "afa6520336226d4189e3ffd47dc5ee16b6c95b5d75724da39ae6576ec50b7084",
+      "positions": [
+        {
+          "art": "bicycle-lakewood",
+          "position": "Upper left",
+          "check": "Kept the fine left-facing frame. The restoration curves the bar and lengthens the rear triangle. The manual shows a short bent bar, with the crank further inside. W 37th Avenue provides an independent picture of the same orientation."
+        },
+        {
+          "art": "bicycle-yukon",
+          "position": "Upper right",
+          "check": "Kept the heavier right-facing wheels. The drawing has a straight handlebar stem, a sharper saddle and more space below the crank than the study."
+        },
+        {
+          "art": "walker-silk",
+          "position": "Lower left",
+          "check": "Used the bent arms and separated head. The study rounds the elbows and feet. The photographed walker has straighter legs and blunt lower cuts."
+        },
+        {
+          "art": "bicycle-silk",
+          "position": "Lower right",
+          "check": "The clear low triangle is retained. The published photograph has a shorter straight handlebar bend, a flat-topped seat and thicker tyres. The study made this too close to the overhead version."
+        }
+      ]
+    },
+    {
+      "sheet": "03",
+      "referenceOrder": [
+        "robson-900",
+        "fan-tan",
+        "ona",
+        "arms-black"
+      ],
+      "prompt": "Create a high-resolution square flat artwork restoration sheet, using the four attached street-sign reference crops in reading order. Four distinct 2D symbols in a 2 by 2 grid, equal square swatches of original background colour separated by a broad white gutter on an opaque white page. Leave a 5% white margin outside. Fit the entire art on each square. Preserve the source aspect ratios, details, historical asymmetries and exact wording. No perspective, extra letters, captions, ornaments, bevels, shadows or pictorial backgrounds.\nUpper left, Vancouver “Downtown” on black. Copy exactly the angular white skyline with the observation tower at left, three boldly carved white cutouts in it, mountain outline floating above, and flourish under the D. “Downtown” in tightly set heavy red sans-serif, capital D then lowercase. Ignore the faded scratch left of the tower and the sign rim.\nUpper right, Fan Tan Alley in Victoria. On brick red, copy the slender undulating long yellow Chinese dragon with dark outlines, head at left, scales, flames, pearl and little clouds as in the crop. Keep the exact meanders and long horizontal proportion with lots of red space above and below. \nLower left, UBC Okanagan street panel. On muted dark grey green, restore the exact low-contrast lighter sage negative-space silhouettes of the Okanagan Nation Alliance bear with salmon, including the small dots. Respect this specific crop and offsets. Preserve the sign edges as shown without extrapolating beyond those edges. No added motifs.\nLower right, Langford monochrome arms, white on black from the city reference. Faithful delicate line drawing, bodies, roundels, six stripes, trees and scroll. Scroll reads “GOLDEN IN SETTING · DETERMINED IN SPIRIT”. Keep all edges intact. No other wording. \nUse each attached image as the only source of that position, keep illegible marks simple. Do not exchange features or modernise.",
+      "background": "opaque",
+      "file": "studies/03.png",
+      "sha256": "1c682e63a24b6ac2da99f083156a7ed7f38399a6806bafbecdc131074c2b6562",
+      "positions": [
+        {
+          "art": "downtown",
+          "position": "Upper left",
+          "check": "The word Downtown and the cutouts in the observation tower are clear. The restoration regularises the skyline and broadens the red type. The photo controls the mountain breaks, building steps, needle and underline. A scratch by the lower left is excluded."
+        },
+        {
+          "art": "fan-tan",
+          "position": "Upper right",
+          "check": "The head at the left, winding body, pearl and clouds help to separate the yellow field from the dark line work. The generated scales and claws diverge from the sign. The coloured shapes use the aligned photograph for their positions and boundaries."
+        },
+        {
+          "art": "ona",
+          "position": "Lower left",
+          "check": "The bear, fish and dots agree with the artwork described by UBC. ImageGen completes the logo beyond the upper and lower cuts. Only the visible printed crop is retained. Compare the other eleven illustrations where lettering permits."
+        },
+        {
+          "art": "langford-black",
+          "position": "Lower right",
+          "check": "The white-on-black cover of the City’s 2010 report gives a reference for the monochrome arms. The study alters the supporters, fish, scroll and crown. The original linework takes precedence. Black on white follows table 4-2. The size and position are illustrative."
+        }
+      ]
+    },
+    {
+      "sheet": "04",
+      "referenceOrder": [
+        "adye-hiker",
+        "adye-bike",
+        "crosstown",
+        "seventh"
+      ],
+      "prompt": "Use these four photographed street-name route pictograms for a flat high-resolution square reference sheet. Isolate one white pictogram in the middle of each of four equal squares, 2 x 2 on an opaque white page. Clear white gutters and outer margins. Keep the order left to right, then top to bottom. Each panel a single solid fill behind one white symbol. No captions. No lettering, edges, ground lines, poles, arrows or diagonal dividers. No shadows, highlights or texture. Preserve actual poses, angles, lengths and differences.\nUpper left, Adye Road. Green field. White hiker walking RIGHT. Forward lean, small separated round head, slanted backpack strip separated behind at left, bent right arm grasping one slim diagonal walking stick. The stick crosses the right leg at the shin. Solid silhouette, legs in a very open step.\nUpper right, Adye Road. Green field. White bicycle pointing RIGHT. Two circular ring tyres, straight tubes and high angular handlebar. Small open white ring where the tubes meet at the crank. Wide flat seat on the left, no pedals, no fenders.\nLower left, Seventh Avenue. Muted dark teal field. White simple pedestrian facing RIGHT mid-stride. Round head, arm ahead, one behind, two legs in an open stride. No pack, no stick. Keep indistinct parts simple. \nLower right, Seventh Avenue. Dark teal field. White bicycle facing RIGHT with narrow angular handlebar turned left, low crank and white wheels. Flat uncluttered simplified graphic. \nRespect the photographic proportions. Restore blurred edges without adding speculative decoration. Keep whole silhouettes intact. ",
+      "background": "opaque",
+      "file": "studies/04.png",
+      "sha256": "11c8abb26023389ffcef4a2ec4470b7fb720faace5fd2ef595bad1c7f22c091d",
+      "positions": [
+        {
+          "art": "walker-adye",
+          "position": "Upper left",
+          "check": "The separate backpack strap and diagonal walking stick match the photograph. Adjusted leg angle and bent elbow to follow the larger image. The figure is distinct from the two urban walkers."
+        },
+        {
+          "art": "bicycle-adye",
+          "position": "Upper right",
+          "check": "The study retains a conspicuous open crank. The original has a flatter saddle, narrower gap at the bottom bracket and slightly steeper fork."
+        },
+        {
+          "art": "walker-seventh",
+          "position": "Lower left",
+          "check": "Kept a plain right-facing pedestrian, with no bag or walking stick visible. The rear arm, head and leg endpoints occupy few pixels. The drawing is illustrative."
+        },
+        {
+          "art": "bicycle-seventh",
+          "position": "Lower right",
+          "check": "The study suggests a large open crank. The little photograph confirms a right-facing bicycle. It leaves the crank unresolved. The separate drawing follows the wheel spacing visible here. The Colwood figure was a poor fit."
+        }
+      ]
+    },
+    {
+      "sheet": "05",
+      "referenceOrder": [
+        "west-mall",
+        "douglas",
+        "robson-1100",
+        "corfield"
+      ],
+      "prompt": "Use the four street-name sign details in reading order to make a single high-resolution square reference sheet in a 2 × 2 grid on opaque white. Each quadrant holds an independent, evenly sized, straight-on flat artwork with some clear outside margin. This is a conservation study. Reproduce only visible icon details and their colours as precisely as possible. Each reference shows a different icon, keep them distinct.\nUpper left — a printed panel fragment on the Musqueam and UBC Vancouver sign. Trace the exact visible salmon with fins, tail, eye, gills, negative cuts and woven lozenges beneath. Thin pale terracotta ink on its darker russet rectangle. Hold the horizontal crop, preserve the exact top and bottom cutoffs. No extension of the original artwork, no extra animals.\nUpper right — the small Douglas Street square in Victoria. Pale blue-grey tile with narrow slate outline. A blue-grey illustration with a round dark front at lower left, repeated dark openings running diagonally up to the right and a long centreline on its pale roof. Keep the exact diagonal, all strokes within the source bounds. No additional details, objects, people or text.\nLower left — the small white crest on the charcoal Robson Street blade. A shield between two figures on a pedestal, a tiny ship form above, curved white condensed letters reading CITY OF VANCOUVER below. Keep the simple flat white shapes and lettering from the source, including its curve. Keep this dark field and omit the physical fasteners at right.\nLower right — a red orange mark from the Corfield Street sign against muted olive. Treat the fuzzy small emblem as an abstract silhouette. Keep the central gap and angular cuts, rounded corners and visible colour variation, avoid adding symbols or lettering.\nNo road names, explanatory captions, titles, labels, borders between quadrants, shadows, glare, wear, reflections, metallic effects, perspective or mounting hardware. Keep the exact proportions and pictogram scale within each coloured field as shown.",
+      "background": "opaque",
+      "file": "studies/05.png",
+      "sha256": "3c09ee1542cc5b359333697d2143b4005dfc0f2e15c8d2f202deb1daeded234a",
+      "positions": [
+        {
+          "art": "musqueam",
+          "position": "Upper left",
+          "check": "The salmon and woven field help identify which parts are pale ink. The study sharpens the tail and completes the lozenges. I used the angled photograph for the visible weave, head and line ends, stopping at the two edges of the printed field."
+        },
+        {
+          "art": "douglas",
+          "position": "Upper right",
+          "check": "The study makes the diagonal form look like a vehicle with six regular openings. The round end, sweep and inset frame can be seen in two views. The exact openings, colours and subject are unresolved. No identification as a bastion is implied."
+        },
+        {
+          "art": "robson-crest",
+          "position": "Lower left",
+          "check": "The study invents an extra folded ribbon. The drawing uses the outer contour from the city’s arms file with approximate interior cuts. CITY OF VANCOUVER follows the arc. The mounting bracket hides part of the right side. It is an informed reconstruction."
+        },
+        {
+          "art": "parksville",
+          "position": "Lower right",
+          "check": "The generated C-shaped cut is too definite. A warm, broken shape appears in the arch on Corfield and on an overexposed Alberni Highway blade. The outline is tentative. The photographs do not resolve its identity."
+        }
+      ]
+    },
+    {
+      "sheet": "06",
+      "referenceOrder": [
+        "doves",
+        "passengers",
+        "raven-left",
+        "raven-right"
+      ],
+      "prompt": "Create a single high-resolution square 2 × 2 reference sheet on opaque pure white using the four supplied details of British Columbia street-name signs in reading order. These are flat front-facing pictorial fragments. Treat the originals as exact models. Preserve their contours, colours, fine ink cuts, blank spaces, and original proportions, clean edges and remove photographic blur. No text, introductions, captions, street lettering, shadows, hardware, added signs or decorative frames. Leave comfortable white gutters.\nUpper left — preserve the full horizontal format of the printed scene. Bright cyan sky rectangle with 19 tiny white flying doves in the actual positions, red setting sun, pale water and delicate cyan waves. The detailed long two-masted red steamship points left, one black/red funnel. A man in a yellow coat, green striped turban and long white beard and a little boy in a pale striped turban stand on the right as in the source. Preserve every element and the cropped wave at the bottom. \nUpper right — separate wide illustration. Accurately reproduce the group of 13 passengers in the exact positions, faces, clothing and turban colours above the white rail and dark red bow of the ship. The lower dark blue water band is cropped horizontally. Keep the thin black contours. No new faces or people, no extra sky, no text.\nLower left — isolate the left-hand dark charcoal, cut-through graphic printed inside the green end of the Raven Crescent canoe plate, the broad pointed wedge tapering towards the lower right with an inner curved dark shape, one tiny enclosed green oval and the longer oval to the left. Green flat field. \nLower right — the separate dark charcoal ornament from the other end, elongated rounded loop at bottom left, a centre oval, curved cuts leading to a sharp upper-right tip, on emerald green. Preserve the unbalanced proportions. These are two different drawings, not mirror images. Omit the surrounding edge mouldings, blinds, fingers and cut-off lettering in the two lower reference crops. Only two dark shapes on their flat green fields. Keep all four subjects faithful to their own reference, with absolutely no extra motifs.",
+      "background": "opaque",
+      "file": "studies/06.png",
+      "sha256": "72cbda8774e14534972193378143034a4dc90f01ba029002ee97b0377fb67f3f",
+      "positions": [
+        {
+          "art": "doves",
+          "position": "Upper left",
+          "check": "The study shifts the doves, enlarges the man and child and changes the ship’s rail. The flat colours and contours were traced from the city’s published reproduction of Jag Nagra’s drawing. The 19 white birds and the open sky were checked separately."
+        },
+        {
+          "art": "passengers",
+          "position": "Upper right",
+          "check": "The study smooths the rail and changes individual faces and headdresses. The drawing follows the positions of all 13 passengers, rail, anchor chain and hull in the city’s reproduction of Jag Nagra’s illustration. Fine features are approximate."
+        },
+        {
+          "art": "raven-left",
+          "position": "Lower left",
+          "check": "The study exaggerates the horizontal extent. I used the photographed loop, diagonal edge and incisions, excluding the blade outline and the adjacent trim. This is a study of the visible left end of the Haisla Nation sign."
+        },
+        {
+          "art": "raven-right",
+          "position": "Lower right",
+          "check": "The study stretches the upward tip. The cut and squared oval differ from the opposite end in the photograph. The two ends need separate drawings. Placement remains approximate."
+        }
+      ]
+    },
+    {
+      "sheet": "07",
+      "referenceOrder": [
+        "maru-way",
+        "rose",
+        "hudlin",
+        "baker-arch"
+      ],
+      "prompt": "From the four supplied street-name sign crops, prepare a high resolution square 2 × 2 reference sheet. Equal square positions on opaque white, left to right then top to bottom. A conservation study of the small printed details only. Reproduce existing marks precisely seen from the front. No text anywhere, no invented insignia, captions, fasteners, metal brackets, glare, shadows, gradients or 3D rendering.\nUpper left — The specific solid white right-facing arrow on the almost-black blue Komagata Maru Way sign. Match the stubby shaft with a flat tail and mildly concave taper at the stem, subtly rounded wing corners and slightly swept-back arrowhead. Preserve exact proportions, about one and a half times wider than high. \nUpper right — The distinct slim white LEFT-facing arrow on the Rose Avenue sign on muted medium blue. The two short diagonal strokes of the open arrowhead, equal line widths and a long fine straight horizontal stalk, remove blur. No triangle, no outline, keep the source orientation and proportion.\nLower left — circular baseball emblem in the exact centre of the navy commemorative sign. Preserve the slim warm golden outside circle, dark inset ring and pale ball. Reproduce both curved red seams and their tiny short stitch marks from the reference. Ignore the foreground pole obscuring the centre bottom. No letters from the partially cropped wording. \nLower right — the small isolated light triangle directly under the centre of the arched top of the green sign. The source is too blurry to infer any further detail. Study as one very small, softly blunted solid white triangle on green. The white arch rim and blurred lettering above the triangle are outside the icon, omit them entirely. Do not make a tree, a letter, a picture, or put anything inside the mark.\nFlat opaque coloured fields under each emblem. Leave a white margin and gutters on all four sides. Preserve the observed shapes exactly, do not add or normalise details.",
+      "background": "opaque",
+      "file": "studies/07.png",
+      "sha256": "2b41de7fae0937409a95cfdfc0c575ac7b335036e63a81ca3d52063dbd52ee56",
+      "positions": [
+        {
+          "art": "arrow-maru",
+          "position": "Upper left",
+          "check": "The study thickens the shaft. The white right-facing arrow below South Fraser Way has a small sweep to the head. The reference controls the ratio of head to shaft."
+        },
+        {
+          "art": "arrow-rose",
+          "position": "Upper right",
+          "check": "A thin open left arrow appears on the lower line of the blue plate. The generated shaft is long relative to the head. The white divider above it was excluded."
+        },
+        {
+          "art": "baseball",
+          "position": "Lower left",
+          "check": "The study helped separate the baseball from the post that crosses the bottom. The outer gold ring and red seams are visible. The two lines of 15 stitches are illustrative because the total cannot be counted."
+        },
+        {
+          "art": "cranbrook",
+          "position": "Lower right",
+          "check": "A white patch about four pixels across is visible near the top of the plate. ImageGen supplies more detail than the photo supports. I kept an anonymous outline. It could be part of the lettering."
+        }
+      ]
+    },
+    {
+      "sheet": "08",
+      "referenceOrder": [
+        "scotchbrook",
+        "richmond"
+      ],
+      "prompt": "Use the two supplied crops from the same photograph of two green street-name signs in Richmond, British Columbia, showing two prints of the SAME flower. Make ONE prominent centred high-resolution flat graphic restoration of this flower, straight-on and square, surrounded by a deep green field like the source. Do not show the two references side by side. Follow the dark red remembrance poppy on Scotchbrook Road (first image) for its scalloped lobes, rotation and petal cuts. Check the black centre, outline and darker red on Bowcock Road (second image). A low-contrast black circular centre with four dark red lobed petals, short dark gaps reaching diagonally in towards the centre, gently lobed edges with small, somewhat irregular ridges, a narrow very dark outside keyline and a thinner white perimeter following the scalloped black outline, green outside. Maximise fidelity to this particular hand-shaped flower, including asymmetry and the angle of the gaps. Preserve some green all around including outside every edge. No extra leaves, no stem, no design changes or decorative treatments. No simulated lighting, gradients, bevels, wear, shadows, extra white lines, separate white disk, photography or lettering. Solid, flat, simple printed graphic for studying the sign.",
+      "background": "opaque",
+      "file": "studies/08.png",
+      "sha256": "c41bdf1bbfe8ff3fb0dc2873fbaddd87e3a3bc49c94df0b9000ea8118341f063",
+      "positions": [
+        {
+          "art": "poppy-richmond",
+          "position": "Centre",
+          "check": "Two perspective-corrected crops from one photograph. The study keeps the double outline but exaggerates the black cuts. The finished flower has a narrower white border than Clinton’s and a larger dark centre. Both views were measured separately."
+        }
+      ]
+    },
+    {
+      "sheet": "09",
+      "referenceOrder": [
+        "train"
+      ],
+      "prompt": "Use the single attached, rectified archival photograph of a street-name sign in Lytton, British Columbia to prepare one flat graphic study, very wide landscape, with the whole rectangular face seen square-on and some clean white margin on all four sides. Keep the very wide ratio of the photographed sign, about 4.6 times as wide as high. Preserve the characteristic screen-printed graphic and the exact word “Fifth” in bold mixed-case old serif letters in the centre of the freight car, in yellow. No other words. On the mustard-yellow rounded-corner sign, reproduce the dark charcoal silhouette of a vintage locomotive facing right and pulling a single very long rectangular freight car that occupies the left three fifths. Follow the original photograph closely. The car has slightly overhanging straight thin rails above and below, and tiny dark wheels underneath in pairs. Remove the silver mounting post that obscures the second pair of wheels under the right end of the car. The engine has a rectangular high square cab at its rear with two yellow windows, a long rounded boiler with two tiny protrusions, two large dark wheels with yellow semicircular negative spaces above them, two tiny front wheels, and a very small sloping cowcatcher at far right. Keep the scale, proportions, positions and irregular details of each. Solid flat dark ink on yellow only. No additional details in the silhouette. No tracks, light, smoke, shading, outlines, shadows, bevels, gradients, highlights, weathering, perspective, borders or captions. Leave uncertain detail simple and preserve the silhouette visible in the reference.",
+      "background": "opaque",
+      "file": "studies/09.png",
+      "sha256": "7fce1a28ff3c20932193c61564132e50cc74a98d8d7d911e79997cdb07473bbd",
+      "positions": [
+        {
+          "art": "train",
+          "position": "Centre",
+          "check": "The study shows the long freight car and two rectangular cab windows clearly. It adds a connecting bar, rounds the lettering and brings the wheels up against the body of the train. I kept the photographed gap, used the visible wheel spacing and left the hidden pair approximate. “Fifth” is editable serif type in the sign."
+        }
+      ]
+    },
+    {
+      "sheet": "10",
+      "referenceOrder": [
+        "uptown"
+      ],
+      "prompt": "Restore one flat graphic from the supplied photograph of the small Uptown badge on a 2016 street-name sign in New Westminster, British Columbia. Make a single front-facing graphic study, not a logo redesign. Crop to just the complete red, yellow, blue and white mark, centred on a uniform very dark navy ground with clear margin. It consists of two offset, gently bowed cloth-like quadrilaterals connected by a small folded yellow ribbon, printed flat. Match each angle and the original proportions. Exactly two white lines of clean uppercase lettering. The top left red panel says “UP” in bold slightly angled white sans serif capitals. It overlaps the left end of the lower, longer mid-blue panel, set down and to the right, which says “TOWN” in a noticeably thinner, smaller geometric sans serif. The top of the red panel curves up toward the right. The lower edge of the blue one makes a shallow arch. Keep the original yellow wedge visible above the blue panel and the tiny yellow triangle below the red panel. The two outer panels have a narrow white edge. Use the reference image's colour arrangement. No other lettering, small print, signatures or logos. No other objects, street sign, hardware, 3D depth, fabric textures, shadows, gradients, highlights, glare, damage, perspective or labels. Restore sharp flat ink edges. Keep minute unresolved details simple.",
+      "background": "opaque",
+      "file": "studies/10.png",
+      "sha256": "000e3064274b9b0daa16860ee3ce828149c2ff9cf1749e566bd179fc6f57c77e",
+      "positions": [
+        {
+          "art": "uptown",
+          "position": "Centre",
+          "check": "The study preserves the folded banner and curved lettering but adds a thick white divide and straightens the bottom edge of UP. Restored the shared edge and traced the white letters against the 2016 plate. The association’s newer “New West” line does not appear on this sign."
+        }
+      ]
+    },
+    {
+      "sheet": "11",
+      "referenceOrder": [
+        "bastion"
+      ],
+      "prompt": "Make one careful high-resolution reference reconstruction of the small heritage emblem in the supplied photograph of an old Victoria street-name sign in British Columbia. It depicts an old wooden fort bastion, white ink on a black plate. A small nearly square tile with a thin light outer outline and a dark inset line. Inside, a blockhouse tower occupies the centre and right, with a dark low pyramidal roof whose peak interrupts and rises just above the top border. Two dark rectangular windows appear in a light band just below the roof. Beneath this band is a broad dark horizontal overhang and a pale timber lower storey partly in shadow. There is a small dark tree shape low at left, and two fine nearly horizontal lines of light ink below the tower. Match the exact size, position and weight of these features in the photo, including the slight asymmetry and the curved corners. Keep unreadable details abstract. Make one flat front-facing illustration on a plain opaque near-black background with dark space at the edges. Use only white and near-black. Reconstruct what the image supports with simple clean screen-print contours. Absolutely no text, outlines of letters, names, extra detail, invented scenery, flag, gradients, shadows, glare, metallic effect, damage, perspective, hardware or additional logos. The result is a study for tracing the visible original icon.",
+      "background": "opaque",
+      "file": "studies/11.png",
+      "sha256": "171628ad06aace862469e630542a0887743110b344969c1accdbfcc4b177a9f0",
+      "positions": [
+        {
+          "art": "bastion",
+          "position": "Centre",
+          "check": "The study resolves the tower and roof but gives it equal windows, a white rectangle in place of the lower woodwork and two narrow stripes below. Yates Street shows unequal openings, a darker right side and one broad pale strip. Langley offers limited support for the outline. The leaves and timbers are approximate."
+        }
+      ]
+    }
+  ]
+}

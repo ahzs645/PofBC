@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { rasteriseBlob } from '../../vendor/brandkit/src/export/render.js'
 import { downloadBlob } from '../export/download.js'
-import { datesInText } from '../site/dates.js'
+import { datesInText, formatDate } from '../site/dates.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { OptionsMenu } from '../site/ui/OptionsMenu.jsx'
@@ -15,6 +15,7 @@ import { useArtwork } from './useArtwork.js'
 import { RelatedSigns } from './RoadHistory.jsx'
 import { Difference, MarkScores, percent } from './Overlap.jsx'
 import { embedFonts, showFonts } from './signFonts.js'
+import { SignIcons } from './streets/icons/IconCard.jsx'
 
 /** The longer side of a saved PNG, in pixels. */
 const PNG_EDGE = 2400
@@ -26,13 +27,14 @@ const treatment = (record) => {
   if (record.kind === 'street') return 'Street sign'
   return record.match.method === 'vector' ? 'Catalogue vector' : 'Vector trace'
 }
-const EVIDENCE = { drawing: 'a published drawing', photograph: 'photographs', text: 'a written specification' }
+const EVIDENCE = { drawing: 'Published drawing', photograph: 'Photographic evidence', text: 'Written specification' }
 
 /** The sign as an SVG, or why these words cannot be set. */
-const attempt = (record, values) => {
+const attempt = (record, values, renderer) => {
   if (record.kind === 'street' && !String(values.name ?? '').trim()) return { problem: 'Type a street name.' }
   try {
-    return { svg: record.draw(values), fonts: record.fonts(values), size: record.size(values) }
+    const wording = record.fields.map(({ key }) => values[key]).filter((value) => String(value ?? '').trim()).join(', ')
+    return { svg: renderer.draw(values), fonts: renderer.fonts(values), size: renderer.size(values), wording }
   } catch {
     return { problem: 'This sign’s lettering has no shape for one of those characters. Try plain letters and figures.' }
   }
@@ -41,7 +43,7 @@ const attempt = (record, values) => {
 const About = ({ record }) => (
   <>
     {record.description && <p>{datesInText(record.description)}</p>}
-    <h3>This drawing</h3>
+    {record.kind === 'sign' && <h3>This drawing</h3>}
     {record.year ? (
       <p>{record.year === '2000' ? 'The paths and colours come from the printed manual.' : 'The shapes and letters were reconstructed from the archive illustrations. Line weights and colours are approximate.'} A manual shows the design in print. It cannot establish when crews installed it.</p>
     ) : record.kind === 'sign' ? (
@@ -52,7 +54,16 @@ const About = ({ record }) => (
         {record.fields.length > 0 && ' Custom wording uses the sign library’s matching alphabet. The blank fields restore the printed example.'}
       </p>
     ) : (
-      <p>Drawn from {EVIDENCE[record.evidence]}{record.observed ? ` (${record.observed})` : ''}. {datesInText(record.limitations)}</p>
+      <>
+        <h3>Reading the evidence</h3>
+        <p>
+          {record.evidence === 'photograph'
+            ? 'Photographs show the sign at a particular place and time. They seldom establish exact dimensions, the adoption date or the extent of use.'
+            : 'A drawing or specification records what was proposed or required. Individual installations can differ.'}
+        </p>
+        <p>{datesInText(record.limitations)}</p>
+        <p>Changing the text sets your words in this layout. It does not verify a name or translate it.</p>
+      </>
     )}
     {record.match && (
       <>
@@ -75,6 +86,9 @@ const About = ({ record }) => (
 /**
  * @param {object} props
  * @param {object} props.record  The sign (catalogue.js).
+ * @param {object} props.initialExample  The example named by the address or matched by the search.
+ * @param {boolean} props.initialMeasured  Show the separate original sample used for whole-sign measurements.
+ * @param {(example: object|'measured') => void} props.onExample
  * @param {object} props.group   Its section or family ({ id, label }).
  * @param {{ index: number, count: number }} props.position  Where it sits in its group.
  * @param {object|null} props.previous
@@ -88,16 +102,30 @@ export const SignViewer = (props) => {
   return ready ? <LoadedSign {...props} /> : <p role="status">Loading sign…</p>
 }
 
-function LoadedSign({ record, group, position, previous, next, onOpen, onClose }) {
+function LoadedSign({ record, initialExample, initialMeasured, onExample, group, position, previous, next, onOpen, onClose }) {
   const [display, setDisplay] = useState('sign')
   const [area, setArea] = useState(null)
-  const [values, setValues] = useState(record.example)
+  const [showSample, setShowSample] = useState(initialMeasured)
+  const [values, setValues] = useState(initialMeasured ? record.match.sample : initialExample)
+  const chooseExample = (value) => {
+    const sample = value === 'measured'
+    const example = sample ? record.match.sample : record.examples[Number(value)]
+    if (!value || !example) return
+    setShowSample(sample)
+    setValues(example)
+    onExample(sample ? 'measured' : example)
+  }
+  const restoreMeasured = () => {
+    if (record.kind === 'sign') setValues(record.example)
+    else chooseExample(record.extraSample ? 'measured' : String(record.examples.findIndex(record.fitsSample)))
+  }
   const [status, setStatus] = useState(null)
-  const drawn = useMemo(() => attempt(record, values), [record, values])
+  const renderer = showSample ? record.match.renderer : record
+  const drawn = useMemo(() => attempt(record, values, renderer), [record, values, renderer])
   // While the words cannot be set, the sign keeps the last ones that could.
   const [last, setLast] = useState(drawn)
   if (drawn.svg && drawn !== last) setLast(drawn)
-  const { svg, fonts, size } = drawn.svg ? drawn : last
+  const { svg, fonts, size, wording } = drawn.svg ? drawn : last
 
   useEffect(() => { showFonts(fonts) }, [fonts])
 
@@ -127,13 +155,14 @@ function LoadedSign({ record, group, position, previous, next, onOpen, onClose }
     }
   }, [svg, fonts, size, record])
 
-  const measured = record.fitsSample ? record.fitsSample(values) : record.fields.every(field => {
-    const value = values[field.key]?.trim()
+  const measured = record.kind === 'street' ? showSample || (!record.extraSample && record.fitsSample?.(values)) : record.fields.every(field => {
+    const value = String(values[field.key] ?? '').trim()
     return !value || value === field.placeholder
   })
   const difference = display === 'overlap' && measured
   const blocked = Boolean(drawn.problem || status?.busy)
-  const example = record.examples?.findIndex((one) => Object.keys({ ...one, ...values }).every((key) => one[key] === values[key])) ?? -1
+  const hasChoices = record.extraSample || record.examples?.length > 1
+  const example = record.examples?.findIndex((one) => record.fields.every(({ key }) => String(one[key] ?? '') === String(values[key] ?? ''))) ?? -1
 
   return (
     <section className="plate road-sign" aria-label={record.name}>
@@ -167,7 +196,7 @@ function LoadedSign({ record, group, position, previous, next, onOpen, onClose }
               </div>
               <div className="plate__art-frame">
                 {difference ? <Difference record={record} active={area} onSelect={setArea} /> :
-                  <div className="plate__art" role="img" aria-label={record.name} dangerouslySetInnerHTML={{ __html: svg }} />}
+                  <div className="plate__art" role="img" aria-label={[record.name, wording].filter(Boolean).join(', ')} dangerouslySetInnerHTML={{ __html: svg }} />}
               </div>
             </div>
           </div>
@@ -182,17 +211,18 @@ function LoadedSign({ record, group, position, previous, next, onOpen, onClose }
             {[record.kind === 'sign' && record.number, group.label, record.kind === 'street' && record.number].filter(Boolean).join(' · ')}
             <span className="plates__status">{treatment(record)}</span>
           </p>
-          {record.description && record.year && <p className="plate__note">{datesInText(record.description)}</p>}
+          {record.description && <p className={record.year ? 'plate__note' : 'road-sign__description'}>{datesInText(record.description)}</p>}
           {record.note && <p className="plate__note">{record.note}</p>}
 
-          {(record.fields.length > 0 || record.examples?.length > 1) && (
+          {(record.fields.length > 0 || hasChoices) && (
             <div className="plate__fields">
-              {record.examples?.length > 1 && (
+              {hasChoices && (
                 <div className="plate__field">
                   <label htmlFor="sign-example">Example</label>
-                  <Select id="sign-example" value={example < 0 ? '' : String(example)} onChange={(value) => value && setValues(record.examples[Number(value)])}>
-                    {example < 0 && <option value="">Your own</option>}
-                    {record.examples.map((one, index) => <option key={one.name} value={String(index)}>{one.name}</option>)}
+                  <Select id="sign-example" value={showSample ? 'measured' : example < 0 ? '' : String(example)} onChange={chooseExample}>
+                    {!showSample && example < 0 && <option value="">Your own</option>}
+                    {record.examples.map((one, index) => <option key={index} value={String(index)}>{[one.name, one.district, one.name2].filter(Boolean).join(' · ')}</option>)}
+                    {record.extraSample && <option value="measured">Measured example · {record.match.sample.name}</option>}
                   </Select>
                 </div>
               )}
@@ -201,7 +231,14 @@ function LoadedSign({ record, group, position, previous, next, onOpen, onClose }
                   <label htmlFor={`sign-field-${key}`}>{label}</label>
                   <span className="plate__input">
                     <input id={`sign-field-${key}`} type="text" value={values[key] ?? ''} placeholder={placeholder} maxLength={maxLength} spellCheck={false} autoComplete="off"
-                      onChange={(event) => { const { value } = event.target; setValues((current) => ({ ...current, [key]: value })) }} />
+                      onChange={(event) => {
+                        const { value } = event.target
+                        if (showSample) {
+                          setShowSample(false)
+                          onExample(initialExample)
+                        }
+                        setValues((current) => ({ ...current, [key]: value }))
+                      }} />
                   </span>
                 </div>
               ))}
@@ -210,16 +247,17 @@ function LoadedSign({ record, group, position, previous, next, onOpen, onClose }
           {drawn.problem && <p className="plate__invalid" role="alert">{drawn.problem}</p>}
 
           {(record.measured !== false || record.match) && <dl className="road-sign__facts">
-            {record.measured !== false && <div><dt>Size</dt><dd>{size.width} × {size.height} mm</dd></div>}
+            {record.measured !== false && <div><dt>{record.kind === 'street' ? 'Drawing size' : 'Size'}</dt><dd>{size.width} × {size.height} mm</dd></div>}
+            {record.evidence && <div><dt>Based on</dt><dd>{EVIDENCE[record.evidence]}{record.observed?.length ? ` (${record.observed.map((year) => formatDate(year)).join(', ')})` : ''}</dd></div>}
             {record.sizes?.length > 1 && (
               <div><dt>Also made</dt><dd>{record.sizes.slice(1).map(({ code, width, height }) => <span key={code}>{width} × {height} mm ({code})</span>)}</dd></div>
             )}
             {record.match && measured && <div><dt>Overlap</dt><dd>{percent(record.match.overlap)} of the ink matches the source</dd></div>}
           </dl>}
-          {record.kind === 'street' && !record.match && <p className="plate__note">{datesInText(record.limitations)}</p>}
-          {record.match && !measured && <button className="button button--ghost"
-            onClick={() => setValues(record.match.sample ?? record.example)}>Show measured example</button>}
+          {record.limitations && <p className="plate__note">{datesInText(record.limitations)}</p>}
+          {record.match && !measured && <button className="button button--ghost" onClick={restoreMeasured}>Show measured example</button>}
           {difference && <MarkScores match={record.match} active={area} onSelect={setArea} />}
+          {record.kind === 'street' && <SignIcons record={record} svg={svg} />}
 
           <div>
             <h3>{record.sources.length > 1 ? 'Sources' : 'Source'}</h3>

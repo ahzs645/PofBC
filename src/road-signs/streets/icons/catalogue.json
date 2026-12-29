@@ -1,0 +1,1858 @@
+{
+  "arrow-bc-left": {
+    "title": "BC guide arrow · left",
+    "family": "Arrow",
+    "method": "Guide library",
+    "note": "The filled head with a short shaft recurs on the two provincial layouts. Mission is a close visual match. Cook Street in Saanich uses this as a stand-in because the edges are blurred.",
+    "uses": {
+      "bc-ministry-directions": [
+        1,
+        2
+      ],
+      "bc-ministry-ahead-directions": [
+        1
+      ],
+      "mission-connector": [
+        1
+      ],
+      "saanich-turns": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "g7-left",
+        "label": "BC · G-007-3 left",
+        "sign": "bc-ministry-directions",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Provincial catalogue PDF page 12, G-007-3, Pacific Way.",
+        "iou": 98.0,
+        "source": {
+          "title": "Catalogue of Standard Traffic Signs, Section 7 Guide Signs",
+          "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=12"
+        }
+      },
+      {
+        "id": "g8-left",
+        "label": "BC · G-008-2 left",
+        "sign": "bc-ministry-ahead-directions",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Provincial catalogue PDF page 14, G-008-2, Pacific Way.",
+        "iou": 97.4,
+        "source": {
+          "title": "Catalogue of Standard Traffic Signs, Section 7 Guide Signs",
+          "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=14"
+        }
+      },
+      {
+        "id": "mission-left",
+        "label": "Mission · Route 11",
+        "sign": "mission-connector",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Route 11, top row of the same panel.",
+        "iou": 93.8,
+        "source": {
+          "title": "Mission City Record, Cedar Valley Connector, 2025-06-16",
+          "url": "https://missioncityrecord.com/2025/06/16/busy-intersection-missions-most-dangerous-for-fifth-straight-year/"
+        }
+      },
+      {
+        "id": "saanich-left",
+        "label": "Saanich · Cook Street",
+        "sign": "saanich-turns",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Cook Street, bottom line of the green sign. Direction legible, edge detail unclear.",
+        "iou": 61.0,
+        "source": {
+          "title": "Saanich News, green signs at Cook and Quadra, 2025-10-03",
+          "url": "https://saanichnews.com/2025/10/03/saanich-tries-discards-no-right-at-intersection-parents-deem-dangerous/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "vendor/sheetmetalsigns/src/kit.ts",
+      "title": "BC Ministry of Transportation · G-007-3, page 12",
+      "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=12",
+      "method": "Retained the sheetmetalsigns guide polygon. The sign’s standard direction and symmetric profile are unchanged."
+    }
+  },
+  "arrow-bc-right": {
+    "title": "BC guide arrow · right",
+    "family": "Arrow",
+    "method": "Guide library",
+    "note": "The right guide arrow mirrors the left. It recurs across the provincial drawings. Cedar Valley Connector is close. The Cloverdale Avenue example confirms the direction only.",
+    "uses": {
+      "bc-ministry-directions": [
+        1,
+        2
+      ],
+      "bc-ministry-ahead-directions": [
+        1
+      ],
+      "mission-connector": [
+        1
+      ],
+      "saanich-turns": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "g7-right",
+        "label": "BC · G-007-3 right",
+        "sign": "bc-ministry-directions",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Provincial catalogue PDF page 12, G-007-3, Beach Road.",
+        "iou": 97.9,
+        "source": {
+          "title": "Catalogue of Standard Traffic Signs, Section 7 Guide Signs",
+          "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=12"
+        }
+      },
+      {
+        "id": "g8-right",
+        "label": "BC · G-008-2 right",
+        "sign": "bc-ministry-ahead-directions",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Provincial catalogue PDF page 14, G-008-2, Beach Avenue.",
+        "iou": 98.0,
+        "source": {
+          "title": "Catalogue of Standard Traffic Signs, Section 7 Guide Signs",
+          "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=14"
+        }
+      },
+      {
+        "id": "mission-right",
+        "label": "Mission · Cedar Valley Connector",
+        "sign": "mission-connector",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Cedar Valley Connector, lower row. Metal button excluded.",
+        "iou": 95.0,
+        "source": {
+          "title": "Mission City Record, Cedar Valley Connector, 2025-06-16",
+          "url": "https://missioncityrecord.com/2025/06/16/busy-intersection-missions-most-dangerous-for-fifth-straight-year/"
+        }
+      },
+      {
+        "id": "saanich-right",
+        "label": "Saanich · Cloverdale Avenue",
+        "sign": "saanich-turns",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Cloverdale Avenue, top line of the green sign. Direction legible, edge detail unclear.",
+        "iou": 60.5,
+        "source": {
+          "title": "Saanich News, green signs at Cook and Quadra, 2025-10-03",
+          "url": "https://saanichnews.com/2025/10/03/saanich-tries-discards-no-right-at-intersection-parents-deem-dangerous/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "vendor/sheetmetalsigns/src/kit.ts",
+      "title": "BC Ministry of Transportation · G-007-3, page 12",
+      "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=12",
+      "method": "Retained the sheetmetalsigns guide polygon. The sign’s standard direction and symmetric profile are unchanged."
+    }
+  },
+  "arrow-kelowna-advance": {
+    "title": "Advance arrow",
+    "family": "Arrow",
+    "method": "Sheet paths",
+    "note": "The long shaft and flat head come from the advance drawing. The arrow differs from the one beside the address on the oversize drawing.",
+    "uses": {
+      "kelowna-advance": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "advance",
+        "label": "Kelowna · Advance arrow",
+        "sign": "kelowna-advance",
+        "role": "extraction",
+        "quality": "good",
+        "locator": "SS-R62, advance drawing, after “Road N.” Native PDF paths compared against the same sheet.",
+        "iou": 99.2,
+        "source": {
+          "title": "City of Kelowna, SS-R62, Street Name Blade Details",
+          "url": "https://www.kelowna.ca/sites/files/1/docs/Bylaw-7900/ss-r621.pdf"
+        }
+      }
+    ],
+    "origin": {
+      "file": "",
+      "title": "City of Kelowna · SS-R62, advance street name blade",
+      "url": "https://www.kelowna.ca/sites/files/1/docs/Bylaw-7900/ss-r621.pdf",
+      "method": "Merged the native triangular fills in the municipal drawing into a continuous outline. Coordinates rounded to the drawing precision."
+    }
+  },
+  "arrow-kelowna-large": {
+    "title": "Oversize arrow",
+    "family": "Arrow",
+    "method": "Sheet paths",
+    "note": "The short, deep head looks close to a provincial guide arrow. The city’s drawing supplies its own outline and proportions.",
+    "uses": {
+      "kelowna-oversize": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "oversize",
+        "label": "Kelowna · Oversize arrow",
+        "sign": "kelowna-oversize",
+        "role": "extraction",
+        "quality": "good",
+        "locator": "SS-R62, oversize drawing, beside the address. Native PDF paths compared against the same sheet.",
+        "iou": 99.2,
+        "source": {
+          "title": "City of Kelowna, SS-R62, Street Name Blade Details",
+          "url": "https://www.kelowna.ca/sites/files/1/docs/Bylaw-7900/ss-r621.pdf"
+        }
+      }
+    ],
+    "origin": {
+      "file": "",
+      "title": "City of Kelowna · SS-R62, oversize street name blade",
+      "url": "https://www.kelowna.ca/sites/files/1/docs/Bylaw-7900/ss-r621.pdf",
+      "method": "Merged the native triangular fills in the municipal drawing into a continuous outline. Coordinates rounded to the drawing precision."
+    }
+  },
+  "arrow-maru": {
+    "title": "Komagata Maru Way arrow",
+    "family": "Arrow",
+    "method": "Redraw",
+    "note": "A short shaft and swept solid head on the dark lower panel. This is the Abbotsford street name. The two illustrated Vancouver signs commemorate the same history with different artwork.",
+    "uses": {
+      "abbotsford-komagata-maru": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "maru-way",
+        "label": "Abbotsford · Komagata Maru Way",
+        "sign": "abbotsford-komagata-maru",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "At the right of Komagata Maru Way, beneath South Fraser Way.",
+        "iou": 95.4,
+        "source": {
+          "title": "Fraser Valley News, South Fraser Way, 2023-07-22",
+          "url": "https://fraservalleynewsnetwork.com/2023/07/22/update-abbotsford-council-approves-commemorative-renaming-of-south-fraser-way-to-komagata-maru-way-pubic-ceremony-saturday-july-22/"
+        }
+      }
+    ],
+    "sheet": "07"
+  },
+  "arrow-rose": {
+    "title": "Open arrow to Rose Avenue",
+    "family": "Arrow",
+    "method": "Redraw",
+    "note": "Rounded ends, an open head and a fine shaft distinguish this painted example from both Kelowna engineering arrows.",
+    "uses": {
+      "kelowna-guisachan": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "rose",
+        "label": "Kelowna · Rose Avenue",
+        "sign": "kelowna-guisachan",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Before Rose Avenue on the lower line, Guisachan Road. White rule excluded.",
+        "iou": 84.5,
+        "source": {
+          "title": "Keremeos Review, Guisachan Road and Rose Avenue, 2024-04-24",
+          "url": "https://keremeosreview.com/2024/04/24/kelowna-street-name-sparks-reddit-debate/"
+        }
+      }
+    ],
+    "sheet": "07"
+  },
+  "poppy-main": {
+    "title": "Main Street poppy",
+    "family": "Poppy",
+    "method": "Redraw",
+    "note": "A pale gap separates red petals from the broken dark outline. Glare makes the width of the white rim uncertain. The other remembrance flowers have their own drawings.",
+    "uses": {
+      "chilliwack-poppy": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "chilliwack",
+        "label": "Chilliwack · Main Street",
+        "sign": "chilliwack-poppy",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Main Street, emblem to the left of the M. The green plate is strongly overexposed.",
+        "iou": 94.5,
+        "source": {
+          "title": "Fraser Valley News, poppy signs on Main Street, 2019-10-24",
+          "url": "https://fraservalleynewsnetwork.com/2019/10/24/2019-remembrance-day-poppy-season-underway-in-chilliwack-with-main-street-sign/"
+        }
+      }
+    ],
+    "sheet": "01"
+  },
+  "poppy-compact": {
+    "title": "Vimy Lane poppy",
+    "family": "Poppy",
+    "method": "Redraw",
+    "note": "A broad white border encloses dark scallops and compact red petals. Clinton and Richmond share a motif. The clefts and weight of the rim differ enough to keep separate drawings.",
+    "uses": {
+      "clinton-vimy": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "clinton",
+        "label": "Clinton · Vimy Lane",
+        "sign": "clinton-vimy",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Vimy Lane. Flower at the left end of the green sign.",
+        "iou": 95.3,
+        "source": {
+          "title": "Ashcroft-Cache Creek Journal, Vimy Lane dedication, 2022-04-13",
+          "url": "https://ashcroftcachecreekjournal.com/2022/04/13/clinton-welcomes-new-street-name-with-vimy-lane-dedication/"
+        }
+      }
+    ],
+    "sheet": "01"
+  },
+  "poppy-richmond": {
+    "title": "Richmond remembrance poppy",
+    "family": "Poppy",
+    "method": "Redraw",
+    "note": "Both flowers in the photograph have a thin white edge, a wide dark outline and a dark centre. Their oblique angles make the petal cuts approximate. One drawing serves both streets.",
+    "uses": {
+      "richmond-poppy": [
+        1,
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "richmond",
+        "label": "Richmond · Bowcock Road",
+        "sign": "richmond-poppy",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Bowcock Road, lower plate. A second flower appears on Scotchbrook Road.",
+        "iou": 93.6,
+        "source": {
+          "title": "604 Now, Richmond’s remembrance signs, 2016-11-25",
+          "url": "https://604now.com/richmond-poppies-street-signs-remember-fallen/"
+        }
+      },
+      {
+        "id": "scotchbrook",
+        "label": "Richmond · Scotchbrook Road",
+        "sign": "richmond-poppy",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Scotchbrook Road, upper plate. Oblique angle and approximate correction for perspective.",
+        "iou": 96.2,
+        "source": {
+          "title": "604 Now, Richmond’s remembrance signs, 2016-11-25",
+          "url": "https://604now.com/richmond-poppies-street-signs-remember-fallen/"
+        }
+      }
+    ],
+    "sheet": "08"
+  },
+  "poppy-sooke": {
+    "title": "Caffery Place poppy",
+    "family": "Poppy",
+    "method": "Redraw",
+    "note": "Four rounded lobes and a scalloped centre appear on the right of the white blade. Its nearly circular outline also scores highly against a baseball, whose seams distinguish it.",
+    "uses": {
+      "sooke-veteran": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "sooke",
+        "label": "Sooke · Caffery Place poppy",
+        "sign": "sooke-veteran",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Drawing for Caffery Place, right end of the 9 inch sign. Policy page 7.",
+        "iou": 98.2,
+        "source": {
+          "title": "District of Sooke, Policy CO-019, schedule 1, PDF p. 7",
+          "url": "https://www.sooke.ca/media/bami1zvj/naming-of-municipal-assets-and-infrastructure-policy-co-019.pdf#page=7"
+        }
+      }
+    ],
+    "sheet": "01"
+  },
+  "poppy-surrey": {
+    "title": "Veterans Way leaf and flower",
+    "family": "Poppy",
+    "method": "Redraw",
+    "note": "The proposed black plate shows serrated leaves to the left and above the flower. No other pictured poppy in this set has that arrangement. Installation remains unverified.",
+    "uses": {
+      "surrey-veterans": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "surrey",
+        "label": "Surrey · Veterans Way proposal",
+        "sign": "surrey-veterans",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Veterans Way proposal, appendix B, lower plate. Figure on PDF page 7.",
+        "iou": 94.9,
+        "source": {
+          "title": "City of Surrey, R228, Veterans Way, appendix II, 2006",
+          "url": "https://www.surrey.ca/sites/default/files/corporate-reports/RPT_2006_R228.pdf#page=7"
+        }
+      }
+    ],
+    "sheet": "01"
+  },
+  "bicycle-lakewood": {
+    "title": "Lakewood and Ridgeway bicycle",
+    "family": "Bicycle",
+    "method": "Redraw",
+    "note": "The fine left-facing frame repeats on two Vancouver panels. The left-facing front wheel and short handlebar bend differ from the heavier Yukon bicycle.",
+    "uses": {
+      "vancouver-cycle": [
+        1
+      ],
+      "vancouver-greenway": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "lakewood",
+        "label": "Vancouver · Lakewood Drive",
+        "sign": "vancouver-cycle",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Lakewood Drive, right panel. Engineering Design Manual, figure 8-13.",
+        "iou": 84.9,
+        "source": {
+          "title": "City of Vancouver, Engineering Design Manual, 2026, figure 8-13",
+          "url": "https://vancouver.ca/files/cov/engineering-design-manual.pdf#page=322"
+        }
+      },
+      {
+        "id": "ridgeway",
+        "label": "Vancouver · Ridgeway",
+        "sign": "vancouver-greenway",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "W 37th Avenue, Ridgeway, right panel. Engineering Design Manual, figure 8-13.",
+        "iou": 79.3,
+        "source": {
+          "title": "City of Vancouver, Engineering Design Manual, 2026, figure 8-13",
+          "url": "https://vancouver.ca/files/cov/engineering-design-manual.pdf#page=322"
+        }
+      }
+    ],
+    "sheet": "02"
+  },
+  "bicycle-yukon": {
+    "title": "Yukon Street bicycle",
+    "family": "Bicycle",
+    "method": "Redraw",
+    "note": "The bike faces right. It resembles the Lakewood drawing when reflected. The heavier ink and handlebar detail support a separate drawing.",
+    "uses": {
+      "vancouver-overhead-cycle": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "yukon",
+        "label": "Vancouver · Yukon Street",
+        "sign": "vancouver-overhead-cycle",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Yukon Street, left side. Engineering Design Manual, figure 8-13.",
+        "iou": 86.5,
+        "source": {
+          "title": "City of Vancouver, Engineering Design Manual, 2026, figure 8-13",
+          "url": "https://vancouver.ca/files/cov/engineering-design-manual.pdf#page=322"
+        }
+      }
+    ],
+    "sheet": "02"
+  },
+  "bicycle-silk": {
+    "title": "Silk Road bicycle",
+    "family": "Bicycle",
+    "method": "Redraw",
+    "note": "On W Pender Street the bike sits below the walker in its own green square. A low triangle, heavy wheels and flat saddle distinguish this version.",
+    "uses": {
+      "vancouver-silk-road": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "silk",
+        "label": "Vancouver · Silk Road bicycle",
+        "sign": "vancouver-silk-road",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Silk Road, W Pender Street, green square below the block. Photo corrected for tilt and exposure.",
+        "iou": 84.1,
+        "source": {
+          "title": "Wikimedia Commons · West Pender Street, Chinatown, Vancouver",
+          "url": "https://commons.wikimedia.org/wiki/File:W_Pender_St.,_Vancouver_Chinatown.JPG",
+          "credit": "Kyle Lawrence",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    ],
+    "sheet": "02"
+  },
+  "bicycle-adye": {
+    "title": "Adye Road bicycle",
+    "family": "Bicycle",
+    "method": "Redraw",
+    "note": "A visible open crank and steep front fork sit beside the hiker. Seventh Avenue has a similar right-facing bicycle with less legible detail.",
+    "uses": {
+      "colwood": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "adye-bike",
+        "label": "Colwood · Adye Road bicycle",
+        "sign": "colwood",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Adye Road, CONNECTION tab, bicycle at right.",
+        "iou": 80.9,
+        "source": {
+          "title": "Sign Media Canada, Adye Road in Colwood, 2021-03-18",
+          "url": "https://www.signmedia.ca/b-c-city-installs-new-signs-to-enable-easier-navigation/"
+        }
+      }
+    ],
+    "sheet": "04"
+  },
+  "bicycle-seventh": {
+    "title": "Rotary Crosstown bicycle",
+    "family": "Bicycle",
+    "method": "Redraw",
+    "note": "The cycle occupies the lower right of the panel. The coarse source supports the broad proportions only. The crank is unresolved.",
+    "uses": {
+      "new-westminster-crosstown": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "seventh",
+        "label": "New Westminster · Bicycle",
+        "sign": "new-westminster-crosstown",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Seventh Avenue route panel, bottom right. Crank detail cannot be resolved.",
+        "iou": 66.0,
+        "source": {
+          "title": "City of New Westminster · Seventh Avenue photograph",
+          "url": "https://www.newwestcity.ca/sites/default/files/2026-10/Signal-Traffic-Light-Seventh-Ave_Wide-Banner.jpg"
+        }
+      }
+    ],
+    "sheet": "04"
+  },
+  "walker-adye": {
+    "title": "Adye Road hiker",
+    "family": "Walker",
+    "method": "Redraw",
+    "note": "The figure at the left of the green CONNECTION tab carries a pack and uses a pole. These features distinguish it from the two plain walkers.",
+    "uses": {
+      "colwood": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "adye-hiker",
+        "label": "Colwood · Adye Road hiker",
+        "sign": "colwood",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Adye Road, CONNECTION tab, hiker at left.",
+        "iou": 86.4,
+        "source": {
+          "title": "Sign Media Canada, Adye Road in Colwood, 2021-03-18",
+          "url": "https://www.signmedia.ca/b-c-city-installs-new-signs-to-enable-easier-navigation/"
+        }
+      }
+    ],
+    "sheet": "04"
+  },
+  "walker-seventh": {
+    "title": "Rotary Crosstown pedestrian",
+    "family": "Walker",
+    "method": "Redraw",
+    "note": "The small figure walks right, above the diagonal rule. The rear arm and exact shape of the feet are uncertain.",
+    "uses": {
+      "new-westminster-crosstown": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "crosstown",
+        "label": "New Westminster · Walker",
+        "sign": "new-westminster-crosstown",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Seventh Avenue route panel, top left. Small blurred figure.",
+        "iou": 73.5,
+        "source": {
+          "title": "City of New Westminster · Seventh Avenue photograph",
+          "url": "https://www.newwestcity.ca/sites/default/files/2026-10/Signal-Traffic-Light-Seventh-Ave_Wide-Banner.jpg"
+        }
+      }
+    ],
+    "sheet": "04"
+  },
+  "walker-silk": {
+    "title": "Silk Road pedestrian",
+    "family": "Walker",
+    "method": "Redraw",
+    "note": "The figure walks left on the upper red tab. The square ends of the limbs differ from those of the Seventh Avenue walker.",
+    "uses": {
+      "vancouver-silk-road": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "walker",
+        "label": "Vancouver · Silk Road walker",
+        "sign": "vancouver-silk-road",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Silk Road, green square on the top tab. Photo corrected for tilt and exposure.",
+        "iou": 78.5,
+        "source": {
+          "title": "Wikimedia Commons · West Pender Street, Chinatown, Vancouver",
+          "url": "https://commons.wikimedia.org/wiki/File:W_Pender_St.,_Vancouver_Chinatown.JPG",
+          "credit": "Kyle Lawrence",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    ],
+    "sheet": "02"
+  },
+  "baseball": {
+    "title": "Doug Hudlin baseball",
+    "family": "Commemoration",
+    "method": "Redraw",
+    "note": "A baseball with red seams and a gold ring occupies the centre of the honorary marker. The post covers part of it. Stitch count is illustrative.",
+    "uses": {
+      "victoria-hudlin": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "hudlin",
+        "label": "Victoria · Doug Hudlin",
+        "sign": "victoria-hudlin",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Round commemorative marker, central medallion. The post crosses the lower part. Stitch count is illustrative.",
+        "iou": 95.4,
+        "source": {
+          "title": "Cowichan Valley Citizen, Doug Hudlin Memorial Way, 2024-06-25",
+          "url": "https://cowichanvalleycitizen.com/2024/06/25/legendary-island-little-league-umpire-honoured-with-a-street-in-his-name/"
+        }
+      }
+    ],
+    "sheet": "07"
+  },
+  "doves": {
+    "title": "Ship and 19 doves",
+    "family": "Commemoration",
+    "method": "Redraw",
+    "note": "After Jag Nagra’s Vancouver illustration. The doves recall the 19 lives lost. The sky, people, rigging and ship are traced from the city’s colour reproduction. The overall outline score cannot measure faces or rigging.",
+    "uses": {
+      "vancouver-maru": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "doves",
+        "label": "Vancouver · Doves",
+        "sign": "vancouver-maru",
+        "role": "sign",
+        "quality": "good",
+        "locator": "City of Vancouver translation PDF page 1. Left illustration above the lettering. Exterior silhouette and sky.",
+        "iou": 99.9,
+        "source": {
+          "title": "City of Vancouver, Komagata Maru Place, Punjabi translation, artwork on PDF p. 1 · illustrations by Jag Nagra",
+          "url": "https://vancouver.ca/files/cov/komagata-maru-place-punjabi-translation.pdf#page=1"
+        }
+      }
+    ],
+    "sheet": "06"
+  },
+  "passengers": {
+    "title": "Thirteen passengers",
+    "family": "Commemoration",
+    "method": "Redraw",
+    "note": "After Jag Nagra’s second illustration. The 13 passengers stand behind the rail. The hull and sea link the pair. The faces and fine linework are approximate.",
+    "uses": {
+      "vancouver-maru-passengers": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "passengers",
+        "label": "Vancouver · Passengers",
+        "sign": "vancouver-maru-passengers",
+        "role": "sign",
+        "quality": "good",
+        "locator": "City of Vancouver translation PDF page 1. Right illustration above the lettering. Exterior silhouette.",
+        "iou": 99.7,
+        "source": {
+          "title": "City of Vancouver, Komagata Maru Place, Punjabi translation, artwork on PDF p. 1 · illustrations by Jag Nagra",
+          "url": "https://vancouver.ca/files/cov/komagata-maru-place-punjabi-translation.pdf#page=1"
+        }
+      }
+    ],
+    "sheet": "06"
+  },
+  "campbell": {
+    "title": "Campbell River mountains and waves",
+    "family": "Civic identity",
+    "method": "Adapted paths",
+    "note": "CR-R19 shows the same device on Dogwood and Alder. The city’s river and wave paths have a white outer edge for the blue plate. The normal civic name is omitted.",
+    "uses": {
+      "campbell-river-signal": [
+        1,
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "dogwood",
+        "label": "Campbell River · Dogwood",
+        "sign": "campbell-river-signal",
+        "role": "sign",
+        "quality": "good",
+        "locator": "CR-R19, page 90. Emblem at the left of the S.Dogwood sign.",
+        "iou": 82.4,
+        "source": {
+          "title": "Campbell River, CR-R19, PDF p. 90",
+          "url": "https://www.campbellriver.ca/media/file/works-services-bylaw#page=90"
+        }
+      },
+      {
+        "id": "alder",
+        "label": "Campbell River · Alder",
+        "sign": "campbell-river-signal",
+        "role": "sign",
+        "quality": "good",
+        "locator": "CR-R19, page 90. Emblem at the left of the S. ALDER sign.",
+        "iou": 83.1,
+        "source": {
+          "title": "Campbell River, CR-R19, PDF p. 90",
+          "url": "https://www.campbellriver.ca/media/file/works-services-bylaw#page=90"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/identity-recovered/municipalities/campbell-river/website-logo.svg",
+      "title": "City of Campbell River · website signature",
+      "url": "https://www.campbellriver.ca/themes/custom/campbellriver/logo.svg",
+      "method": "Isolated the mark and waves, added the white keyline and adjusted the ground to suit CR-R19."
+    }
+  },
+  "castle": {
+    "title": "Colwood castle and hills",
+    "family": "Civic identity",
+    "method": "Adapted paths",
+    "note": "The white castle on Adye Road is the emblem portion of the city signature. The two route symbols are separate on the green extension.",
+    "uses": {
+      "colwood": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "adye-castle",
+        "label": "Colwood · Adye Road castle",
+        "sign": "colwood",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Adye Road, left end of the blue name plate.",
+        "iou": 78.7,
+        "source": {
+          "title": "Sign Media Canada, Adye Road in Colwood, 2021-03-18",
+          "url": "https://www.signmedia.ca/b-c-city-installs-new-signs-to-enable-easier-navigation/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/identity-recovered/municipalities/colwood/draft-strategic-plan-2025-white.svg",
+      "title": "City of Colwood · Draft Strategic Plan, page 1",
+      "url": "https://www.colwood.ca/media/file/draft-strategic-plan-10jul2025-v2pdf#page=1",
+      "method": "Selected the six white emblem paths from the heading. Removed the name."
+    }
+  },
+  "ship": {
+    "title": "Comox schooner",
+    "family": "Civic identity",
+    "method": "Adapted paths",
+    "note": "Hawthorn Place shows the earlier sailing vessel and waves. The town’s historical white signature supplies the drawing. View Royal also depicts vessels, with different geometry and framing.",
+    "uses": {
+      "comox": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "hawthorn",
+        "label": "Comox · Hawthorn Place",
+        "sign": "comox",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Drawing R19, revision A, page 147. Schooner at left.",
+        "iou": 71.8,
+        "source": {
+          "title": "Town of Comox, Bylaw 2065, R19, revision A, May 2026, PDF p. 147",
+          "url": "https://www.comox.ca/sites/default/files/2026-11/Bylaw%202065%20-%20Subdivision%20%26%20Development%20Servicing%20Bylaw%20-%20Signed.pdf#page=147"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/identity-recovered/municipalities/comox/annual-report-2021-ship-white.svg",
+      "title": "Town of Comox · Annual Report 2021, page 44",
+      "url": "https://www.comox.ca/sites/default/files/2022-08/Annual%20Report%20-%20Town%20of%20Comox%202021.pdf#page=44",
+      "method": "Selected the 11 white vessel and wave paths of the earlier signature."
+    }
+  },
+  "duncan": {
+    "title": "Duncan clock tower and name",
+    "family": "Civic identity",
+    "method": "Held vector",
+    "note": "The dark letters and tower identify the city. The faint arcs nearly disappear into the photographed field. The larger proposal is a better check of their position. The lower emblem is a separate mark.",
+    "uses": {
+      "duncan-station": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "station-logo",
+        "label": "Duncan · Tower on Station Street",
+        "sign": "duncan-station",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Station Street, over the English line, in the 2024 photograph. Pale teal arcs merge into the field.",
+        "iou": 29.6,
+        "source": {
+          "title": "Wikimedia Commons · Station and Government streets, Duncan, 2024-08-28",
+          "url": "https://commons.wikimedia.org/wiki/File:View_of_Government_Street,_Duncan_20240828_1.jpg",
+          "credit": "DXR",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "proposal-logo",
+        "label": "Duncan · Tower in proposal",
+        "sign": "duncan-station",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Proposed Station Street, 2021. City logo above the name.",
+        "iou": 64.2,
+        "source": {
+          "title": "Victoria Buzz, seven proposed street names and design, 2021-01",
+          "url": "https://victoriabuzz.com/2021/01/duncan-votes-to-install-bilingual-signage-downtown/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/identity-recovered/municipalities/duncan/annual-report-2025-clock-tower-colour.svg",
+      "title": "City of Duncan · Annual Report 2025, cover",
+      "url": "https://bigconversations.duncan.ca/50883/widgets/215742/documents/169895#page=1",
+      "method": "Kept all 38 native paths for the full tower and name from the heading."
+    }
+  },
+  "cowichan": {
+    "title": "Cowichan Tribes emblem",
+    "family": "Community identity",
+    "method": "Held redraw",
+    "note": "The small emblem beside Liloot on Station Street is clearer in the proposal. The ring text comes from the community’s artwork. The adjacent Government Street plate shows no such mark.",
+    "uses": {
+      "duncan-station": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "station-tribes",
+        "label": "Duncan · Cowichan Tribes emblem",
+        "sign": "duncan-station",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Station Street, beside the lower line in the 2024 photograph. Very soft.",
+        "iou": 51.8,
+        "source": {
+          "title": "Wikimedia Commons · Station and Government streets, Duncan, 2024-08-28",
+          "url": "https://commons.wikimedia.org/wiki/File:View_of_Government_Street,_Duncan_20240828_1.jpg",
+          "credit": "DXR",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "proposal-tribes",
+        "label": "Duncan · Cowichan Tribes in proposal",
+        "sign": "duncan-station",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Proposed Station Street, 2021. Emblem before Liloot.",
+        "iou": 66.3,
+        "source": {
+          "title": "Victoria Buzz, seven proposed street names and design, 2021-01",
+          "url": "https://victoriabuzz.com/2021/01/duncan-votes-to-install-bilingual-signage-downtown/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/first-nations/reconstructions/cowichan-clear.svg",
+      "title": "Cowichan Tribes · published transparent signature",
+      "url": "https://cowichantribes.com/application/files/1815/2642/2920/cowichan-tribes-new-logo.png",
+      "method": "Used the existing project reconstruction of this signature. Reboxed for the individual file."
+    }
+  },
+  "view-royal": {
+    "title": "View Royal crest and scroll",
+    "family": "Civic identity",
+    "method": "Adapted paths",
+    "note": "Both public and private road drawings have the same crowned vessels on a white block. The larger drawing title supplies a separate detail check. The backing belongs to the plate.",
+    "uses": {
+      "view-royal": [
+        1
+      ],
+      "view-royal-private": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "royal-private",
+        "label": "View Royal · Private road",
+        "sign": "view-royal-private",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Drawing VRSD-R6, private road. White backing excluded.",
+        "iou": 75.8,
+        "source": {
+          "title": "View Royal Bylaw 985, drawing VRSD-R6",
+          "url": "https://www.viewroyal.ca/assets/Town~Hall/Bylaws/985%20-%20Subdivision%20and%20Servicing%20Bylaw.pdf"
+        }
+      },
+      {
+        "id": "royal-public",
+        "label": "View Royal · Public road",
+        "sign": "view-royal",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Drawing VRSD-R6, public road. White backing excluded.",
+        "iou": 70.3,
+        "source": {
+          "title": "View Royal Bylaw 985, drawing VRSD-R6",
+          "url": "https://www.viewroyal.ca/assets/Town~Hall/Bylaws/985%20-%20Subdivision%20and%20Servicing%20Bylaw.pdf"
+        }
+      },
+      {
+        "id": "royal-title",
+        "label": "View Royal · Title block",
+        "sign": "view-royal",
+        "role": "comparison",
+        "quality": "good",
+        "locator": "The larger imprint in the VRSD-R6 title block. Used to check the small marks on both blades.",
+        "iou": 83.9,
+        "source": {
+          "title": "View Royal Bylaw 985, drawing VRSD-R6",
+          "url": "https://www.viewroyal.ca/assets/Town~Hall/Bylaws/985%20-%20Subdivision%20and%20Servicing%20Bylaw.pdf"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/identity-recovered/municipalities/view-royal/website-logo.svg",
+      "title": "Town of View Royal · website signature",
+      "url": "https://www.viewroyal.ca/images/tovr-logo.svg",
+      "method": "Selected the first 58 paths of the full signature, through the scroll. The white plate field is separate."
+    }
+  },
+  "sicamous": {
+    "title": "Sicamous script signature",
+    "family": "Civic identity",
+    "method": "Adapted paths",
+    "note": "The souvenir bears the district script at the left. The lower line LIVE MORE follows the district artwork. It cannot be fully read in the photograph. Installed signs may differ.",
+    "uses": {
+      "sicamous-old-town": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "old-town",
+        "label": "Sicamous · Old Town Road",
+        "sign": "sicamous-old-town",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Souvenir held at right, inside the border on the left of the blade. The bottom line is indistinct.",
+        "iou": 52.3,
+        "source": {
+          "title": "District of Sicamous, Old Town Road",
+          "url": "https://www.sicamous.ca/live-here/news/post/old-town-road"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/identity-recovered/municipalities/sicamous/website-logo.svg",
+      "title": "District of Sicamous · website signature",
+      "url": "https://www.sicamous.ca/public/uploads/images/logosicamous.svg",
+      "method": "Retained the signature and lower line and reversed them in white."
+    }
+  },
+  "sooke": {
+    "title": "Sooke arms",
+    "family": "Civic arms",
+    "method": "Held redraw",
+    "note": "The heraldic device appears opposite the poppy in the commemorative drawing. Fine detail comes from the existing heraldic reconstruction.",
+    "uses": {
+      "sooke-veteran": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "caffery-arms",
+        "label": "Sooke · Caffery Place arms",
+        "sign": "sooke-veteran",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Policy page 7. Coat of arms at the left end of the 9 inch veterans’ sign.",
+        "iou": 88.5,
+        "source": {
+          "title": "District of Sooke, Policy CO-019, schedule 1, PDF p. 7",
+          "url": "https://www.sooke.ca/media/bami1zvj/naming-of-municipal-assets-and-infrastructure-policy-co-019.pdf#page=7"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/arms/reconstructions/cha-36-arms-1.svg",
+      "title": "Canadian Heraldic Authority · Sooke, project 36",
+      "url": "https://www.gg.ca/en/heraldry/public-register/project/36",
+      "method": "Used the existing project study of the full arms on the register. Reboxed for the individual file."
+    }
+  },
+  "langford": {
+    "title": "Langford arms in colour",
+    "family": "Civic arms",
+    "method": "Held redraw",
+    "note": "Table 4-2 calls for colour arms in the core and on collector roads. The city report checks the emblem. The size and placement on these sample signs are illustrative.",
+    "uses": {
+      "langford": [
+        1
+      ],
+      "langford-collector": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "langford",
+        "label": "Langford · Colour arms on cover",
+        "sign": "langford",
+        "role": "comparison",
+        "quality": "fair",
+        "locator": "City of Langford 2005 annual report, cover. The bylaw specifies full colour but does not illustrate a street blade.",
+        "iou": 90.1,
+        "source": {
+          "title": "City of Langford · Annual Report 2005, cover",
+          "url": "https://langford.ca/wp-content/uploads/2020/11/Annual-Report-2005.pdf"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/arms/reconstructions/cha-474-arms-1.svg",
+      "title": "Canadian Heraldic Authority · Langford, project 474",
+      "url": "https://www.gg.ca/en/heraldry/public-register/project/474",
+      "method": "Used the existing project study of the full arms on the register. Reboxed for the individual file."
+    }
+  },
+  "langford-black": {
+    "title": "Langford arms in black",
+    "family": "Civic arms",
+    "method": "Redraw",
+    "note": "The same arms in one ink apply to other public roads. The linework follows a city report cover. The bylaw supplies the colour requirement, with no pictured sign for placement.",
+    "uses": {
+      "langford": [
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "arms-black",
+        "label": "Langford · Linework on cover",
+        "sign": "langford",
+        "role": "comparison",
+        "quality": "fair",
+        "locator": "City of Langford 2010 annual report, cover. Linework converted to black for the bylaw colour option. No sign face is illustrated.",
+        "iou": 78.5,
+        "source": {
+          "title": "City of Langford · Annual Report 2010, cover",
+          "url": "https://langford.ca/wp-content/uploads/2020/11/Annual-Report-2010.pdf"
+        }
+      }
+    ],
+    "origin": {
+      "file": "",
+      "title": "City of Langford · Annual Report 2010, cover",
+      "url": "https://langford.ca/wp-content/uploads/2020/11/Annual-Report-2010.pdf",
+      "method": "Traced the light linework from the city’s 2010 cover and changed the ink to black. Reconstructed the small motto in Liberation Serif Bold."
+    },
+    "sheet": "03"
+  },
+  "robson-crest": {
+    "title": "Robson 1100 crest",
+    "family": "Civic arms",
+    "method": "Partial redraw",
+    "note": "A bracket obscures part of the name. The outer coat of arms draws on city geometry. Interior details and arced type are approximate. No comparable imprint is established for Expo Boulevard.",
+    "uses": {
+      "vancouver-capitals": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "robson-1100",
+        "label": "Vancouver · Robson 1100",
+        "sign": "vancouver-capitals",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Robson Street, 1100 block, partial crest and name at the right. Mount covers some of the city name.",
+        "iou": 38.7,
+        "source": {
+          "title": "Wikimedia Commons: Robson Street sign",
+          "url": "https://commons.wikimedia.org/wiki/File:Robson_Street_Sign_-_West_End_-_Vancouver_BC_-_Canada.jpg",
+          "credit": "Adam Jones, Ph.D.",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "research/identity/arms-acquisition-2026-11-16/assets/municipal/vancouver-arms-visual-standards-2018.svg",
+      "title": "City of Vancouver · Visual Standards Guide, page 4",
+      "url": "https://policy.vancouver.ca/CP00103P2.pdf#page=4",
+      "method": "Used the city arms silhouette as a drawing aid. Added two simplified cuts and approximated the name on an arc in Liberation Sans Bold."
+    },
+    "sheet": "05"
+  },
+  "downtown": {
+    "title": "Downtown skyline",
+    "family": "District artwork",
+    "method": "Redraw",
+    "note": "The 900 block of Robson Street carries a mountain outline, lookout tower and red Downtown lettering. The city crest on the 1100 block is separate.",
+    "uses": {
+      "vancouver-robson": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "robson-900",
+        "label": "Vancouver · Robson 900",
+        "sign": "vancouver-robson",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Robson Street 900 block. Lower-left surface scratches, the right edge and the bottom mounting surface are masked.",
+        "iou": 83.8,
+        "source": {
+          "title": "Wikimedia Commons · Robson Street at the 900 block, Vancouver, 2010",
+          "url": "https://commons.wikimedia.org/wiki/File:Vancouver_-_Robson_street_sign.jpg",
+          "credit": "Joe Mabel",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    ],
+    "sheet": "03"
+  },
+  "fan-tan": {
+    "title": "Fan Tan Alley dragon",
+    "family": "District artwork",
+    "method": "Redraw",
+    "note": "Two views place the yellow and dark dragon in the upper part of the blade, left of the Chinese text. Lighting differs between the two. Fine scales and clouds are approximate.",
+    "uses": {
+      "victoria-fan-tan": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "fan-tan",
+        "label": "Victoria · Fan Tan Alley, later view",
+        "sign": "victoria-fan-tan",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Fan Tan Alley, upper plate, 2018 photograph. Both coloured inks.",
+        "iou": 96.7,
+        "source": {
+          "title": "Wikimedia Commons · Fan Tan Alley, Victoria, 2018-05-27",
+          "url": "https://commons.wikimedia.org/wiki/File:Fan_Tan_Alley,_Victoria,_Canada_01.jpg",
+          "credit": "Michal Klajban",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "fan-2012",
+        "label": "Victoria · Fan Tan Alley, earlier view",
+        "sign": "victoria-fan-tan",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Fan Tan Alley in 2012. Backlit view of the same dragon with contrast lifted.",
+        "iou": 68.9,
+        "source": {
+          "title": "Wikimedia Commons · Fan Tan Alley, Victoria, 2012-12-27",
+          "url": "https://commons.wikimedia.org/wiki/File:Fan_Tan_Alley,_Victoria_(2012)_-_1.JPG",
+          "credit": "Another Believer",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    ],
+    "sheet": "03"
+  },
+  "torii": {
+    "title": "Uji Way torii",
+    "family": "District artwork",
+    "method": "Redraw",
+    "note": "A white gate stands before the Japanese and English names. The post spacing and rectangular bases come from the Riverside Park photograph.",
+    "uses": {
+      "kamloops-uji": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "uji",
+        "label": "Kamloops · Uji Way",
+        "sign": "kamloops-uji",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Kamloops, Uji Way. White torii before the two lines.",
+        "iou": 90.5,
+        "source": {
+          "title": "Wikimedia Commons · Uji Way at Riverside Park, Kamloops, 2022-03-25",
+          "url": "https://commons.wikimedia.org/wiki/File:Riverside_Park_West_(Uji_Way),_Kamloops.jpg",
+          "credit": "Kiyoteru Awaji",
+          "licence": "CC BY 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "",
+      "title": "Wikimedia Commons · Uji Way, Riverside Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Riverside_Park_West_(Uji_Way),_Kamloops.jpg",
+      "method": "Separated the existing gate illustration, then checked both crosspieces, shoe sizes and spacing against the photograph."
+    }
+  },
+  "train": {
+    "title": "Fifth Street train",
+    "family": "District artwork",
+    "method": "Redraw",
+    "note": "The locomotive points to the right. The street name fills a single freight car. Its rear wheels are partly hidden by the mounting bracket. The street label stays editable in the sign and is omitted here.",
+    "uses": {
+      "lytton-fifth": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "train",
+        "label": "Lytton · Fifth",
+        "sign": "lytton-fifth",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Fifth Street, lower sign. The carriage and engine are one illustration. The analysis fills in the lettering area. Mounting hardware obscures two wheels.",
+        "iou": 88.8,
+        "source": {
+          "title": "Wikimedia Commons · Elinruby, Fifth Street, Lytton, 2020-01-17",
+          "url": "https://commons.wikimedia.org/wiki/File:Street_sign_in_Lytton.jpg",
+          "credit": "Elinruby",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "sheet": "09"
+  },
+  "baskets": {
+    "title": "Lytton baskets",
+    "family": "Community identity",
+    "method": "Held redraw",
+    "note": "The upper plate has the same three basket shapes as the Lytton First Nation emblem. The weave follows the project’s reconstruction of the Nation’s published artwork. The photograph alone cannot resolve the pattern.",
+    "uses": {
+      "lytton-fifth": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "baskets",
+        "label": "Lytton · cheeyksht",
+        "sign": "lytton-fifth",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Upper sign beside cheeyksht. The outline and relative placement of three baskets resemble the Lytton First Nation mark. The photograph does not resolve the weaving.",
+        "iou": 92.6,
+        "source": {
+          "title": "Wikimedia Commons · Elinruby, Fifth Street, Lytton, 2020-01-17",
+          "url": "https://commons.wikimedia.org/wiki/File:Street_sign_in_Lytton.jpg",
+          "credit": "Elinruby",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/first-nations/reconstructions/lytton-logo.svg",
+      "title": "Lytton First Nation · website emblem",
+      "url": "https://lfn.band/",
+      "method": "Isolated the ten basket colour layers from the project’s reconstruction. Removed the divider and lettering. The sign’s weaving pattern cannot be verified independently."
+    }
+  },
+  "rotary": {
+    "title": "Rotary wheel",
+    "family": "Community identity",
+    "method": "Proxy",
+    "note": "The route name provides context for the small gear. Rotary’s published wheel supplies an approximation. The photograph is too small to count teeth, read lettering or confirm the exact version.",
+    "uses": {
+      "new-westminster-crosstown": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "rotary",
+        "label": "New Westminster · Rotary wheel",
+        "sign": "new-westminster-crosstown",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Gold panel of the Rotary Crosstown route sign. The wheel’s outer teeth cannot be counted. The interior cannot be verified.",
+        "iou": 50.0,
+        "source": {
+          "title": "City of New Westminster · Seventh Avenue photograph",
+          "url": "https://www.newwestcity.ca/sites/default/files/2026-10/Signal-Traffic-Light-Seventh-Ave_Wide-Banner.jpg"
+        }
+      }
+    ],
+    "origin": {
+      "file": "",
+      "title": "Rotary International · website logo",
+      "url": "https://edge.sitecorecloud.io/rotaryinter069c-rotary3836-prod8518-4439/media/project/rotary/rotary-org/default-images/rotary-white-logo.svg?iar=0",
+      "method": "Isolated the wheel paths from the white logo. Recoloured dark brown for the route tab as a visual proxy."
+    }
+  },
+  "ubc": {
+    "title": "UBC shield",
+    "family": "University identity",
+    "method": "Adapted paths",
+    "note": "The same university identity appears on both campuses and on earlier signs. The supplied full signature provides the shield. The 12 current Okanagan drawings repeat it exactly at the comparison scale. Historical details can differ.",
+    "uses": {
+      "ubc-vancouver-former": [
+        1,
+        2
+      ],
+      "ubc-okanagan": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "ubc-okanagan-former": [
+        1
+      ],
+      "ubc-vancouver": [
+        1,
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "memorial",
+        "label": "UBC Vancouver · Memorial Road",
+        "sign": "ubc-vancouver-former",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Memorial Road, Vancouver campus. West Mall is partly covered.",
+        "iou": 68.6,
+        "source": {
+          "title": "Wikimedia Commons · Memorial Road at West Mall, UBC Vancouver, 2015",
+          "url": "https://commons.wikimedia.org/wiki/File:UBC_street_sign.jpg",
+          "credit": "Runningboards",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "university-way",
+        "label": "UBC Okanagan · Former University Way",
+        "sign": "ubc-okanagan-former",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "University Way at Discovery Avenue, 2010. Upper dark plate.",
+        "iou": 68.3,
+        "source": {
+          "title": "Wikimedia Commons · University Way at Discovery Avenue, UBC Okanagan, 2010",
+          "url": "https://commons.wikimedia.org/wiki/File:UBC_Okanagan_-_University_Way_and_Discovery_Ave_-_panoramio.jpg",
+          "credit": "monmon55",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
+      {
+        "id": "discovery",
+        "label": "UBC Okanagan · Former Discovery Avenue",
+        "sign": "ubc-okanagan-former",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Discovery Avenue at University Way, 2010. The bottom of the shield is hard to separate from the plate below.",
+        "iou": 50.5,
+        "source": {
+          "title": "Wikimedia Commons · University Way at Discovery Avenue, UBC Okanagan, 2010",
+          "url": "https://commons.wikimedia.org/wiki/File:UBC_Okanagan_-_University_Way_and_Discovery_Ave_-_panoramio.jpg",
+          "credit": "monmon55",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
+      {
+        "id": "ubco",
+        "label": "UBC Okanagan · Athletics Court shield",
+        "sign": "ubc-okanagan",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Athletics Court, English band at the left, in the university artwork.",
+        "iou": 95.7,
+        "source": {
+          "title": "UBC Okanagan · Athletics Court illustration",
+          "url": "https://okmain.cms.ok.ubc.ca/wp-content/uploads/sites/26/2021/12/Athletics-Court-street-sign.jpg"
+        }
+      },
+      {
+        "id": "point",
+        "label": "UBC Vancouver · University Boulevard shield",
+        "sign": "ubc-vancouver",
+        "role": "sign",
+        "quality": "good",
+        "locator": "The upper band of University Boulevard, Point Grey campus.",
+        "iou": 82.5,
+        "source": {
+          "title": "Wikimedia Commons · University Boulevard and West Mall, UBC Vancouver",
+          "url": "https://commons.wikimedia.org/wiki/File:University_of_british_columbia_halkomelem_signs.jpg",
+          "credit": "Ornithoptera",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "origin": {
+      "file": "public/identity-expanded/university-of-british-columbia/full-signature.svg",
+      "title": "University of British Columbia · CMYK full signature kit",
+      "url": "https://assets.brand.ubc.ca/downloads/ubc_full_logo_cmyk.zip",
+      "method": "Isolated the shield from ubc-logo-2018-fullsig-blue-cmyk.pdf and reversed its 12 paths in white."
+    }
+  },
+  "ona": {
+    "title": "Okanagan Nation Alliance artwork",
+    "family": "Community identity",
+    "method": "Partial redraw",
+    "note": "The bear and fish occupy the blue-green Nsyilxcn panel of all 12 published Okanagan examples. The drawing stops at the printed edges. It covers only the part of the larger design visible here.",
+    "uses": {
+      "ubc-okanagan": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "checks": [
+      {
+        "id": "ona",
+        "label": "UBC Okanagan · Athletics Court watermark",
+        "sign": "ubc-okanagan",
+        "role": "sign",
+        "quality": "good",
+        "locator": "Athletics Court. The upper watermark stops at the edges of the green panel.",
+        "iou": 98.0,
+        "source": {
+          "title": "UBC Okanagan · Athletics Court illustration",
+          "url": "https://okmain.cms.ok.ubc.ca/wp-content/uploads/sites/26/2021/12/Athletics-Court-street-sign.jpg"
+        }
+      }
+    ],
+    "sheet": "03"
+  },
+  "musqueam": {
+    "title": "Musqueam salmon and woven field",
+    "family": "Community identity",
+    "method": "Partial redraw",
+    "note": "A visible section of the motif from West Mall occupies the russet panel. Both Point Grey examples use the study. The low contrast and panel edges limit what can be recovered.",
+    "uses": {
+      "ubc-vancouver": [
+        1,
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "west-mall",
+        "label": "UBC Vancouver · West Mall salmon",
+        "sign": "ubc-vancouver",
+        "role": "sign",
+        "quality": "good",
+        "locator": "West Mall. Visible part of the salmon and woven field at the right end of the lower panel.",
+        "iou": 95.4,
+        "source": {
+          "title": "Wikimedia Commons · University Boulevard and West Mall, UBC Vancouver",
+          "url": "https://commons.wikimedia.org/wiki/File:University_of_british_columbia_halkomelem_signs.jpg",
+          "credit": "Ornithoptera",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "sheet": "05"
+  },
+  "raven-left": {
+    "title": "Raven Crescent · left end",
+    "family": "Community identity",
+    "method": "Partial redraw",
+    "note": "A study after Teresa Windsor’s gélw̓a sign for the Haisla Nation. The inner loop and angled cut are distinct from the ornament at the opposite end. The canoe and its rim are separate.",
+    "uses": {
+      "kitamaat-village": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "raven-left",
+        "label": "Kitamaat Village · Left end",
+        "sign": "kitamaat-village",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Raven Crescent, left canoe end, between the pinstripes. The plate outline is excluded.",
+        "iou": 62.1,
+        "source": {
+          "title": "Terrace Standard, Kitamaat Village, 2026-11-25 · design by Teresa Windsor",
+          "url": "https://www.terracestandard.com/2026/11/25/haisla-nation-unveils-bilingual-street-signs-in-kitamaat-village/"
+        }
+      }
+    ],
+    "sheet": "06"
+  },
+  "raven-right": {
+    "title": "Raven Crescent · right end",
+    "family": "Community identity",
+    "method": "Partial redraw",
+    "note": "A study after Teresa Windsor’s gélw̓a sign for the Haisla Nation. The rounded rectangular loop and curved openings remain different when the other end is mirrored.",
+    "uses": {
+      "kitamaat-village": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "raven-right",
+        "label": "Kitamaat Village · Right end",
+        "sign": "kitamaat-village",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Raven Crescent, right canoe end. The plate outline is excluded.",
+        "iou": 51.8,
+        "source": {
+          "title": "Terrace Standard, Kitamaat Village, 2026-11-25 · design by Teresa Windsor",
+          "url": "https://www.terracestandard.com/2026/11/25/haisla-nation-unveils-bilingual-street-signs-in-kitamaat-village/"
+        }
+      }
+    ],
+    "sheet": "06"
+  },
+  "douglas": {
+    "title": "Douglas Street tile",
+    "family": "Unresolved",
+    "method": "Tentative",
+    "note": "Two Douglas photographs show a diagonal form, a round end and a row of openings. The Broughton sign may share it. Its subject is uncertain. Broad and Yates carry a separate bastion.",
+    "uses": {
+      "victoria-douglas": [
+        1,
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "douglas",
+        "label": "Victoria · Douglas at Broughton",
+        "sign": "victoria-douglas",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Douglas Street, 1000 block at Broughton, August 2018. Inset stroke and illustration on pale field.",
+        "iou": 39.7,
+        "source": {
+          "title": "Wikimedia Commons · Michal Klajban, Douglas Street at Broughton, 2018-08-06, CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Broughton_Street,_Victoria,_British_Columbia,_Canada_10.jpg",
+          "credit": "Michal Klajban",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "douglas-may",
+        "label": "Victoria · Douglas, oblique view",
+        "sign": "victoria-douglas",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Same intersection, oblique view, May 2018. Inset stroke and illustration on pale field.",
+        "iou": 47.9,
+        "source": {
+          "title": "Wikimedia Commons · Michal Klajban, Douglas Street at Broughton, 2018-05-15, CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:A_building_at_the_crossroad_of_Douglas_and_Broughton_Street,_Victoria,_British_Columbia,_Canada_07.jpg",
+          "credit": "Michal Klajban",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "broughton",
+        "label": "Victoria · Broughton Street",
+        "sign": "victoria-douglas",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Broughton Street, 700 block. The diagonal inset is visible at the same junction as Douglas Street. The image is dark and heavily blurred.",
+        "iou": 42.2,
+        "source": {
+          "title": "Wikimedia Commons · Michal Klajban, Broughton Street at Douglas, 2018-05-08, CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Sussex_Apartment_Hotel,_Victoria,_British_Columbia,_Canada_07.jpg",
+          "credit": "Michal Klajban",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "sheet": "05"
+  },
+  "parksville": {
+    "title": "Parksville arch motif",
+    "family": "Unresolved",
+    "method": "Tentative",
+    "note": "A small warm shape recurs above the rule in both photographs. Glare and scale obscure its interior. One approximate outline is used for both examples.",
+    "uses": {
+      "parksville-signal": [
+        1,
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "corfield",
+        "label": "Parksville · Corfield Street",
+        "sign": "parksville-signal",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "S. Corfield Street N. Warm shape in the central arch. Contrast lifted to see the ink.",
+        "iou": 75.8,
+        "source": {
+          "title": "Parksville Qualicum Beach News, Corfield at Island Highway, 2024-07-13",
+          "url": "https://pqbnews.com/2024/07/13/corfield-highway-intersection-worst-in-terms-of-crashes-in-pqb-area/"
+        }
+      },
+      {
+        "id": "alberni",
+        "label": "Parksville · Alberni Highway",
+        "sign": "parksville-signal",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Alberni Highway. Overexposed central arch. Size and internal cuts uncertain.",
+        "iou": 67.9,
+        "source": {
+          "title": "Parksville Qualicum Beach News, Alberni Highway, 2025-06-10",
+          "url": "https://pqbnews.com/2025/06/10/alberni-and-island-highway-intersection-worst-for-crashes-in-pqb-area/"
+        }
+      }
+    ],
+    "sheet": "05"
+  },
+  "cranbrook": {
+    "title": "Cranbrook arch fragment",
+    "family": "Unresolved",
+    "method": "Fragment",
+    "note": "The photograph resolves only a tiny white patch. It could be part of a letter. This file preserves the shape for comparison and makes no identification.",
+    "uses": {
+      "cranbrook-avenue": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "baker-arch",
+        "label": "Cranbrook · Arch at Baker",
+        "sign": "cranbrook-avenue",
+        "role": "fragment",
+        "quality": "limited",
+        "locator": "Isolated light spot under the arched rim at 10th Avenue South and Baker. No identification or reading of the upper line is possible.",
+        "iou": 75.7,
+        "source": {
+          "title": "City of Cranbrook photo in the Cranbrook Townsman, Baker and 10th, 2025-08-12",
+          "url": "https://cranbrooktownsman.com/2025/08/12/city-changes-baker-st-intersection-to-four-way-stop-after-traffic-light-fails/"
+        }
+      }
+    ],
+    "sheet": "07"
+  },
+  "uptown": {
+    "title": "Uptown badge",
+    "family": "District artwork",
+    "method": "Redraw",
+    "note": "Uptown’s red and blue panels meet over a gold fold. The 2016 Sixth Street sign lacks the “New West” line seen on the association’s current signature.",
+    "uses": {
+      "new-westminster-uptown": [
+        1
+      ]
+    },
+    "checks": [
+      {
+        "id": "uptown",
+        "label": "New Westminster · Sixth Street",
+        "sign": "new-westminster-uptown",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Sixth Street, by Royal City Centre. The badge’s red and blue panels use different colours from the current association artwork.",
+        "iou": 96.1,
+        "source": {
+          "title": "Wikimedia Commons · Jeff Hitchcock, Sixth Street at Royal City Centre, 2016-09-11, CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Royal_City_Centre_Mall_(33112433390).jpg",
+          "credit": "Jeff Hitchcock from Seattle, WA, USA",
+          "licence": "CC BY 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    ],
+    "sheet": "10"
+  },
+  "bastion": {
+    "title": "Victoria bastion",
+    "family": "District artwork",
+    "method": "Redraw",
+    "note": "The tower breaks the top border on Broad and Yates. The windows, dark roof and broad lower strip are clearest on Yates. A similar peak is visible on Langley. Timber and foliage are approximate.",
+    "uses": {
+      "victoria-bastion": [
+        1,
+        2
+      ]
+    },
+    "checks": [
+      {
+        "id": "yates",
+        "label": "Victoria · Yates Street",
+        "sign": "victoria-bastion",
+        "role": "sign",
+        "quality": "fair",
+        "locator": "Yates Street, 600 block. The peak breaks the upper border. Two unequal openings under the roof and a broad pale band below the tower. Contrast increased.",
+        "iou": 73.1,
+        "source": {
+          "title": "Wikimedia Commons · Michal Klajban, Yates Street by the Bank of Toronto Building, 2018-05-15, CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Bank_of_Toronto_Building,_Victoria,_British_Columbia,_Canada_31.jpg",
+          "credit": "Michal Klajban",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "bastion",
+        "label": "Victoria · Broad Street",
+        "sign": "victoria-bastion",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Broad Street, 1000 block. Outline, roof, windows and base below the tower. The detail in the foot is uncertain.",
+        "iou": 65.6,
+        "source": {
+          "title": "Wikimedia Commons · Michal Klajban, Broad Street at the Weiler Brothers Warerooms, 2018-06-23, CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Weiler_Brothers_Warerooms,_Victoria,_British_Columbia,_Canada_09.jpg",
+          "credit": "Michal Klajban",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "id": "langley",
+        "label": "Victoria · Langley Street",
+        "sign": "victoria-bastion",
+        "role": "sign",
+        "quality": "limited",
+        "locator": "Langley Street. Oblique view with colour fringing. Green channel only. The peak and band support the identification. The windows and block number are unreadable.",
+        "iou": 53.5,
+        "source": {
+          "title": "Wikimedia Commons · Ymblanter, Langley Street at Fort Street, 2019-08-12, CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Victoria_Sweeny_McConnel_building_across_Fort_Street.jpg",
+          "credit": "Ymblanter",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "sheet": "11"
+  }
+}

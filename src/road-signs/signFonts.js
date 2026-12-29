@@ -1,9 +1,14 @@
 // The typefaces some street-name signs are set in: free stand-ins for Helvetica, Times and others, from
-// the sheetmetalsigns submodule. (The road signs, and most street signs, are drawn as outlines and need
+// the sheetmetalsigns submodule and the local Gurmukhi face. (The road signs, and most street signs, are drawn as outlines and need
 // none.) Each is fetched when a sign that uses it is drawn, and written into the files saved.
 
-const FILES = import.meta.glob('../../vendor/sheetmetalsigns/fonts/{arimo,archivo-narrow,tinos,overpass,noto-sans-coast}-*.woff2', { query: '?url', import: 'default', eager: true })
-const urlOf = ({ file }) => FILES[`../../vendor/sheetmetalsigns/fonts/${file}`]
+const FILES = import.meta.glob('../../vendor/sheetmetalsigns/fonts/{arimo,archivo-narrow,roboto-slab,tinos,overpass,noto-sans-coast}-*.woff2', { query: '?url', import: 'default', eager: true })
+const LOCAL = import.meta.glob('./fonts/*.woff2', { query: '?url', import: 'default', eager: true })
+const SONG = import.meta.glob('../../vendor/sheetmetalsigns/fonts/MetroSongTC-Medium.woff2', { query: '?url', import: 'default', eager: true })
+const urlOf = ({ file }) => {
+  const path = `../../vendor/sheetmetalsigns/fonts/${file}`
+  return FILES[path] ?? SONG[path] ?? LOCAL[`./fonts/${file}`]
+}
 
 const asked = new Set()
 

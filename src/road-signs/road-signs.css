@@ -10,11 +10,27 @@
 .road-signs__gaps p { margin: 0; line-height: 1.6; }
 .road-signs__gaps ul { margin: 0; padding-left: 18px; line-height: 1.6; }
 .road-signs__gaps a { color: var(--ink); }
+.road-signs__gaps li + li { margin-top: 10px; }
+.road-signs__gaps strong { color: var(--ink-2); }
+.road-signs__citations { font-size: 12px; }
+.road-signs__custom, .road-signs__places.disclosure { margin: 0 0 var(--gap); }
+.road-signs__places[open] { padding: 16px 20px; border-radius: var(--radius); background: var(--surface); }
+.road-signs__places ul { padding: 0; margin: 12px 0 0; list-style: none; font-size: 13px; line-height: 1.55; }
+.road-signs__places li { display: grid; grid-template-columns: minmax(160px, 22%) 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--outline); }
+.road-signs__places li > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.road-signs__places li > div:first-child span { color: var(--ink-muted); font-size: 12px; }
+.road-signs__places a { color: inherit; }
+.road-signs__places .road-signs__citations { color: var(--ink-muted); margin-top: 3px; }
+@media (max-width: 620px) {
+  .road-signs__places li { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .road-signs__places li > div:first-child { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+}
 
-/* The ⋯ is alone here, so it takes the corner itself. */
+/* Keep the download menu at the edge, beside the optional overlap control. */
 .road-sign .plate__tools > .ui-options { grid-column: 3; }
 /* Tall signs stay whole on the screen. */
 .road-sign .plate__art svg { max-height: min(64vh, 620px); }
+.road-sign__description { margin: 0; font-size: 14px; line-height: 1.5; }
 
 .road-sign__facts { display: grid; gap: 6px; margin: 0; font-size: 13px; }
 .road-sign__facts div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
@@ -47,3 +63,74 @@ button.sign-marks__row > :last-child { font-weight: 600; }
 .road-history__related .plates__family-head { margin-bottom: 16px; }
 .road-history__related .plates__family-head a { margin-left: auto; }
 .road-history a:not(.plates__card), .road-history__related a:not(.plates__card) { color: inherit; text-underline-offset: 3px; }
+
+.street-icons { font-size: 13px; line-height: 1.5; color: var(--ink); min-width: 0; }
+.street-icons--compare.disclosure { margin: 0 0 var(--gap); }
+.street-icons a { color: inherit; }
+.street-icons p { margin: 6px 0; }
+.street-icons .button { padding: 5px 10px; font-size: 12px; min-height: 30px; }
+.street-icons .street-icons__help { font-size: 12px; color: var(--ink-muted); margin: 0; grid-area: help; }
+.street-icons__comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 26%) minmax(0, 1fr);
+  grid-template-areas: "first overlay second" "first-card overlay second-card" "help help help";
+  gap: 15px 3%;
+  align-items: start;
+  margin: 18px 0 4px;
+}
+.street-icons__field { display: grid; gap: 6px; min-width: 0; grid-area: first; }
+.street-icons__field + .street-icons__field { grid-area: second; }
+.street-icons__field > label { font-weight: 600; }
+.street-icons__field > label::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px;
+  border-radius: 2px; background: #0f9c9c;
+}
+.street-icons__field + .street-icons__field > label::before { background: #ed972f; }
+.street-icons__field .ui-select { width: 100%; min-width: 0; }
+.street-icons__middle { grid-area: overlay; display: grid; justify-items: center; gap: 10px; }
+.street-icons__middle label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.street-icons__overlay {
+  border: 1px solid var(--outline); border-radius: 10px; width: 100%; max-width: 320px; padding: 8px;
+  margin: 0; color: #252848; background: #fafaf7; text-align: center; font-variant-numeric: tabular-nums;
+}
+.street-icons__overlay canvas { width: 100%; height: auto; display: block; }
+.street-icons__overlay strong { display: block; margin: 6px 0 2px; font-size: var(--section-size); }
+.street-icons__overlay span { display: block; font-size: 12px; }
+.street-icons__presets, .street-icon__files { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.street-icons__presets:not(:empty) { margin: 14px 0; }
+.street-icons__shared {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 6px; width: 100%; margin-top: 6px;
+}
+.street-icons__shared .button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-width: 0;
+  white-space: normal; text-align: left; line-height: 1.3;
+}
+.street-icons__shared .street-icon__picture { width: 52px; padding: 5px; }
+.street-icons__shared small { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-muted); }
+.street-icon { grid-area: first-card; overflow-wrap: anywhere; }
+.street-icon + .street-icon { grid-area: second-card; }
+.street-icons--sign .street-icon { border-top: 1px solid var(--outline); margin-top: 12px; padding-top: 14px; }
+.street-icon__head { display: flex; gap: 12px; align-items: center; margin: 0 0 12px; }
+.street-icon__picture { flex: none; width: clamp(70px, 31%, 126px); height: auto; aspect-ratio: 1; padding: 7px; border-radius: 6px; }
+.street-icon canvas { background: #fafaf7; }
+.street-icon__head h4 { margin: 0 0 1px; line-height: 1.25; font-size: 15px; }
+.street-icon__head span, .street-icon__origin { font-size: 12px; color: var(--ink-muted); }
+.street-icon__checks { list-style: none; margin: 12px 0 6px; padding: 0; }
+.street-icon__checks li { border-top: 1px solid var(--outline); padding: 9px 0 4px; font-size: 12px; }
+.street-icon__checks p { margin: 3px 0; }
+.street-icon__checks strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+@media (max-width: 840px) {
+  .street-icons__comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "first second" "overlay overlay" "help help" "first-card second-card";
+  }
+}
+@media (max-width: 620px) {
+  .street-icons__comparison {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "first" "second" "overlay" "help" "first-card" "second-card";
+  }
+  .street-icons__overlay { width: min(230px, 100%); }
+  .street-icon + .street-icon { border-top: 1px solid var(--outline); padding-top: 16px; }
+}
