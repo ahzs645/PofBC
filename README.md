@@ -844,32 +844,24 @@ loading and viewer, given a catalogue. A sign is added as a poster is: its drawi
 
 ## Road signs
 
-**Road Signs** in the Objects menu (`?view=road-signs`) shows British Columbia's traffic and street-name signs, redrawn by
-[sheetmetalsigns](https://github.com/ahzs645/sheetmetalsigns), a git submodule at `vendor/sheetmetalsigns`.
+**Road Signs** in the Objects menu (`?view=road-signs`) covers three collections.
 
-- **Road signs**: 1,295 drawings from the ministry's Catalogue of Standard Traffic Signs, in its thirteen sections.
-- **Street names**: 33 designs of the ministry, cities and universities, some with names in First Nations' languages, by region.
+- **Road signs** has 1,877 drawings in the ministry’s thirteen sections. Open `&sign=PS-001` and choose **Overlap**
+  to see shared ink, missing ink, extra ink and colour differences. Pick a labelled area or drag a box on the map.
+- **Street names** has 33 editable designs. A measured example is available for 27. Open `&section=street-names`
+  or use a direct link such as `&street=victoria`.
+- **Timeline** at `&section=timeline` links 65 historical drawings to 21 dated events from 1927 to 2026.
+  For example, `&section=timeline&sign=2000-SP-1` opens the school sign from the 2000 manual.
+  A date on an illustrated manual records the edition. Approval, enactment and withdrawal dates are labelled separately.
 
-The search looks in numbers, titles and the words on the signs. Under each group is a list of what is known but not drawn, with the
-reason. A sign's page has fields for a speed, distance or name, PNG and SVG downloads, its sizes, its source, and its **overlap**:
-the share of ink the drawing and its source have in common, with nothing moved to fit. Signs share their blanks, arrows, shapes and
-lettering, and a sign shown on another is that sign, so a correction to one reaches all of them. Addresses: `?view=road-signs&section=warning`,
-`&sign=R-001-u` (or the number of any of its sizes), `&section=street-names&family=island`, `&street=victoria`.
+Each current drawing links to its PDF page and can be saved as SVG or PNG. The catalogue uses the original vector outlines
+where available and new ink traces for bitmap sources. It includes ministry artwork by permission for this project.
+The artwork belongs to its respective owners. Consult current ministry specifications for signs intended for road use.
 
-These are redrawings, and the page says so. The Province does not allow its material to be reproduced without written permission, so
-no ministry picture, pictogram, crest or logo is copied. Pictograms are US public-domain ones or drawn for the library, and a sign that has
-one is labelled *stand-in pictograms*. The designs stay their owners', and none of this is a pattern for making a sign for a road.
-
-The view (`src/road-signs/`) is the site's chrome, in the licence plates' layout and styles. `catalogue.js` turns the library's two
-catalogues into one kind of record, `place.js` reads the address and `signFonts.js` loads the few typefaces some street signs need.
-Vite aliases `sheetmetalsigns/bc` and `sheetmetalsigns/roads` to the submodule's source. The road sign data is about half a
-megabyte, loaded when the view or the site search is first opened. `src/road-signs/roadSigns.test.js` draws every sign. To correct a sign, edit it
-in sheetmetalsigns (`src/roads/` or `src/bcTowns.ts`), push, and take the new commit:
-
-```
-git -C vendor/sheetmetalsigns fetch && git -C vendor/sheetmetalsigns checkout origin/main
-git add vendor/sheetmetalsigns && git commit -m "Road signs: …"
-```
+The [sheetmetalsigns](https://github.com/ahzs645/sheetmetalsigns) submodule supplies the original sign index,
+lettering, drawing tools and street-name formats. The site loads the new faces by section. Edits replace only the requested
+sample wording and hide the score until the measured example is restored. Editable letters use the library’s alphabets.
+[Rebuild and audit the drawings](scripts/road-signs/README.md) before changing an edition, a crop or an outline.
 
 ---
 

@@ -23,3 +23,27 @@
 .road-sign__facts dd span { display: block; }
 .road-sign__sources { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
 .road-sign__sources a { color: var(--ink); }
+
+/* The colour key and the selected area stay out of the downloadable artwork. */
+.sign-difference { margin: 0; display: grid; justify-items: center; gap: 18px; }
+.sign-difference__map { position: relative; overflow: hidden; width: fit-content; max-width: 100%; }
+.sign-difference img { cursor: crosshair; touch-action: none; user-select: none; display: block; max-width: 100%; max-height: min(64vh, 620px); }
+.sign-difference__selection { display: flex; gap: 12px; align-items: center; font-size: 13px; flex-wrap: wrap; justify-content: center; }
+.sign-difference__box { pointer-events: none; position: absolute; box-shadow: 0 0 0 2px #f6b923, 0 0 0 100vmax rgb(23 38 58 / 30%); }
+.sign-difference figcaption { background: #fff; color: #192f46; padding: 8px 12px; border-radius: 6px; display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; font-size: 12px; }
+.sign-difference i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; }
+.sign-marks p { color: var(--ink-2); font-size: 13px; line-height: 1.5; margin: 6px 0 10px; }
+.sign-marks__row { display: grid; grid-template-columns: minmax(0, 1fr) 58px 58px; align-items: center; gap: 4px; padding: 7px 5px; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink-muted); font-size: 12px; }
+.sign-marks__row > :first-child { text-align: left; overflow-wrap: anywhere; }
+button.sign-marks__row { width: 100%; background: transparent; border: 0; border-top: 1px solid var(--outline); color: var(--ink); cursor: pointer; }
+button.sign-marks__row:is(:hover, [aria-pressed=true]) { background: var(--surface); box-shadow: inset 3px 0 var(--ink); }
+button.sign-marks__row > :last-child { font-weight: 600; }
+.road-history { padding-block: 16px; }
+.road-history__grid.plates__grid { grid-template-columns: repeat(auto-fill, minmax(min(156px, 100%), 1fr)); margin: 16px 0; }
+.road-history__grid .plates__thumb { height: 124px; width: 100%; aspect-ratio: auto; }
+.road-signs .plates__art, .road-signs .plates__art svg { min-width: 0; }
+.road-history__grid .plates__card[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.road-history__related { border-top: 1px solid var(--outline); padding: 20px clamp(12px, 3vw, 32px); font-size: 13px; }
+.road-history__related .plates__family-head { margin-bottom: 16px; }
+.road-history__related .plates__family-head a { margin-left: auto; }
+.road-history a:not(.plates__card), .road-history__related a:not(.plates__card) { color: inherit; text-underline-offset: 3px; }
