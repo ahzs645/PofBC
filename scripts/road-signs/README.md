@@ -91,7 +91,9 @@ node scripts/road-signs/export.mjs /path/to/review
 ```
 
 Open `index.html` with its sibling directories intact. Scores in the CSVs are fractions between zero and one.
-Area coordinates are fractions of the full image width and height. The review list uses 80% as a convenient
+Area coordinates are fractions of the full image width and height. To repeat a measurement, multiply by the
+map dimensions, round the left and top down and round the right and bottom up. The right and bottom edges
+are exclusive. Keep the full precision in `areas.csv` to include the same pixels. The review list uses 80% as a convenient
 screening threshold, with no implication of official approval. The source links need an internet connection.
 
 The self-contained `timeline.html` embeds the historical signs and linked current drawings. It can travel on its own.

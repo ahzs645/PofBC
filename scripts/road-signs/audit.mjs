@@ -54,6 +54,18 @@ function regions(sign) {
   visit(sign, 0, 0, 1)
   return list
 }
+
+// Keep coordinates compact unless rounding would add or drop a row or column
+// of pixels when the exported window is read back against the comparison map.
+function savedBox(box, [, , width, height]) {
+  return box.map((value, edge) => {
+    const size = edge % 2 ? height : width
+    const pixel = edge < 2 ? Math.floor : Math.ceil
+    const rounded = +value.toFixed(4)
+    return pixel(rounded * size) === pixel(value * size) ? rounded : value
+  })
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || chromium.executablePath() })
 try {
   const tabs = await Promise.all([browser.newPage(),browser.newPage()])
@@ -75,7 +87,7 @@ try {
           if ((before && !before.score) || !after.score) throw new Error(id + ': empty comparison')
           const marks = after.details.map(({name, match}, i) => {
             const { kind, box } = drawings[index].regions[i]
-            return [kind, name, before?.details[i].match ?? null, match, ...box.map(v => +v.toFixed(4))]
+            return [kind, name, before?.details[i].match ?? null, match, ...savedBox(box, drawings[index].box)]
           })
           const file = id.replace(/[^a-z0-9-]+/gi,'_') + '.png'
           writeFileSync(target + '/' + file, Buffer.from(image, 'base64'))

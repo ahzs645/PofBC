@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
+import { decode } from 'fast-png'
 import { STREET_NAMES, readSignPlace, signUrl } from './place.js'
 
 const VENDOR = new URL('../../vendor/sheetmetalsigns/', import.meta.url)
@@ -133,6 +134,27 @@ test('the measured drawing, scores and overlay maps cover the same catalogue', {
   const school = catalogue.openIn({ sign: 'PS-001' })
   assert.ok(school.match.overlap > .99)
   assert.equal(school.match.marks[0][1], 'children')
+})
+
+test('saved region coordinates reproduce scores at single-pixel boundaries', { skip: !checkedOut }, () => {
+  // Rounding these rectangles to four decimals changes which pixels they include.
+  for (const id of ['I-106-80', 'SA-W30', 'W-129-Tb', 'SA-008']) {
+    const { match } = catalogue.openIn({ sign: id })
+    const file = new URL('../../public/road-signs/overlaps/' + match.file, import.meta.url)
+    const { data, width, height, channels } = decode(readFileSync(file))
+    assert.ok(match.marks.length, id)
+    for (const [, label, , score, left, top, right, bottom] of match.marks) {
+      let shared = 0, union = 0
+      for (let y = Math.floor(top * height); y < Math.ceil(bottom * height); y++) {
+        for (let x = Math.floor(left * width); x < Math.ceil(right * width); x++) {
+          const red = data[(y * width + x) * channels]
+          if (red === 29) shared++
+          if (red !== 255) union++
+        }
+      }
+      assert.equal(+(shared / union).toFixed(5), score, id + ' ' + label)
+    }
+  }
 })
 
 test('the timeline links the historical illustrations and present-day examples', { skip: !checkedOut }, () => {
