@@ -842,6 +842,36 @@ loading and viewer, given a catalogue. A sign is added as a poster is: its drawi
 
 ---
 
+## Road signs
+
+**Road Signs** in the Objects menu (`?view=road-signs`) shows British Columbia's traffic and street-name signs, redrawn by
+[sheetmetalsigns](https://github.com/ahzs645/sheetmetalsigns), a git submodule at `vendor/sheetmetalsigns`.
+
+- **Road signs**: 1,295 drawings from the ministry's Catalogue of Standard Traffic Signs, in its thirteen sections.
+- **Street names**: 33 designs of the ministry, cities and universities, some with names in First Nations' languages, by region.
+
+The search looks in numbers, titles and the words on the signs. Under each group is a list of what is known but not drawn, with the
+reason. A sign's page has fields for a speed, distance or name, PNG and SVG downloads, its sizes, its source, and its **overlap**:
+the share of ink the drawing and its source have in common, with nothing moved to fit. Addresses: `?view=road-signs&section=warning`,
+`&sign=R-001-u` (or the number of any of its sizes), `&section=street-names&family=island`, `&street=victoria`.
+
+These are redrawings, and the page says so. The Province does not allow its material to be reproduced without written permission, so
+no ministry picture, pictogram, crest or logo is copied. Pictograms are US public-domain ones or drawn for the library, and a sign that has
+one is labelled *stand-in pictograms*. The designs stay their owners', and none of this is a pattern for making a sign for a road.
+
+The view (`src/road-signs/`) is the site's chrome, in the licence plates' layout and styles. `catalogue.js` turns the library's two
+catalogues into one kind of record, `place.js` reads the address and `signFonts.js` loads the few typefaces some street signs need.
+Vite aliases `sheetmetalsigns/bc` and `sheetmetalsigns/roads` to the submodule's source. The road sign data is about a megabyte,
+loaded when the view or the site search is first opened. `src/road-signs/roadSigns.test.js` draws every sign. To correct a sign, edit it
+in sheetmetalsigns (`src/roads/` or `src/bcTowns.ts`), push, and take the new commit:
+
+```
+git -C vendor/sheetmetalsigns fetch && git -C vendor/sheetmetalsigns checkout origin/main
+git add vendor/sheetmetalsigns && git commit -m "Road signs: …"
+```
+
+---
+
 ## Survey markers
 
 **Survey markers** in the Objects menu (`?view=survey-markers`) collects British Columbia survey caps
@@ -1529,7 +1559,7 @@ the licensed artwork fonts; add `-- --build` for a standalone production preview
 
 ## Requirements
 
-**Node 20.19+ or 22.12+**, **a copy of Helvetica**, and eight git submodules. A copy of **Adobe
+**Node 20.19+ or 22.12+**, **a copy of Helvetica**, and nine git submodules. A copy of **Adobe
 Garamond Pro** is optional and widens the current era's alphabet.
 
 ### The submodules
@@ -1538,6 +1568,9 @@ Garamond Pro** is optional and widens the current era's alphabet.
 B.C. plate data behind **Licence Plates** (above). Like Patcher, it needs no build step; it is
 marked `shallow` in `.gitmodules`, since its history carries large review images the site never
 uses.
+
+[`vendor/sheetmetalsigns`](https://github.com/ahzs645/sheetmetalsigns) draws the signs in **Road Signs** (above). It needs no
+build step and no packages.
 
 [`vendor/patcher`](https://github.com/ahzs645/patcher) is the patch library and embroidery
 digitizer behind **Patches** (above). It needs no build step: Vite compiles its source directly.
@@ -1648,6 +1681,7 @@ vendor/brandkit/             submodule — the manual library and BC manual page
 brandkit/                    every era as a brandkit brand: sources, generators, and the pack script
 vendor/patcher/              submodule — the patch library and embroidery digitizer
 vendor/plateforge/           submodule — licence plates: the B.C. region data and its SVG renderer
+vendor/sheetmetalsigns/      submodule — road and street-name signs: B.C.'s data and its renderer
 vendor/geo-toolkit/          submodule — the map toolkit the health maps are drawn with
 vendor/packcad/              submodule — the paper models' fold-up viewer
 vendor/atelier/              submodule — the engine PackCAD is built on

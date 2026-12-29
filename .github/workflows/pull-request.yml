@@ -29,6 +29,7 @@ jobs:
           .github/scripts/fetch-submodule.sh vendor/patcher
           .github/scripts/fetch-submodule.sh vendor/brandkit
           .github/scripts/fetch-submodule.sh vendor/plateforge src
+          .github/scripts/fetch-submodule.sh vendor/sheetmetalsigns src fonts
           .github/scripts/fetch-submodule.sh vendor/template-printer frontend
       - run: npm ci --ignore-scripts --no-audit --no-fund
       # Only the generated files the tests read, with the free stand-in for Helvetica: Linux

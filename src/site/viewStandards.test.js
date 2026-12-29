@@ -25,7 +25,7 @@ const RECORD_VIEWS = [
   'flags/FlagsView.jsx', 'gallery/GalleryView.jsx', 'government/GovernmentView.jsx', 'guides/GuidesView.jsx', 'health/HealthStoryView.jsx',
   'initiatives/InitiativesView.jsx', 'internal/InternalLogosView.jsx', 'nations/FirstNationsView.jsx', 'paper-models/PaperModelsView.jsx', 'parties/PartiesView.jsx',
   'patches/PatchesView.jsx', 'plates/PlatesView.jsx', 'police/PoliceView.jsx', 'posters/ShelfView.jsx',
-  'publications/PublicationsView.jsx', 'schools/SchoolDistrictsView.jsx'
+  'publications/PublicationsView.jsx', 'road-signs/RoadSignsView.jsx', 'schools/SchoolDistrictsView.jsx'
 ]
 /** Built on ShelfView, or with no record of their own to open. */
 const COVERED = [
@@ -37,7 +37,7 @@ const COVERED = [
 const DIRECTORIES = ['laws/LawTools.jsx', 'laws/AllLaws.jsx', 'laws/LawLibrary.jsx', 'laws/LawSearch.jsx', 'airports/AirportsView.jsx', 'careers/CareersView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
   'nations/FirstNationsView.jsx', 'parties/PartiesView.jsx', 'police/PoliceView.jsx', 'police/PoliceHistory.jsx', 'police/PoliceMap.jsx', 'schools/SchoolDistrictsView.jsx']
 /** The shelves of artwork, which take the same toolbar as the directories. */
-const SHELVES = ['patches/PatchesView.jsx', 'pins/PinFilters.jsx', 'plates/PlatesView.jsx', 'posters/ShelfView.jsx', 'publications/PublicationsView.jsx']
+const SHELVES = ['patches/PatchesView.jsx', 'pins/PinFilters.jsx', 'plates/PlatesView.jsx', 'posters/ShelfView.jsx', 'publications/PublicationsView.jsx', 'road-signs/RoadSignsView.jsx']
 
 test('every view is listed here, so a new one is held to the same standard', () => {
   const loaded = [...new Set([...read('site/viewLoaders.js').matchAll(/import\('\.\.\/([^']+)'\)/g)].map((match) => match[1]))]
