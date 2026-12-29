@@ -1,10 +1,5 @@
-// Road signs: British Columbia's standard traffic signs and its street-name signs, redrawn by
-// sheetmetalsigns (vendor/sheetmetalsigns, see README). The drawings, their measurements and their
-// sources are that library's; this view is the site's chrome around it (catalogue.js joins the two), laid
-// out as the licence plates are and in their styles (plates.css).
-//
-// The place is kept in the address bar (place.js), so a link to a section, a family or one sign opens it.
-
+// Standard, street-name and historical drawings share the licence plate browser and viewer.
+// The section, search and selected drawing stay in the address.
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
@@ -18,8 +13,10 @@ import { readAddressText } from '../site/useAddressText.js'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowAll, useOpenGroups } from '../site/ui/Directory.jsx'
 import { previewCount } from '../site/ui/groupPreview.js'
 import { onPlainClick } from '../plates/PlateCard.jsx'
-import { KNOWN, ROAD_GROUPS, ROAD_SIGNS, STREET_GROUPS, STREET_SIGNS, groupsFor, openIn } from './catalogue.js'
-import { STREET_NAMES, readSignPlace, signUrl } from './place.js'
+import { HISTORY_GROUPS, KNOWN, ROAD_GROUPS, ROAD_SIGNS, STREET_GROUPS, STREET_SIGNS, groupsFor, openIn } from './catalogue.js'
+import { RoadHistory, historyFor } from './RoadHistory.jsx'
+import { useArtwork } from './useArtwork.js'
+import { STREET_NAMES, TIMELINE, readSignPlace, signUrl } from './place.js'
 import { showFonts } from './signFonts.js'
 import { SignViewer } from './SignViewer.jsx'
 import '../plates/plates.css'
@@ -27,7 +24,8 @@ import './road-signs.css'
 
 const MODES = [
   { value: 'road', label: 'Road signs', title: 'The ministry’s Catalogue of Standard Traffic Signs' },
-  { value: 'street', label: 'Street names', title: 'Street-name signs of the ministry, cities and universities' }
+  { value: 'street', label: 'Street names', title: 'Street-name signs of the ministry, cities and universities' },
+  { value: 'timeline', label: 'Timeline', title: 'Historical signs and catalogue changes' }
 ]
 
 const read = () => readSignPlace(globalThis.location?.search ?? '', KNOWN)
@@ -43,7 +41,8 @@ const Thumbnail = ({ record }) => {
     watch.observe(box.current)
     return () => watch.disconnect()
   }, [near, record])
-  const svg = useMemo(() => (near ? record.draw(record.example) : ''), [near, record])
+  const { ready } = useArtwork(record, near)
+  const svg = useMemo(() => (ready ? record.draw(record.example) : ''), [ready, record])
   return <span ref={box} className="plates__thumb" aria-hidden="true">{near && <span className="plates__art" dangerouslySetInnerHTML={{ __html: svg }} />}</span>
 }
 
@@ -84,7 +83,9 @@ export const RoadSignsView = () => {
   const deferredQuery = useDeferredValue(query)
   const tools = useRef(null)
   const street = place.section === STREET_NAMES
-  const chosen = street ? place.family : place.section
+  const timeline = place.section === TIMELINE
+  const events = useMemo(() => timeline ? historyFor(deferredQuery) : [], [timeline, deferredQuery])
+  const chosen = timeline ? null : street ? place.family : place.section
   const all = street ? STREET_GROUPS : ROAD_GROUPS
   const total = street ? STREET_SIGNS.length : ROAD_SIGNS.length
 
@@ -102,18 +103,18 @@ export const RoadSignsView = () => {
   const cut = (id, records) => (filtering || groups.isOpen(id) ? records : records.slice(0, previewCount(records.length)))
 
   const open = openIn(place)
-  const home = open && [...ROAD_GROUPS, ...STREET_GROUPS].find(({ records }) => records.includes(open))
+  const home = open && [...ROAD_GROUPS, ...STREET_GROUPS, ...HISTORY_GROUPS].find(({ records }) => records.includes(open))
   // Back lands on the sign's card. One opened from a link may be past the few its group shows at first.
   const close = () => closeCard(open.key, () => {
     go({ ...place, sign: null, street: null })
-    if (!filtering && !cut(home.id, home.records).includes(open)) groups.reveal(home.id)
+    if (!timeline && !filtering && !cut(home.id, home.records).includes(open)) groups.reveal(home.id)
   })
   const step = useCallback((record) => go({ ...place, ...placeOf(record) }), [go, place])
 
   useEffect(() => { if (open) globalThis.scrollTo?.({ top: 0 }) }, [open])
 
   const missing = !open && Boolean(readAddressText('sign') || readAddressText('street'))
-  const heading = all.find(({ id }) => id === chosen)?.label
+  const heading = timeline ? 'Road sign timeline' : all.find(({ id }) => id === chosen)?.label
   usePageTitle(open ? [open.name, open.kind === 'sign' ? open.number : null] : missing ? 'Sign not found' : [heading, street && 'Street names'])
 
   if (open) {
@@ -139,22 +140,27 @@ export const RoadSignsView = () => {
     <section className="plates road-signs" aria-label="Road signs">
       {missing && <RecordNotFound noun="Sign" />}
       <DirectoryTools label="Find road signs" ref={tools}>
-        <Segmented compact ariaLabel="Which signs" options={MODES} value={street ? 'street' : 'road'}
-          onChange={(value) => go({ section: value === 'street' ? STREET_NAMES : null, family: null, sign: null, street: null })} />
-        <DirectorySearch label={street ? 'Search the street signs' : 'Search the road signs'} value={query} placeholder={street ? 'Kelowna, bridge, Robson…' : 'STOP, detour, W-001…'} onChange={setQuery} />
-        <DirectoryFilter label={street ? 'Region' : 'Section'} keepPlace value={chosen ?? ''} onChange={(value) => narrow(value || null)}>
+        <Segmented compact ariaLabel="Which signs" options={MODES} value={timeline ? 'timeline' : street ? 'street' : 'road'}
+          onChange={(value) => go({ section: value === 'timeline' ? TIMELINE : value === 'street' ? STREET_NAMES : null, family: null, sign: null, street: null })} />
+        <DirectorySearch label={timeline ? 'Search sign history' : street ? 'Search the street signs' : 'Search the road signs'} value={query} placeholder={timeline ? 'Year, school, SP-1…' : street ? 'Kelowna, bridge, Robson…' : 'STOP, detour, W-001…'} onChange={setQuery} />
+        {!timeline && <DirectoryFilter label={street ? 'Region' : 'Section'} keepPlace value={chosen ?? ''} onChange={(value) => narrow(value || null)}>
           <option value="">All</option>
           {all.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-        </DirectoryFilter>
+        </DirectoryFilter>}
       </DirectoryTools>
       <DirectoryStatus
-        count={`${filtering ? `${shown.toLocaleString('en-CA')} of ` : ''}${total.toLocaleString('en-CA')} ${street ? 'street signs' : 'road signs'}, redrawn`}
-        onClear={(chosen || query) && (() => { holdScroll(tools.current); setQuery(''); narrow(null) })} />
+        count={timeline ? `${events.length} dated entries · ${events.reduce((n, event) => n + event.records.length, 0)} historical drawings` : `${filtering ? `${shown.toLocaleString('en-CA')} of ` : ''}${total.toLocaleString('en-CA')} ${street ? 'street signs' : 'road signs'}`}
+        onClear={(chosen || query) && (() => { holdScroll(tools.current); setQuery(''); if (!timeline) narrow(null) })} />
 
       <h2 className="visually-hidden">Road signs</h2>
-      {shown === 0 && <p className="plates__empty" role="status">No drawn signs match {nothing}.</p>}
+      {timeline && <RoadHistory events={events} card={record => (
+        <SignCard key={record.key} record={record} cardRef={node => { cards.current[record.key] = node }}
+          href={searchFor({ view: 'road-signs', section: TIMELINE, sign: record.id })}
+          onOpen={() => go({ ...place, sign: record.id }, record.key)} />
+      )} />}
+      {(timeline ? !events.length : shown === 0) && <p className="plates__empty" role="status">No entries match {nothing}.</p>}
 
-      {listed.map(({ group, records, gaps }) => {
+      {!timeline && listed.map(({ group, records, gaps }) => {
         const some = cut(group.id, records)
         return (
           <section key={group.id} className="plates__family" aria-labelledby={`road-signs-${group.id}`}>

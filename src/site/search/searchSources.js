@@ -304,8 +304,8 @@ export const SEARCH_SOURCES = [
   {
     id: 'road-signs', label: 'Road signs', view: 'road-signs', needs: 'vite',
     load: async () => {
-      const { ROAD_GROUPS, STREET_GROUPS } = await import('../../road-signs/catalogue.js')
-      return [...ROAD_GROUPS, ...STREET_GROUPS].flatMap((group) => group.records.map((sign) => ({
+      const { ROAD_GROUPS, STREET_GROUPS, HISTORY_GROUPS } = await import('../../road-signs/catalogue.js')
+      return [...ROAD_GROUPS, ...STREET_GROUPS, ...HISTORY_GROUPS].flatMap((group) => group.records.map((sign) => ({
         id: sign.key, title: sign.name, subtitle: joined(sign.number, sign.kind === 'street' ? `Street names, ${group.label}` : group.label),
         keywords: [sign.text], to: { view: 'road-signs', [sign.kind]: sign.id }
       })))

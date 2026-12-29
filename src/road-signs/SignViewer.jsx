@@ -10,12 +10,22 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { OptionsMenu } from '../site/ui/OptionsMenu.jsx'
 import { Select } from '../site/ui/Select.jsx'
+import { Segmented } from '../site/Segmented.jsx'
+import { useArtwork } from './useArtwork.js'
+import { RelatedSigns } from './RoadHistory.jsx'
+import { Difference, MarkScores, percent } from './Overlap.jsx'
 import { embedFonts, showFonts } from './signFonts.js'
 
 /** The longer side of a saved PNG, in pixels. */
 const PNG_EDGE = 2400
 
-const percent = (share) => `${Math.round(share * 100)}%`
+const DISPLAY = [{ value: 'sign', label: 'Sign' }, { value: 'overlap', label: 'Overlap' }]
+
+const treatment = (record) => {
+  if (record.year) return record.year === '2000' ? 'Archive vector' : 'Historical reconstruction'
+  if (record.kind === 'street') return 'Street sign'
+  return record.match.method === 'vector' ? 'Catalogue vector' : 'Vector trace'
+}
 const EVIDENCE = { drawing: 'a published drawing', photograph: 'photographs', text: 'a written specification' }
 
 /** The sign as an SVG, or why these words cannot be set. */
@@ -31,40 +41,33 @@ const attempt = (record, values) => {
 const About = ({ record }) => (
   <>
     {record.description && <p>{datesInText(record.description)}</p>}
-    {record.kind === 'sign' ? (
-      <>
-        <h3>This drawing</h3>
-        <p>
-          Redrawn, not copied. Sizes, borders, colours, wording and plain shapes were measured from the ministry’s catalogue. The
-          lettering is Highway Gothic, or our own alphabet where the ministry uses Clearview, a licensed typeface.
-        </p>
-        {record.standIns.length > 0 && (
-          <>
-            <h3>Pictograms</h3>
-            <p>These stand in for the ministry’s own, which are not copied here, so they differ from the real sign:</p>
-            <ul>{record.standIns.map(({ name, from }) => <li key={name}>{name}: {from}</li>)}</ul>
-          </>
-        )}
-      </>
+    <h3>This drawing</h3>
+    {record.year ? (
+      <p>{record.year === '2000' ? 'The paths and colours come from the printed manual.' : 'The shapes and letters were reconstructed from the archive illustrations. Line weights and colours are approximate.'} A manual shows the design in print. It cannot establish when crews installed it.</p>
+    ) : record.kind === 'sign' ? (
+      <p>
+        {record.match.method === 'vector'
+          ? 'This drawing preserves the outlines of the ministry’s vector artwork.'
+          : 'The catalogue uses a bitmap for this face. The sign follows its ink contours, including the pictograms and printed lettering. Fine edges can differ.'}
+        {record.fields.length > 0 && ' Custom wording uses the sign library’s matching alphabet. The blank fields restore the printed example.'}
+      </p>
     ) : (
-      <>
-        <h3>This drawing</h3>
-        <p>Redrawn from {EVIDENCE[record.evidence]}{record.observed?.length ? ` (${record.observed.join(', ')})` : ''}. {datesInText(record.limitations)}</p>
-      </>
+      <p>Drawn from {EVIDENCE[record.evidence]}{record.observed ? ` (${record.observed})` : ''}. {datesInText(record.limitations)}</p>
     )}
     {record.match && (
       <>
         <h3>Overlap</h3>
         <p>
-          The drawing was laid over its source. {percent(record.match.overlap)} is the ink the two share, of all the ink in either, with nothing
-          moved to fit.{record.match.letters ? ` Letter by letter, each moved onto its counterpart, it is ${percent(record.match.letters)}.` : ''} Thin
-          lettering and stand-in pictograms score low even where the sign reads the same.
+          The reference example shares {percent(record.match.overlap)} of the ink in either image.
+          {record.match.file && ' Both drawings use the same crop at 200 dpi. The score counts ink of the same colour at the same position. Printing outlines and antialiasing can lower it.'}
+          {record.match.letters ? ` After aligning individual letters, the shape match is ${percent(record.match.letters)}.` : ''}
+          {record.fields.length > 0 && ' The score applies to the measured example only.'}
         </p>
       </>
     )}
     <h3>Use</h3>
     <p>
-      The designs belong to those who put up the signs. This is a picture for reference, not a pattern for making a sign for a road.
+      These drawings are for reference. Use the ministry’s current specifications for signs on a road.
     </p>
   </>
 )
@@ -79,7 +82,15 @@ const About = ({ record }) => (
  * @param {(record: object) => void} props.onOpen
  * @param {() => void} props.onClose
  */
-export const SignViewer = ({ record, group, position, previous, next, onOpen, onClose }) => {
+export const SignViewer = (props) => {
+  const { ready, failed } = useArtwork(props.record)
+  if (failed) return <p role="alert">This sign could not load. <button className="button" onClick={props.onClose}>All signs</button></p>
+  return ready ? <LoadedSign {...props} /> : <p role="status">Loading sign…</p>
+}
+
+function LoadedSign({ record, group, position, previous, next, onOpen, onClose }) {
+  const [display, setDisplay] = useState('sign')
+  const [area, setArea] = useState(null)
   const [values, setValues] = useState(record.example)
   const [status, setStatus] = useState(null)
   const drawn = useMemo(() => attempt(record, values), [record, values])
@@ -116,6 +127,11 @@ export const SignViewer = ({ record, group, position, previous, next, onOpen, on
     }
   }, [svg, fonts, size, record])
 
+  const measured = record.fitsSample ? record.fitsSample(values) : record.fields.every(field => {
+    const value = values[field.key]?.trim()
+    return !value || value === field.placeholder
+  })
+  const difference = display === 'overlap' && measured
   const blocked = Boolean(drawn.problem || status?.busy)
   const example = record.examples?.findIndex((one) => Object.keys({ ...one, ...values }).every((key) => one[key] === values[key])) ?? -1
 
@@ -139,6 +155,7 @@ export const SignViewer = ({ record, group, position, previous, next, onOpen, on
           <div className="plate__stage-inner">
             <div className="plate__shown">
               <div className="plate__tools">
+                {record.match?.file && measured && <Segmented compact ariaLabel="Show sign or overlap" options={DISPLAY} value={display} onChange={value => { setArea(null); setDisplay(value) }} />}
                 <OptionsMenu label="Sign options">
                   <div className="field plate__downloads" role="group" aria-label="Download">
                     <span className="field__label">Download</span>
@@ -149,7 +166,8 @@ export const SignViewer = ({ record, group, position, previous, next, onOpen, on
                 </OptionsMenu>
               </div>
               <div className="plate__art-frame">
-                <div className="plate__art" role="img" aria-label={`${record.name}, redrawn`} dangerouslySetInnerHTML={{ __html: svg }} />
+                {difference ? <Difference record={record} active={area} onSelect={setArea} /> :
+                  <div className="plate__art" role="img" aria-label={record.name} dangerouslySetInnerHTML={{ __html: svg }} />}
               </div>
             </div>
           </div>
@@ -162,8 +180,9 @@ export const SignViewer = ({ record, group, position, previous, next, onOpen, on
           </div>
           <p className="plate__meta">
             {[record.kind === 'sign' && record.number, group.label, record.kind === 'street' && record.number].filter(Boolean).join(' · ')}
-            <span className="plates__status">{record.standIns?.length ? 'Redrawn, stand-in pictograms' : 'Redrawn'}</span>
+            <span className="plates__status">{treatment(record)}</span>
           </p>
+          {record.description && record.year && <p className="plate__note">{datesInText(record.description)}</p>}
           {record.note && <p className="plate__note">{record.note}</p>}
 
           {(record.fields.length > 0 || record.examples?.length > 1) && (
@@ -190,13 +209,17 @@ export const SignViewer = ({ record, group, position, previous, next, onOpen, on
           )}
           {drawn.problem && <p className="plate__invalid" role="alert">{drawn.problem}</p>}
 
-          <dl className="road-sign__facts">
-            <div><dt>Size</dt><dd>{size.width} × {size.height} mm</dd></div>
+          {(record.measured !== false || record.match) && <dl className="road-sign__facts">
+            {record.measured !== false && <div><dt>Size</dt><dd>{size.width} × {size.height} mm</dd></div>}
             {record.sizes?.length > 1 && (
               <div><dt>Also made</dt><dd>{record.sizes.slice(1).map(({ code, width, height }) => <span key={code}>{width} × {height} mm ({code})</span>)}</dd></div>
             )}
-            {record.match && <div><dt>Overlap</dt><dd>{percent(record.match.overlap)} of the ink matches the source</dd></div>}
-          </dl>
+            {record.match && measured && <div><dt>Overlap</dt><dd>{percent(record.match.overlap)} of the ink matches the source</dd></div>}
+          </dl>}
+          {record.kind === 'street' && !record.match && <p className="plate__note">{datesInText(record.limitations)}</p>}
+          {record.match && !measured && <button className="button button--ghost"
+            onClick={() => setValues(record.match.sample ?? record.example)}>Show measured example</button>}
+          {difference && <MarkScores match={record.match} active={area} onSelect={setArea} />}
 
           <div>
             <h3>{record.sources.length > 1 ? 'Sources' : 'Source'}</h3>
@@ -206,6 +229,7 @@ export const SignViewer = ({ record, group, position, previous, next, onOpen, on
           </div>
         </aside>
       </div>
+      {record.kind === 'sign' && <RelatedSigns record={record} />}
     </section>
   )
 }

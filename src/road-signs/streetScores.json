@@ -1,0 +1,542 @@
+{
+  "bc-ministry": {
+    "id": "bc-ministry",
+    "label": "Highway side road (G-007-1)",
+    "sample": {
+      "name": "Chu Chua Road"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=11",
+    "beforeOverlap": 0.313,
+    "beforeLetters": 0.818,
+    "overlap": 0.99,
+    "letters": 0.99,
+    "worst": 0.983,
+    "note": "Guide Signs, page 11, image 0 (pdfimages -j) The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-ministry-overhead": {
+    "id": "bc-ministry-overhead",
+    "label": "Signal arm (G-007-2)",
+    "sample": {
+      "name": "Coldstream Road"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=11",
+    "beforeOverlap": 0.787,
+    "beforeLetters": 0.885,
+    "overlap": 0.984,
+    "letters": 0.986,
+    "worst": 0.976,
+    "note": "Guide Signs, page 11, image 1 (pdfimages -j) The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-ministry-directions": {
+    "id": "bc-ministry-directions",
+    "label": "Signal arm, two streets (G-007-3)",
+    "sample": {
+      "name": "Pacific Way",
+      "name2": "Beach Road"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=12",
+    "beforeOverlap": 0.82,
+    "beforeLetters": 0.872,
+    "overlap": 0.99,
+    "letters": 0.987,
+    "worst": 0.975,
+    "note": "Guide Signs, page 12, image 2 (pdfimages -j) The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-ministry-ahead": {
+    "id": "bc-ministry-ahead",
+    "label": "Street ahead (G-008-1)",
+    "sample": {
+      "name": "McBride Drive"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=14",
+    "beforeOverlap": 0.83,
+    "beforeLetters": 0.889,
+    "overlap": 0.993,
+    "letters": 0.992,
+    "worst": 0.98,
+    "note": "Guide Signs, page 14, image 7 (pdfimages -j) The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-ministry-ahead-directions": {
+    "id": "bc-ministry-ahead-directions",
+    "label": "Streets ahead (G-008-2)",
+    "sample": {
+      "name": "Pacific Way",
+      "name2": "Beach Avenue"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/guide_signs.pdf#page=14",
+    "beforeOverlap": 0.751,
+    "beforeLetters": 0.881,
+    "overlap": 0.981,
+    "letters": 0.983,
+    "worst": 0.966,
+    "note": "Guide Signs, page 14, image 6 (pdfimages -j) The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-structure": {
+    "id": "bc-structure",
+    "label": "Bridge name (I-003)",
+    "sample": {
+      "name": "Alexandra Bridge"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/information_signs.pdf#page=17",
+    "beforeOverlap": 0.83,
+    "beforeLetters": 0.945,
+    "overlap": 0.981,
+    "letters": 0.983,
+    "worst": 0.963,
+    "note": "Information Signs, page 17, image 0 (pdfimages -j) The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-river": {
+    "id": "bc-river",
+    "label": "River name (I-003)",
+    "sample": {
+      "name": "Bonaparte River"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/standard-traffic-signs/information_signs.pdf#page=17",
+    "beforeOverlap": 0.717,
+    "beforeLetters": 0.931,
+    "overlap": 0.984,
+    "letters": 0.986,
+    "worst": 0.972,
+    "note": "Information Signs, page 17, image 1 (pdfimages -j) The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-creek-1955": {
+    "id": "bc-creek-1955",
+    "label": "Creek name, 1955 (G-13)",
+    "sample": {
+      "name": "Stawamus River"
+    },
+    "status": "traced",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/reports-and-reference/reports-and-studies/external-links-for-tranbc-historical-references/1955-bc-manual-standard-traffic-control-devices-superceded.pdf#page=248",
+    "beforeOverlap": 0.224,
+    "beforeLetters": 0.528,
+    "overlap": 0.986,
+    "letters": 0.99,
+    "worst": 0.981,
+    "note": "PDF p. 248, G-13, Stawamus River. Compare inside drafting outline because specification states no border. The trace applies to this wording only. Other names use the editable lettering model."
+  },
+  "bc-town-1955": {
+    "id": "bc-town-1955",
+    "label": "Entering a town, 1955 (G-22)",
+    "sample": {},
+    "status": "unverified",
+    "sourceType": "manual",
+    "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/reports-and-reference/reports-and-studies/external-links-for-tranbc-historical-references/1955-bc-manual-standard-traffic-control-devices-superceded.pdf#page=263",
+    "beforeOverlap": null,
+    "beforeLetters": null,
+    "overlap": null,
+    "letters": null,
+    "worst": null,
+    "note": "The 1955 manual shows a template on PDF page 263. Sampleton is a demonstration name."
+  },
+  "vancouver": {
+    "id": "vancouver",
+    "label": "Vancouver",
+    "sample": {
+      "name": "Trutch Street",
+      "block": 1900
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://globalnews.ca/news/9043277/",
+    "beforeOverlap": 0.391,
+    "beforeLetters": 0.803,
+    "overlap": 0.391,
+    "letters": 0.803,
+    "worst": 0.189,
+    "note": "Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "vancouver-capitals": {
+    "id": "vancouver-capitals",
+    "label": "Vancouver · Capitals",
+    "sample": {
+      "name": "Robson Street",
+      "block": 1100
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://commons.wikimedia.org/wiki/File:Robson_Street_Sign_-_West_End_-_Vancouver_BC_-_Canada.jpg",
+    "beforeOverlap": 0.496,
+    "beforeLetters": 0.771,
+    "overlap": 0.496,
+    "letters": 0.771,
+    "worst": 0.73,
+    "note": "Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "surrey": {
+    "id": "surrey",
+    "label": "Surrey",
+    "sample": {
+      "name": "55 Avenue",
+      "name2": "Woodward Way"
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://www.surrey.ca/sites/default/files/corporate-reports/CR_2026-R099.pdf#page=6",
+    "beforeOverlap": 0.56,
+    "beforeLetters": 0.795,
+    "overlap": 0.56,
+    "letters": 0.795,
+    "worst": 0.712,
+    "note": "Surrey Corporate Report 2026-R099, page 6, Figure 1, pdftoppm -r 300, cut inside its outline"
+  },
+  "richmond-bc": {
+    "id": "richmond-bc",
+    "label": "Richmond",
+    "sample": {},
+    "status": "unverified",
+    "sourceType": "photo",
+    "source": "https://www.richmond-news.com/local-news/steven-point-honoured-at-richmond-street-named-after-him-5316313",
+    "beforeOverlap": null,
+    "beforeLetters": null,
+    "overlap": null,
+    "letters": null,
+    "worst": null,
+    "note": "The source site returned HTTP 403. The previously reported overlap could not be checked."
+  },
+  "north-vancouver-district": {
+    "id": "north-vancouver-district",
+    "label": "District of North Vancouver · Former",
+    "sample": {
+      "name": "Berkley Road",
+      "block": 1800
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://www.32auctions.com/organizations/63963/auctions/96621/auction_items/2762569",
+    "beforeOverlap": 0.493,
+    "beforeLetters": 0.81,
+    "overlap": 0.493,
+    "letters": 0.81,
+    "worst": 0.763,
+    "note": "Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "west-vancouver": {
+    "id": "west-vancouver",
+    "label": "West Vancouver",
+    "sample": {},
+    "status": "unverified",
+    "sourceType": "photo",
+    "source": "https://commons.wikimedia.org/wiki/File:Westhill_Way_-_West_Vancouver_(6978573013).jpg",
+    "beforeOverlap": null,
+    "beforeLetters": null,
+    "overlap": null,
+    "letters": null,
+    "worst": null,
+    "note": "The photograph clips a corner of the Westhill Drive blade. The bracket also covers its edge."
+  },
+  "chilliwack": {
+    "id": "chilliwack",
+    "label": "Chilliwack",
+    "sample": {
+      "name": "Trutch Avenue"
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://fvcurrent.com/p/trutch-avenue-chilliwack-renaming",
+    "beforeOverlap": 0.161,
+    "beforeLetters": 0.572,
+    "overlap": 0.161,
+    "letters": 0.572,
+    "worst": 0.243,
+    "note": "The complete Trutch Avenue blade crosses the partially covered Vicars example. A strongly oblique view. The photo is rectified to the nominal drawn blade aspect ratio because perspective compresses its length. Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "victoria": {
+    "id": "victoria",
+    "label": "Victoria",
+    "sample": {
+      "name": "Su'it Street",
+      "name2": "səʔít (say-EET)",
+      "block": 500
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://capitaldaily.ca/news/victoria-officially-renames-trutch-street-to-suit-street",
+    "beforeOverlap": 0.514,
+    "beforeLetters": 0.697,
+    "overlap": 0.514,
+    "letters": 0.697,
+    "worst": 0.352,
+    "note": "Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "victoria-downtown": {
+    "id": "victoria-downtown",
+    "label": "Victoria · Downtown",
+    "sample": {
+      "name": "Government Street",
+      "block": 1400
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://cheknews.ca/downtown-victoria-street-signs-with-bastion-icon-being-replaced-over-time-for-legibility-913955/",
+    "beforeOverlap": 0.305,
+    "beforeLetters": 0.695,
+    "overlap": 0.305,
+    "letters": 0.695,
+    "worst": 0.345,
+    "note": "Government Street blade. The bottom rail and mounting bolts are masked. The photo is rectified to the nominal drawn blade aspect ratio because perspective compresses its length. Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "oak-bay": {
+    "id": "oak-bay",
+    "label": "Oak Bay",
+    "sample": {
+      "name": "Wilmot Place",
+      "block": 1500
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://oakbaynews.com/2026/11/16/oak-bay-greenlights-street-naming-renaming-policy/",
+    "beforeOverlap": 0.351,
+    "beforeLetters": 0.484,
+    "overlap": 0.351,
+    "letters": 0.484,
+    "worst": 0.067,
+    "note": "Wilmot Place. Mounting hardware partly covers the edge. The photo is rectified to the nominal drawn blade aspect ratio because perspective compresses its length. Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "view-royal": {
+    "id": "view-royal",
+    "label": "View Royal",
+    "sample": {
+      "name": "Barker Road",
+      "district": "No Exit"
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://www.viewroyal.ca/assets/Town~Hall/Bylaws/985%20-%20Subdivision%20and%20Servicing%20Bylaw.pdf#page=61",
+    "beforeOverlap": 0.541,
+    "beforeLetters": 0.76,
+    "overlap": 0.541,
+    "letters": 0.76,
+    "worst": 0.624,
+    "note": "The drawing is set in MS Gothic, a font substitution. Compare the layout, not the letters."
+  },
+  "view-royal-private": {
+    "id": "view-royal-private",
+    "label": "View Royal · Private road",
+    "sample": {
+      "name": "Carly Lane",
+      "district": "No Exit"
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://www.viewroyal.ca/assets/Town~Hall/Bylaws/985%20-%20Subdivision%20and%20Servicing%20Bylaw.pdf#page=61",
+    "beforeOverlap": 0.61,
+    "beforeLetters": 0.763,
+    "overlap": 0.61,
+    "letters": 0.763,
+    "worst": 0.484,
+    "note": "The drawing is set in MS Gothic, a font substitution. Compare the layout, not the letters."
+  },
+  "nanaimo": {
+    "id": "nanaimo",
+    "label": "Nanaimo",
+    "sample": {},
+    "status": "unverified",
+    "sourceType": "drawing",
+    "source": "https://www.nanaimo.ca/docs/doing-business/engineering-standards/section-8.pdf",
+    "beforeOverlap": null,
+    "beforeLetters": null,
+    "overlap": null,
+    "letters": null,
+    "worst": null,
+    "note": "Section 8 provides dimensions and lettering specifications without a matching Commercial Street illustration."
+  },
+  "nanaimo-overhead": {
+    "id": "nanaimo-overhead",
+    "label": "Nanaimo · Overhead",
+    "sample": {},
+    "status": "unverified",
+    "sourceType": "drawing",
+    "source": "https://www.nanaimo.ca/docs/doing-business/engineering-standards/section-8.pdf",
+    "beforeOverlap": null,
+    "beforeLetters": null,
+    "overlap": null,
+    "letters": null,
+    "worst": null,
+    "note": "Section 8 provides dimensions and lettering specifications without a matching Bowen Road illustration."
+  },
+  "kelowna": {
+    "id": "kelowna",
+    "label": "Kelowna",
+    "sample": {
+      "name": "Sample Road",
+      "block": 1800
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://hdp-ca-prod-app-kelowna-involved-files.s3.ca-central-1.amazonaws.com/7116/8310/2842/0017714dec1855bde5cfad79c8c4c9f6_Schedule_5_Standard_Details.pdf#page=19",
+    "beforeOverlap": 0.606,
+    "beforeLetters": 0.886,
+    "overlap": 0.606,
+    "letters": 0.886,
+    "worst": 0.818,
+    "note": "Kelowna Schedule 5 Standard Details, page 19 (SS-R62), pdftoppm -r 500, cut to the sign"
+  },
+  "kelowna-oversize": {
+    "id": "kelowna-oversize",
+    "label": "Kelowna · Oversize",
+    "sample": {
+      "name": "Sample Road",
+      "block": 1800
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://hdp-ca-prod-app-kelowna-involved-files.s3.ca-central-1.amazonaws.com/7116/8310/2842/0017714dec1855bde5cfad79c8c4c9f6_Schedule_5_Standard_Details.pdf#page=19",
+    "beforeOverlap": 0.782,
+    "beforeLetters": 0.885,
+    "overlap": 0.782,
+    "letters": 0.885,
+    "worst": 0.788,
+    "note": "Kelowna Schedule 5 Standard Details, page 19 (SS-R62), pdftoppm -r 500, cut to the sign"
+  },
+  "kelowna-advance": {
+    "id": "kelowna-advance",
+    "label": "Kelowna · Advance",
+    "sample": {
+      "name": "Sample Road"
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://hdp-ca-prod-app-kelowna-involved-files.s3.ca-central-1.amazonaws.com/7116/8310/2842/0017714dec1855bde5cfad79c8c4c9f6_Schedule_5_Standard_Details.pdf#page=19",
+    "beforeOverlap": 0.797,
+    "beforeLetters": 0.878,
+    "overlap": 0.797,
+    "letters": 0.878,
+    "worst": 0.758,
+    "note": "Kelowna Schedule 5 Standard Details, page 19 (SS-R62), pdftoppm -r 500, cut to the sign"
+  },
+  "kelowna-overhead": {
+    "id": "kelowna-overhead",
+    "label": "Kelowna · Signal arm",
+    "sample": {
+      "name": "Sample Road",
+      "block": 1800
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://hdp-ca-prod-app-kelowna-involved-files.s3.ca-central-1.amazonaws.com/7116/8310/2842/0017714dec1855bde5cfad79c8c4c9f6_Schedule_5_Standard_Details.pdf#page=19",
+    "beforeOverlap": 0.774,
+    "beforeLetters": 0.708,
+    "overlap": 0.774,
+    "letters": 0.708,
+    "worst": 0.102,
+    "note": "Kelowna Schedule 5 Standard Details, page 19 (SS-R62), pdftoppm -r 500, cut to the sign"
+  },
+  "kamloops": {
+    "id": "kamloops",
+    "label": "Kamloops",
+    "sample": {
+      "name": "St Paul Street",
+      "block": 200
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Paul_Street_at_3rd._Avenue,_Kamloops.jpg",
+    "beforeOverlap": 0.326,
+    "beforeLetters": 0.706,
+    "overlap": 0.326,
+    "letters": 0.706,
+    "worst": 0.614,
+    "note": "Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "prince-george": {
+    "id": "prince-george",
+    "label": "Prince George",
+    "sample": {},
+    "status": "unverified",
+    "sourceType": "photo",
+    "source": "https://www.princegeorgecitizen.com/local-news/city-of-prince-george-officially-replaces-ogrady-road-sign-7406612",
+    "beforeOverlap": null,
+    "beforeLetters": null,
+    "overlap": null,
+    "letters": null,
+    "worst": null,
+    "note": "The source site returned HTTP 403. No usable photograph was retrieved."
+  },
+  "vancouver-pair": {
+    "id": "vancouver-pair",
+    "label": "Vancouver · šxʷməθkʷəy̓əmasəm Street",
+    "sample": {
+      "name": "šxʷməθkʷəy̓əmasəm Street",
+      "name2": "Musqueamview Street",
+      "block": 2600
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://globalnews.ca/news/11252350/",
+    "beforeOverlap": 0.342,
+    "beforeLetters": 0.421,
+    "overlap": 0.342,
+    "letters": 0.421,
+    "worst": 0.09,
+    "note": "Musqueamview Street pair. The shorter blade leaves the lower right empty. The mounting bracket is masked. Rectified to the nominal drawn blade aspect ratio. Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "ubc-vancouver": {
+    "id": "ubc-vancouver",
+    "label": "UBC Vancouver",
+    "sample": {
+      "name": "University Boulevard",
+      "name2": "šxʷyəθəstəm",
+      "name3": "place for traditional instruction",
+      "block": 6200
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://globalnews.ca/news/4123527/ubc-unveils-first-nation-street-signs-on-point-grey-campus",
+    "beforeOverlap": 0.386,
+    "beforeLetters": 0.767,
+    "overlap": 0.386,
+    "letters": 0.767,
+    "worst": 0.558,
+    "note": "Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  },
+  "ubc-okanagan": {
+    "id": "ubc-okanagan",
+    "label": "UBC Okanagan",
+    "sample": {
+      "name": "Alumni Avenue",
+      "name2": "np̕aƛ̕mqsts iʔ scmaʔmayaʔs",
+      "name3": "graduated with higher learning"
+    },
+    "status": "measured",
+    "sourceType": "drawing",
+    "source": "https://ok.ubc.ca/about/indigenous-engagement/",
+    "beforeOverlap": 0.462,
+    "beforeLetters": 0.807,
+    "overlap": 0.462,
+    "letters": 0.807,
+    "worst": 0.643,
+    "note": ""
+  },
+  "ucluelet": {
+    "id": "ucluelet",
+    "label": "Ucluelet",
+    "sample": {
+      "name": "Peninsula Road",
+      "name2": "y̓učkw̓anim t̓ašii"
+    },
+    "status": "measured",
+    "sourceType": "photo",
+    "source": "https://todayinbc.com/2022/08/03/ucluelet-unveils-new-bilingual-nuu-chah-nulth-english-street-signs/",
+    "beforeOverlap": 0.271,
+    "beforeLetters": 0.63,
+    "overlap": 0.271,
+    "letters": 0.63,
+    "worst": 0.099,
+    "note": "Peninsula Road, small photo. Mount obscures part of the lower edge. Rectified to the nominal drawn blade aspect ratio. Photo overlap is sensitive to perspective, hardware, lighting and the selected corners."
+  }
+}

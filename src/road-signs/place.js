@@ -4,6 +4,7 @@
 
 /** The section of street-name signs, beside the ministry catalogue's own thirteen. */
 export const STREET_NAMES = 'street-names'
+export const TIMELINE = 'timeline'
 
 /**
  * @param {string} search The address's query string.
@@ -13,11 +14,12 @@ export const readSignPlace = (search, { sections, families, findSign, streets })
   const params = new URLSearchParams(search)
   const one = (list, key) => list.find(({ id }) => id === params.get(key))?.id ?? null
   // A size's own number (R-001-1) opens the sign it is a size of.
-  const sign = params.get('sign') ? findSign(params.get('sign'))?.id ?? null : null
+  const selected = params.get('sign') ? findSign(params.get('sign')) : null
+  const sign = selected?.id ?? null
   const street = sign ? null : one(streets, 'street')
   const names = !sign && (Boolean(street) || params.get('section') === STREET_NAMES)
   return {
-    section: names ? STREET_NAMES : one(sections, 'section'),
+    section: names ? STREET_NAMES : selected?.year || params.get('section') === TIMELINE ? TIMELINE : one(sections, 'section'),
     family: names ? one(families, 'family') : null,
     sign,
     street

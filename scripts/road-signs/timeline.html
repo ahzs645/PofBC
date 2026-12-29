@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>British Columbia road signs · 1927–2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142e40;background:#f6f5f1;font:16px/1.53 system-ui,sans-serif}
+header{color:white;background:#152e41;border-top:6px solid #f9c840}
+header>div,main{max-width:1160px;margin:auto;padding:34px clamp(15px,4vw,54px)}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;line-height:1.15;margin:.15em 0 .35em}
+h2{font-size:clamp(20px,2.6vw,26px);line-height:1.2;letter-spacing:-.025em}p{max-width:72ch}
+header p{color:#d9e2e9}header small{color:#ffcf54;text-transform:uppercase;letter-spacing:.16em;font-weight:700}
+#school{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 0}
+button,input,a,select{font:inherit}a{color:#17587d;text-underline-offset:3px}
+button{cursor:pointer;color:#173247}
+.plate{display:flex;flex-direction:column;align-items:stretch;text-align:left;border:1px solid #d8ddde;border-radius:11px;background:white;padding:11px;gap:6px;min-width:0;transition:transform .18s}
+.plate:hover,.plate:focus-visible{transform:translateY(-3px);border-color:#1f597a;box-shadow:0 5px 8px #17324714}
+.plate img{display:block;width:100%;object-fit:contain;height:125px;background:#f9f9f7;padding:9px;border-radius:6px}
+.plate strong{font-size:14px;line-height:1.3}.plate small,article small{color:#566977;font-size:12px;display:block}
+#school .plate img{height:clamp(86px,13vw,150px)}#school .plate{text-align:center;padding:10px}
+#school .plate small{font-weight:700}
+#tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+input,select,.close{min-width:0;border:1px solid #bac9cf;padding:9px 14px;border-radius:9px;background:white;color:#183044}
+input{flex:1 1 200px}output{font-size:14px;color:#465f70}
+article{display:grid;grid-template-columns:180px 1fr;position:relative}
+article>div{position:relative;padding:0 0 40px 32px;border-left:2px solid #c1cfd2}
+article:last-child>div{border:0;padding-bottom:12px}
+article>div:before{content:'';display:block;width:12px;height:12px;border:3px solid #162f43;background:#fccb45;position:absolute;top:6px;left:-10px;border-radius:50%}
+article p{margin:10px 0 14px}time{font-size:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:12px;margin-bottom:16px}
+.references{font-size:13px}.related{background:transparent;color:#17587d;border:0;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid #ced6d4;padding-top:24px;font-size:14px}
+dialog{border:0;border-radius:14px;width:min(880px,96vw);max-height:92dvh;color:inherit;padding:22px}
+dialog::backdrop{background:#0c2638ad}dialog header{background:white;border:0;display:flex;justify-content:space-between;align-items:center;color:#173247;margin-bottom:18px}
+#detail{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+#detail img{display:block;width:100%;height:clamp(160px,34vh,370px);background:#f4f5f2;padding:18px;object-fit:contain;border-radius:9px}
+#detail h3{margin:12px 0 4px;font-size:18px}#detail p{font-size:14px;margin:8px 0}#detail a{margin-right:14px}
+@media(max-width:660px){#school{grid-template-columns:repeat(2,1fr);gap:9px}article{grid-template-columns:1fr;margin-left:6px}article>div{padding:0 0 28px 20px}article>aside{padding-left:22px;margin-bottom:8px}article small{display:inline-block;margin-left:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.plate img{height:100px}.plate{padding:7px}.plate small{margin:0}.plate strong{font-size:13px}}
+@media print{#tools,dialog{display:none}article,.plate{break-inside:avoid}header{background:white;color:#142e40}header p,header small{color:inherit}}
+</style>
+<header><div>
+<small>British Columbia · 1927–2026</small>
+<h1>How road signs changed</h1>
+<p>Follow the school warning from a triangle with a 10 mph tab to the fluorescent pentagon. Select a sign to see its source and compare related designs.</p>
+<div id="school"></div>
+</div></header>
+<main>
+<div id="tools">
+<input type="search" aria-label="Search timeline" placeholder="Find a year, sign number or subject">
+<select aria-label="Filter timeline"><option value="">All entries</option><option value="drawings">With drawings</option><option value="school">School warnings</option></select>
+<output></output></div>
+<section id="events" aria-label="Timeline"></section>
+<footer><p>The date on a manual tells us when the illustration was published. It may precede or follow installation on the road. Approvals, catalogue changes and legal dates are identified separately. Comparisons connect signs by subject or code. Numbers can change meaning.</p></footer>
+</main>
+<dialog aria-labelledby="caption"><header><h2 id="caption">Sign details</h2><button class="close">Close</button></header><div id="detail"></div></dialog>
+<script>
+const {events,signs}=/*DATA*/
+const $=s=>document.querySelector(s)
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const link=(source,label)=>'<a target="_blank" rel="noopener" href="'+esc(source)+'">'+esc(label)+'</a>'
+function card(id,caption){
+  const sign=signs[id]
+  return '<button class="plate" data-open="'+esc(id)+'"><img alt="" src="'+sign.image+'"><strong>'+esc(caption||sign.name)+'</strong><small>'+esc(caption?(sign.year||'2026'):id)+'</small></button>'
+}
+$('#school').innerHTML=[['1927-5','10 miles per hour'],['1938-school','15 miles per hour'],['2000-SP-1','White figures on blue'],['PS-001','Fluorescent yellow-green']].map(([id,label])=>card(id,label)).join('')
+function render(){
+  const filter=$('select').value
+  const terms=$('input').value.toLowerCase().trim().split(/\s+/)
+  const found=events.filter(e=>{
+    if(filter==='drawings'&&!e.plates.length)return false
+    const words=[e.title,e.body,e.date,e.dateNote,...e.links,...e.plates.flatMap(id=>[id,signs[id].name,signs[id].related,signs[id].note])].join(' ').toLowerCase()
+    if(filter==='school'&&!words.includes('school'))return false
+    return terms.every(word=>words.includes(word))
+  })
+  $('output').textContent=found.length+' entries · '+found.reduce((sum,e)=>sum+e.plates.length,0)+' drawings'
+  $('#events').innerHTML=found.map(e=>'<article><aside><time>'+esc(e.date)+'</time><small>'+esc(e.dateNote)+'</small></aside><div><h2>'+esc(e.title)+'</h2><p>'+esc(e.body)+'</p>'+
+    (e.plates.length?'<div class="grid">'+e.plates.map(id=>card(id)).join('')+'</div>':'')+
+    '<div class="references">'+(e.links.length?'Compare '+e.links.map(id=>'<button class="related" data-open="'+esc(id)+'">'+esc(id)+'</button>').join(' ')+'<br>':'')+
+    e.sources.map(s=>link(s.url,s.title)).join(' · ')+'</div></div></article>').join('')
+}
+function detail(id){
+  const s=signs[id]
+  const treatment=s.year?(s.method==='vector'?'Archive vector':'Historical reconstruction'):(s.method==='trace'?'Catalogue trace':'Catalogue vector')
+  return '<div><img alt="'+esc(s.name)+'" src="'+s.image+'"><h3>'+esc(s.name)+'</h3><small>'+esc(id)+' · '+treatment+'</small><p>'+esc(s.note)+'</p>'+
+    link(s.source,'Open source')+'<a download="'+esc(s.svg.slice(4))+'" href="'+s.image+'">Save SVG</a></div>'
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-open]')
+  if(!button)return
+  const id=button.dataset.open,other=signs[id].related
+  $('#caption').textContent=other?'Historical and current signs':'Sign details'
+  $('#detail').innerHTML=detail(id)+(other?detail(other):'')
+  $('dialog').showModal()
+  $('dialog').scrollTop=0
+})
+$('.close').onclick=()=>$('dialog').close()
+$('input').oninput=$('select').onchange=render
+render()
+</script>
+</html>
