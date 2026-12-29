@@ -852,7 +852,8 @@ loading and viewer, given a catalogue. A sign is added as a poster is: its drawi
 
 The search looks in numbers, titles and the words on the signs. Under each group is a list of what is known but not drawn, with the
 reason. A sign's page has fields for a speed, distance or name, PNG and SVG downloads, its sizes, its source, and its **overlap**:
-the share of ink the drawing and its source have in common, with nothing moved to fit. Addresses: `?view=road-signs&section=warning`,
+the share of ink the drawing and its source have in common, with nothing moved to fit. Signs share their blanks, arrows, shapes and
+lettering, and a sign shown on another is that sign, so a correction to one reaches all of them. Addresses: `?view=road-signs&section=warning`,
 `&sign=R-001-u` (or the number of any of its sizes), `&section=street-names&family=island`, `&street=victoria`.
 
 These are redrawings, and the page says so. The Province does not allow its material to be reproduced without written permission, so
@@ -861,8 +862,8 @@ one is labelled *stand-in pictograms*. The designs stay their owners', and none 
 
 The view (`src/road-signs/`) is the site's chrome, in the licence plates' layout and styles. `catalogue.js` turns the library's two
 catalogues into one kind of record, `place.js` reads the address and `signFonts.js` loads the few typefaces some street signs need.
-Vite aliases `sheetmetalsigns/bc` and `sheetmetalsigns/roads` to the submodule's source. The road sign data is about a megabyte,
-loaded when the view or the site search is first opened. `src/road-signs/roadSigns.test.js` draws every sign. To correct a sign, edit it
+Vite aliases `sheetmetalsigns/bc` and `sheetmetalsigns/roads` to the submodule's source. The road sign data is about half a
+megabyte, loaded when the view or the site search is first opened. `src/road-signs/roadSigns.test.js` draws every sign. To correct a sign, edit it
 in sheetmetalsigns (`src/roads/` or `src/bcTowns.ts`), push, and take the new commit:
 
 ```

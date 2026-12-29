@@ -50,7 +50,7 @@ test('a field changes the drawing, and one left empty shows the example', { skip
   assert.ok(fillable.length > 100)
   for (const { key, fields, draw } of fillable) {
     for (const field of fields) {
-      assert.notEqual(draw({ [field.key]: '7' }), draw({}), `${key} ${field.key}`)
+      assert.notEqual(draw({ [field.key]: field.placeholder === '7' ? '3' : '7' }), draw({}), `${key} ${field.key}`)
       assert.equal(draw({ [field.key]: '' }), draw({}), key)
       assert.doesNotMatch(field.label, /undefined|^[a-z]/)
     }
@@ -74,6 +74,7 @@ test('the search looks in numbers, titles and wording, and says what is not draw
   const ids = (place, query) => groupsFor(place, query).flatMap(({ records }) => records.map(({ id }) => id))
   assert.ok(ids({}, 'r-001-u').includes('R-001-u'))
   assert.ok(ids({}, 'stop').includes('R-001-u'))
+  assert.ok(ids({}, 'artisan carver').includes('SA-W21'), 'the words of a sign shown on another')
   assert.deepEqual(ids({ section: STREET_NAMES }, 'gránville'), ['vancouver'])
   assert.deepEqual(ids({ section: STREET_NAMES, family: 'island' }, 'granville'), [])
   const gap = groupsFor({ section: 'regulatory' })[0].gaps[0].signs[0]
