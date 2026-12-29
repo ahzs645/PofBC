@@ -23,6 +23,9 @@ const brandkit = (path) => fileURLToPath(new URL(`./vendor/brandkit/${path}`, im
 // with this app's three.js. Its fonts come from the @fontsource
 // packages this app installs at PlateForge's pinned versions.
 const plateforge = (entry) => fileURLToPath(new URL(`./vendor/plateforge/src/embed/${entry}`, import.meta.url))
+// sheetmetalsigns (road and street-name signs, drawn from data) is a submodule aliased the same way: its
+// British Columbia entry alone, and the ministry's road sign catalogue. It has no packages to install.
+const sheetmetalsigns = (entry) => fileURLToPath(new URL(`./vendor/sheetmetalsigns/src/${entry}`, import.meta.url))
 // Only the framework-independent physical preview: no second React, Fabric or printer app bundle.
 const templatePrinter = (entry) => fileURLToPath(new URL(`./vendor/template-printer/frontend/src/embed/${entry}`, import.meta.url))
 
@@ -51,6 +54,8 @@ export default defineConfig(({ command }) => ({
       { find: /^plateforge\/bc$/, replacement: plateforge('bc.ts') },
       { find: /^plateforge\/model$/, replacement: plateforge('model.ts') },
       { find: /^plateforge$/, replacement: plateforge('index.ts') },
+      { find: /^sheetmetalsigns\/bc$/, replacement: sheetmetalsigns('british-columbia.ts') },
+      { find: /^sheetmetalsigns\/roads$/, replacement: sheetmetalsigns('roads.ts') },
       { find: /^template-printer\/laminated$/, replacement: templatePrinter('laminated.ts') },
       { find: /^@pgmaps\/geo-toolkit\/styles\.css$/, replacement: geoToolkit('styles.css') },
       { find: /^@pgmaps\/geo-toolkit\/(map|ui|workspace|format|calculations)$/, replacement: geoToolkit('$1/index.js') }

@@ -1,6 +1,7 @@
 /* Licence plates: the index of B.C. plates by family and era, and one plate's viewer, in the site's
    own colours. PlateForge's renderer draws a bare <div><svg/></div>; everything around it is here.
-   Every class carries the plates__ or plate__ prefix. */
+   Every class carries the plates__ or plate__ prefix. The road signs are laid out in the same classes
+   (src/road-signs/), so a change here changes both. */
 
 .plates__intro,
 .plates__family {

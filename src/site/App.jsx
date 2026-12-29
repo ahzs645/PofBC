@@ -29,6 +29,7 @@ const GovernmentView = lazyView('government', 'GovernmentView')
 const InternalLogosView = lazyView('internal', 'InternalLogosView')
 const PostersView = lazyView('posters', 'PostersView')
 const SignsView = lazyView('signs', 'SignsView')
+const RoadSignsView = lazyView('road-signs', 'RoadSignsView')
 const PublicationsView = lazyView('publications', 'PublicationsView')
 const CardsView = lazyView('cards', 'CardsView')
 const CertificatesView = lazyView('certificates', 'CertificatesView')
@@ -205,7 +206,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', ...(view === 'generator' ? [] : LOCKUP_KEYS), SEARCH_KEY, 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'decal', 'press', 'show', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
+  for (const key of ['view', ...(view === 'generator' ? [] : LOCKUP_KEYS), SEARCH_KEY, 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'street', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'decal', 'press', 'show', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
   for (const key of ['law', 'lawTab', 'lawKind', 'lawQuery', 'lawScope', 'lawSection', 'lawMatch', 'lawLine', 'lawHistory', 'lawFrom', 'lawPoints', 'lawPlace', 'lawMention', 'lawAgency', 'lawCode', 'lawListing', 'lawDistrict', 'forest', 'districtCode', 'payKind', 'payCents', 'portfolio', 'body', 'lawArea', 'lawFor', 'lawIn', 'lawYear', 'lawMerge', 'lawSize', 'lawMark', 'lawOld']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
@@ -400,6 +401,12 @@ export const App = () => {
       {view === 'signs' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the signs…</p>}>
           <SignsView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'road-signs' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the road signs…</p>}>
+          <RoadSignsView key={visit} />
         </Suspense>
       )}
 

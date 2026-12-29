@@ -1,0 +1,25 @@
+/* Road signs: the licence plates' index and page (plates.css), with what a sign needs that a plate does
+   not. A plate is always wider than it is tall; a sign can be three times taller, or nine times wider. */
+
+.road-signs__grid { margin-top: 14px; }
+.road-signs .plates__thumb { min-width: 0; min-height: 0; }
+.road-signs .plates__thumb svg { width: 100%; height: 100%; }
+
+.road-signs__gaps { margin-top: 14px; font-size: 13px; color: var(--ink-muted); }
+.road-signs__gaps h4 { margin: 10px 0 2px; font-size: 13px; color: var(--ink-2); }
+.road-signs__gaps p { margin: 0; line-height: 1.6; }
+.road-signs__gaps ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+.road-signs__gaps a { color: var(--ink); }
+
+/* The ⋯ is alone here, so it takes the corner itself. */
+.road-sign .plate__tools > .ui-options { grid-column: 3; }
+/* Tall signs stay whole on the screen. */
+.road-sign .plate__art svg { max-height: min(64vh, 620px); }
+
+.road-sign__facts { display: grid; gap: 6px; margin: 0; font-size: 13px; }
+.road-sign__facts div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
+.road-sign__facts dt { color: var(--ink-muted); }
+.road-sign__facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.road-sign__facts dd span { display: block; }
+.road-sign__sources { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+.road-sign__sources a { color: var(--ink); }
