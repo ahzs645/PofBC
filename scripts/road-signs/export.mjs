@@ -63,7 +63,7 @@ async function save(record, collection) {
     id, name, collection, year, related, svg: file, source: ref?.source ?? sources[0].url,
     note: ref ? record.limitations : record.description ?? record.note, example: ref && Object.values(ref.sample).join(' / '),
     before: match?.before ?? ref?.beforeOverlap, now: match?.overlap, marks: match?.marks,
-    method: match?.method ?? ref?.sourceType ?? record.evidence ?? (year === '2000' ? 'vector' : 'reconstruction')
+    method: match?.method ?? ref?.sourceType ?? record.evidence ?? (record.native ? 'vector' : 'reconstruction')
   }
   records.push(row)
   if (!match?.file) return

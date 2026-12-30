@@ -2,7 +2,7 @@
 import { copyFileSync, existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
-import { art, boxes, cache, vendor } from './library.mjs'
+import { art, boxes, cache, vendor, circleBoxes } from './library.mjs'
 
 if (!process.argv[2]) throw Error('Pass a destination directory for the report')
 const dir = resolve(process.argv[2], 'references')
@@ -28,7 +28,7 @@ try {
     const pages = new Set(section.signs.filter(s => !existsSync(dir + '/' + name(s.id))).map(s => s.page))
     for (const page of pages) {
       const image = readFileSync(cache + '/' + section.id + '-' + page + '.png')
-      const list = section.signs.filter(s => s.page === page).map(s => [name(s.id), windows[s.id]])
+      const list = section.signs.filter(s => s.page === page).map(s => [name(s.id), circleBoxes[s.id] ?? windows[s.id]])
       const images = await tab.evaluate(async ({ src, list }) => {
         const page = new Image()
         page.src = src

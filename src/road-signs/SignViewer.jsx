@@ -24,9 +24,10 @@ const DISPLAY = [{ value: 'sign', label: 'Sign' }, { value: 'overlap', label: 'O
 const MARU_FACES = [{ value: 'installed', label: 'Installed' }, { value: 'city', label: 'City drawing' }]
 
 const treatment = (record) => {
-  if (record.year) return record.year === '2000' ? 'Archive vector' : 'Historical reconstruction'
+  if (record.year) return record.native ? 'Archive vector' : 'Historical reconstruction'
   if (record.kind === 'street') return 'Street sign'
-  return record.match.method === 'vector' ? 'Catalogue vector' : 'Vector trace'
+  if (record.method === 'trace') return 'Earlier tracing'
+  return record.method === 'vector' ? 'Catalogue vector' : 'Vector reconstruction'
 }
 const EVIDENCE = { drawing: 'Published drawing', photograph: 'Photographic evidence', text: 'Written specification' }
 
@@ -41,17 +42,21 @@ const attempt = (record, values, renderer) => {
   }
 }
 
+// Never report the previous drawing’s measurements as a score for a new one.
+const hasComparison = record => record.match && (!record.method || record.match.method === record.method)
 const About = ({ record }) => (
   <>
     {record.description && <p>{datesInText(record.description)}</p>}
     {record.kind === 'sign' && <h3>This drawing</h3>}
     {record.year ? (
-      <p>{record.year === '2000' ? 'The paths and colours come from the printed manual.' : 'The shapes and letters were reconstructed from the archive illustrations. Line weights and colours are approximate.'} A manual shows the design in print. It cannot establish when crews installed it.</p>
+      <p>{record.native ? 'The paths and colours come from the printed manual.' : 'The shapes and letters were reconstructed from the archive illustrations. Line weights and colours are approximate.'} A manual shows the design in print. It cannot establish when crews installed it.</p>
     ) : record.kind === 'sign' ? (
       <p>
-        {record.match.method === 'vector'
+        {record.method === 'trace'
+          ? 'This example still uses the earlier traced illustration. A new drawing is pending.'
+          : record.method === 'vector'
           ? 'This drawing preserves the outlines of the ministry’s vector artwork.'
-          : 'The catalogue uses a bitmap for this face. The sign follows its ink contours, including the pictograms and printed lettering. Fine edges can differ.'}
+          : 'This sign was rebuilt from the catalogue illustration using shaped panels, symbols and outlined lettering. Type, colour and fine details may differ from the printed example.'}
         {record.fields.length > 0 && ' Custom wording uses the sign library’s matching alphabet. The blank fields restore the printed example.'}
       </p>
     ) : (
@@ -66,7 +71,7 @@ const About = ({ record }) => (
         <p>Changing the text sets your words in this layout. It does not verify a name or translate it.</p>
       </>
     )}
-    {record.match && (
+    {hasComparison(record) && (
       <>
         <h3>Overlap</h3>
         <p>
@@ -188,7 +193,7 @@ function LoadedSign({ record, initialExample, initialMeasured, onExample, group,
           <div className="plate__stage-inner">
             <div className="plate__shown">
               <div className="plate__tools">
-                {record.match?.file && measured && <Segmented compact ariaLabel="Show sign or overlap" options={DISPLAY} value={display} onChange={value => { setArea(null); setDisplay(value) }} />}
+                {hasComparison(record) && record.match.file && measured && <Segmented compact ariaLabel="Show sign or overlap" options={DISPLAY} value={display} onChange={value => { setArea(null); setDisplay(value) }} />}
                 <OptionsMenu label="Sign options">
                   <div className="field plate__downloads" role="group" aria-label="Download">
                     <span className="field__label">Download</span>
@@ -260,7 +265,7 @@ function LoadedSign({ record, initialExample, initialMeasured, onExample, group,
             {record.sizes?.length > 1 && (
               <div><dt>Also made</dt><dd>{record.sizes.slice(1).map(({ code, width, height }) => <span key={code}>{width} × {height} mm ({code})</span>)}</dd></div>
             )}
-            {record.match && measured && <div><dt>Overlap</dt><dd>{percent(record.match.overlap)} of the ink matches the source</dd></div>}
+            {hasComparison(record) && measured && <div><dt>Overlap</dt><dd>{percent(record.match.overlap)} of the ink matches the source</dd></div>}
           </dl>}
           {record.limitations && <p className="plate__note">{datesInText(record.limitations)}</p>}
           {record.match && !measured && <button className="button button--ghost" onClick={restoreMeasured}>Show measured example</button>}

@@ -460,18 +460,76 @@ test('saved region coordinates reproduce scores at single-pixel boundaries', { s
   }
 })
 
-test('the timeline links the historical illustrations and present-day examples', { skip: !checkedOut }, () => {
+test('the timeline links the historical illustrations and present-day examples', { skip: !checkedOut }, async () => {
   const { HISTORY_GROUPS, KNOWN, openIn } = catalogue
   const ids = HISTORY_GROUPS.map(g => g.id)
   assert.deepEqual(ids, [...ids].sort())
   const archive = HISTORY_GROUPS.flatMap(g => g.records)
-  assert.equal(archive.length, 65)
-  assert.equal(archive.filter(r => r.year === '2000' && r.related).length, 17)
+  assert.equal(archive.length, 935)
+  assert.equal(archive.filter(r => r.native).length, 882)
+  assert.equal(archive.filter(r => r.year === '1999').length, 125)
+  assert.equal(archive.filter(r => r.year === '2016' && r.native).length, 281)
+  assert.equal(archive.filter(r => r.year === '2004').length, 104)
+  assert.equal(archive.filter(r => r.year === '2000').length, 376)
+  assert.equal(archive.filter(r => r.id.startsWith('2000-SP-') && r.related).length, 17)
+  assert.equal(openIn({ sign: '2004-3-68' }).native, false)
+  assert.equal(openIn({ sign: '2000-R-58' }).native, false)
   for (const sign of archive) {
+    await sign.load?.()
     assert.equal(readSignPlace('?sign=' + encodeURIComponent(sign.id), KNOWN).section, 'timeline')
     assert.doesNotMatch(sign.draw(), /<image|<script|NaN|undefined/, sign.id)
     if (sign.related) assert.ok(openIn({ sign: sign.related }), sign.id)
   }
   assert.equal(openIn({ sign: '2000-SP-1' }).related, 'PS-001')
   assert.equal(openIn({ sign: '1927-5' }).related, 'PS-001')
+})
+
+test('the timeline retains each source notice and each appendix row, including deletions', { skip: !checkedOut }, () => {
+  const { historyFor, openIn } = catalogue
+  const events = historyFor()
+  const dates = events.map(event => event.date)
+  assert.equal(new Set(dates).size, dates.length)
+  assert.deepEqual(dates, [...dates].sort())
+  const notices = historyFor('', null, 'updates')
+  assert.equal(notices.length, 124)
+  assert.deepEqual(notices.flatMap(event => event.rows).sort((a, b) => a - b), Array.from({ length: 202 }, (_, i) => i + 1))
+  const changes = events.flatMap(event => event.changes)
+  assert.equal(changes.length, 297)
+  assert.ok(changes.some(row => row.previous === 'P-080-Tc' && row.revised === 'Removed' && !row.comparison))
+  for (const { date, sources, related } of events) {
+    assert.ok(sources.length && sources.every(s => s.title && new URL(s.url).protocol === 'https:'), date)
+    for (const item of related) assert.ok(!item.year && item.kind === 'sign', date)
+  }
+  for (const row of changes) {
+    assert.ok(row.page >= 1 && row.page <= 7 && row.previous && row.revised && row.description)
+    if (row.comparison) assert.ok(openIn({ sign: row.comparison }), row.comparison)
+  }
+  assert.equal(historyFor('2008 G-065-TaL-5')[0].changes[0].revised, 'G-100-7')
+  assert.equal(historyFor('1999 C-23')[0].records[0].id, '1999-C-23')
+  assert.deepEqual(historyFor('2016 elk')[0].records.map(record => record.id), ['2016-W-064-3', '2016-W-064-3xxx'])
+  assert.ok(historyFor('2021-07-23 Coast Discovery').length)
+  assert.ok(historyFor('2021-07-23 Discovery Coast').length)
+  assert.ok(historyFor('', null, 'illustrated').every(event => event.records.length))
+  assert.ok(historyFor('', null, 'decisions').some(event => event.date === '2000-10-01'))
+})
+
+test('Circle Route badge, all tabs and large order numbers resolve individually in the catalogue and history', { skip: !checkedOut }, () => {
+  const { ROAD_GROUPS, KNOWN, openIn, historyFor, groupsFor } = catalogue
+  const routes = ROAD_GROUPS.find(group => group.id === 'circle').records
+  assert.equal(routes.length, 45)
+  assert.equal(new Set(routes.flatMap(row => row.sizes.map(size => size.code))).size, 90)
+  for (const route of routes) {
+    for (const { code } of route.sizes) {
+      assert.equal(openIn(readSignPlace('?sign=' + code, KNOWN)), route, code)
+      assert.ok(groupsFor({}, code).some(group => group.records.includes(route)), code)
+    }
+    assert.ok(historyFor('', route).some(event => event.date === '2021-06'), route.id)
+  }
+  assert.equal(readSignPlace('?sign=CR-001-x', KNOWN).sign, 'CR-001')
+  assert.equal(readSignPlace('?sign=CR-001-TaL-x', KNOWN).sign, 'CR-001-TaL')
+  assert.equal(readSignPlace('?sign=CR-001-Tax', KNOWN).sign, 'CR-001-Ta')
+  assert.deepEqual(historyFor('2021-06 CR-001-TaL-x')[0].related.map(r => r.id), ['CR-001-TaL'])
+  assert.equal(historyFor('2021-06 hot springs')[0].related.length, 4)
+  const url = signUrl('https://example.test/', { section: 'timeline', kind: 'illustrated', sign: '1999-C-23' })
+  assert.equal(readSignPlace(url.search, KNOWN).kind, 'illustrated')
 })

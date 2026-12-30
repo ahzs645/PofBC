@@ -134,3 +134,21 @@ button.sign-marks__row > :last-child { font-weight: 600; }
   .street-icons__overlay { width: min(230px, 100%); }
   .street-icon + .street-icon { border-top: 1px solid var(--outline); padding-top: 16px; }
 }
+
+.road-history__links {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 6px 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.road-history__changes { margin-top: 12px; max-width: 100%; overflow-x: auto; }
+.road-history__changes table { width: 100%; font-size: 13px; text-align: left; border-collapse: collapse; }
+.road-history__changes caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+.road-history__changes th, .road-history__changes td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--outline); vertical-align: top; }
+.road-history__changes th, .road-history__changes td:nth-child(2), .road-history__changes td:last-child { white-space: nowrap; }
+.road-history__changes td span { color: var(--ink-muted); }
+.road-history .directory-more { margin: 8px 0 12px; }
