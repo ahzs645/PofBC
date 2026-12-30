@@ -22,10 +22,12 @@ export const readSignPlace = (search, { sections, families, findSign, streets })
   const example = Number(params.get('example'))
   const names = !sign && (Boolean(street) || params.get('section') === STREET_NAMES)
   const kind = params.get('kind')
+  const timeline = !names && (selected?.year || params.get('section') === TIMELINE)
   return {
-    section: names ? STREET_NAMES : selected?.year || params.get('section') === TIMELINE ? TIMELINE : one(sections, 'section'),
+    section: names ? STREET_NAMES : timeline ? TIMELINE : one(sections, 'section'),
     family: names ? one(families, 'family') : null,
     ...(names && ['custom', 'regular'].includes(kind) ? { kind } : {}),
+    ...(timeline && ['illustrated', 'updates', 'decisions'].includes(kind) ? { kind } : {}),
     ...(sample ? { example: 'measured' } : record?.examples?.[example - 1] && Number.isInteger(example) ? { example } : {}),
     sign,
     street
@@ -36,7 +38,7 @@ export const signUrl = (base, { section, family, kind, sign, street, example }) 
   const url = new URL(base)
   url.searchParams.set('view', 'road-signs')
   const names = section === STREET_NAMES
-  for (const [key, value] of Object.entries({ section, family: names ? family : null, kind: names ? kind : null, sign, street, example: street ? example : null })) {
+  for (const [key, value] of Object.entries({ section, family: names ? family : null, kind: names || section === TIMELINE ? kind : null, sign, street, example: street ? example : null })) {
     if (value) url.searchParams.set(key, value)
     else url.searchParams.delete(key)
   }

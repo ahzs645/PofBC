@@ -3,7 +3,10 @@ import { findRoadSign, gapReasons, roadFields, roadSections } from 'sheetmetalsi
 import { britishColumbia, fontsFor, formatPeriod, inOrder, measure, toSVG } from 'sheetmetalsigns/bc'
 import { STREET_NAMES } from './place.js'
 import { atEvent, historySigns, signEvents } from './history/catalogue.js'
+import { indexHistory } from './history/search.js'
 import { withStreetEvidence } from './streetEvidence.js'
+import { originalPlates, plateSource } from './history/plateIndex.js'
+import { largeRouteOrders, largeRouteCode } from './circleRoutes.js'
 import { loadArtwork } from './loadArtwork.js'
 import { faceSVG } from './face.js'
 import { customFields } from './customFields.js'
@@ -46,28 +49,43 @@ const millimetres = ({ width, height }) => ({ width: Math.round(width * 1000), h
 
 const roadSign = (section) => (sign) => {
   let face
+  const archived = originalPlates.get(sign.id)
+  const route = section.id === 'circle'
+  const sizes = sign.sizes.map(([code, width, height], index) => ({
+    code: route ? (index ? largeRouteCode(sign.id) : sign.id) : code, width, height
+  }))
+  const sources = [{ title: `Catalogue of Standard Traffic Signs, ${section.label}, PDF page ${sign.page}`, url: `${section.url}#page=${sign.page}` }]
+  if (route) {
+    const page = sign.id === 'CR-001' || sign.id[8] <= 'c' ? 3 : sign.id[8] <= 'j' ? 4 : 5
+    sources.push({ title: 'Circle Route order numbers, PDF page ' + page, url: section.url + '#page=' + page })
+  }
+  if (archived) sources.push(plateSource(archived.edition, archived.page))
+  else if (['G-011-1', 'G-011-2', 'G-011-4'].includes(sign.id)) sources.push(plateSource('2016', 30))
   return {
     key: `sign:${sign.id}`, kind: 'sign', id: sign.id, name: sign.title, number: sign.id,
-    text: fold([sign.id, sign.title, wording(sign), ...sign.sizes.map(([code]) => code)].join(' ')),
+    text: fold([sign.id, section.label, sign.title, wording(sign), ...sizes.map(size => size.code)].join(' ')),
     // An empty field shows the catalogue's own example.
     fields: roadFields(sign).map(({ key, example }) => ({ key, label: fieldName(key), placeholder: example, maxLength: 40 })),
     example: {},
     load: async () => {
-      const chunk = !sign.section ? section.id : sign.section === 'pedestrian' ? 'pedestrian-extra' : 'additional-' + sign.section
-      face = (await loadArtwork(chunk))[sign.id]
-      if (!face) throw new Error('No artwork for ' + sign.id)
+      face = await loadArtwork(section.id, sign)
     },
     draw: (values) => faceSVG(sign, face, customFields(sign, filled(values))),
     fonts: () => [],
     size: () => ({ width: sign.sizes[0]?.[1] ?? Math.round(sign.width), height: sign.sizes[0]?.[2] ?? Math.round(sign.height) }),
     measured: Boolean(sign.sizes.length),
-    note: sign.heightsMm ? 'Height in mm · ' + sign.heightsMm.join(' or ') + '. The width depends on the wording.'
+    note: sign.id === 'CV-030' ? 'Small axle diagrams and examples are simplified. Consult the linked ministry publication and current regulations before fitting chains.'
+      : sign.id.startsWith('CR-001-T') ? 'The dimension table groups the larger tabs under CR-001-x. The order list gives each design its own number.'
+      : sign.heightsMm ? 'Height in mm · ' + sign.heightsMm.join(' or ') + '. The width depends on the wording.'
       : sign.widthsMm ? 'Width in mm · ' + sign.widthsMm.join(' or ') + '. The height depends on the wording.'
       : sign.corners ? 'The overlay was straightened using its four corners on the catalogue page.'
       : sign.id === 'R-002-u' ? 'The stated size is the length of one side of the triangle.' : null,
-    sizes: sign.sizes.map(([code, width, height]) => ({ code, width, height })),
+    sizes,
+    get method() {
+      return typeof face === 'function' ? 'reconstruction' : face?.[2]
+    },
     match: scores[sign.id],
-    sources: [{ title: `Catalogue of Standard Traffic Signs, ${section.label}, PDF page ${sign.page}`, url: `${section.url}#page=${sign.page}` }]
+    sources
   }
 }
 
@@ -131,7 +149,7 @@ const streetSign = (family) => (format) => {
 /** The ministry's catalogue. `gaps` are the numbers in it that are not drawn, with the reason. */
 export const ROAD_GROUPS = roadSections.map(section => {
   const drawings = [...section.signs, ...extraSigns.filter(sign => sign.section === section.id)]
-    .sort((a,b) => a.page - b.page)
+    .sort((a,b) => section.id === 'circle' ? a.id.localeCompare(b.id, 'en-CA') : a.page - b.page)
   // Some groups share a single order code between two arrows or several sizes.
   const covered = new Set(drawings.flatMap(sign => [sign.id, ...sign.sizes.map(([code]) => code), ...(sign.covers ?? [])]))
   return {
@@ -168,7 +186,7 @@ export const HISTORY_GROUPS = signEvents.flatMap(event => {
 const BY_KEY = new Map([...ROAD_SIGNS, ...STREET_SIGNS, ...historySigns].map((record) => [record.key, record]))
 
 /** What the address can name (place.js). */
-export const KNOWN = { sections: ROAD_GROUPS, families: STREET_GROUPS, findSign: id => BY_KEY.get('sign:' + id) ?? findRoadSign(id) ?? extraSizes.get(id), streets: STREET_SIGNS }
+export const KNOWN = { sections: ROAD_GROUPS, families: STREET_GROUPS, findSign: id => BY_KEY.get('sign:' + (largeRouteOrders.get(id) ?? id)) ?? findRoadSign(id) ?? extraSizes.get(id), streets: STREET_SIGNS }
 
 /** The sign a place has open, if any. */
 export const openIn = ({ sign, street }) => BY_KEY.get(sign ? `sign:${sign}` : `street:${street}`) ?? null
@@ -185,3 +203,6 @@ export const groupsFor = ({ section, family, kind }, query = '') => {
     gaps: names ? group.gaps.filter(found) : group.gaps.map((gap) => ({ ...gap, signs: gap.signs.filter(found) })).filter(({ signs }) => signs.length)
   })).filter(({ records, gaps }) => records.length || gaps.length)
 }
+
+// The same event and record search powers the directory and the sign viewer.
+export const historyFor = indexHistory(fold, openIn)

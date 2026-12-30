@@ -3,12 +3,12 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { Resvg } from '@resvg/resvg-js'
-import { library, vendor, boxes, cache, art } from './library.mjs'
+import { library, vendor, boxes, cache, art, circleBoxes } from './library.mjs'
 import { pedestrianAreas } from './pedestrian-areas.mjs'
 import { measure } from './measure.mjs'
 
 const { chromium } = createRequire(vendor + '/package.json')('playwright')
-const { roadSections, roadSignSVG, faceSVG, findRoadSign } = await library()
+const { roadSections, roadSignSVG, faceSVG, findRoadSign, loadArtwork } = await library()
 const target = 'public/road-signs/overlaps'
 mkdirSync(target, { recursive: true })
 const args = process.argv.slice(2)
@@ -70,7 +70,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || 
 try {
   const tabs = await Promise.all([browser.newPage(),browser.newPage()])
   for (const section of selected) {
-    const faces = JSON.parse(readFileSync(art + '/' + section.id + '.json'))
+    const faces = Object.fromEntries(await Promise.all(section.signs.map(async sign =>
+      [sign.id, await loadArtwork(section.source ?? section.id, sign)])))
     const all = {}
     const pages = [...new Set(section.signs.map(s => s.page))]
     await Promise.all(tabs.map(async tab => {
@@ -78,7 +79,7 @@ try {
         const page = pages.shift()
         const image = readFileSync(cache + '/' + (section.source ?? section.id) + '-' + page + '.png')
         const drawings = section.signs.filter(s => s.page === page).map(s => ({
-          id: s.id, box: s.corners ? [0,0,s.width,s.height] : s.box ?? extraBoxes[s.id] ?? boxes[s.id],
+          id: s.id, box: s.corners ? [0,0,s.width,s.height] : circleBoxes[s.id] ?? s.box ?? extraBoxes[s.id] ?? boxes[s.id],
           registered: s.corners || s.diamond ? 'data:image/png;base64,' + readFileSync(cache + '/registered-' + s.id + '.png').toString('base64') : null,
           old: section.source ? null : roadSignSVG(s), current: faceSVG(s,faces[s.id]), regions: regions(s)
         }))
@@ -91,7 +92,7 @@ try {
           })
           const file = id.replace(/[^a-z0-9-]+/gi,'_') + '.png'
           writeFileSync(target + '/' + file, Buffer.from(image, 'base64'))
-          all[id] = { method: faces[id][2], before: before?.score, overlap: after.score, common: after.common, union: after.union, file, marks }
+          all[id] = { method: typeof faces[id] === 'function' ? 'reconstruction' : faces[id][2], before: before?.score, overlap: after.score, common: after.common, union: after.union, file, marks }
         }
       }
     }))

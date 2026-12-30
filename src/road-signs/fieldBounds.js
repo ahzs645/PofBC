@@ -1,6 +1,6 @@
 import { roadColors } from 'sheetmetalsigns/roads'
 
-// Field clearances in the ministry catalogue, measured from the same page crops as the traces.
+// Field clearances in the ministry catalogue, measured from the same page crops as the comparison.
 // The clearances include the full ink of each sample, with a gap before adjoining lines or symbols.
 // Each entry gives x, y, width and height in drawing millimetres. The optional background
 // overrides the main field on signs with panels, inset plates or a different coloured tab.

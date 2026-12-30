@@ -1,12 +1,11 @@
-// A changed field covers just its sample line on the traced face. Everything else, including the
-// outlines of fields left alone, stays as printed. Coordinates are millimetres at the drawing size.
+// Substitutions fit the original sample line, in drawing millimetres.
 import { findRoadSign, roadColors, roadSignSVG } from 'sheetmetalsigns/roads'
 import { FIELD_BOUNDS } from './fieldBounds.js'
 
 // Extra stroke as a fraction of the capital height. We compared 12 weights on 2,015 fixed lines
 // in their original positions, excluding the editable examples that often use hollow letters.
 // For each editable face we use the lightest weight within .001 of the best mean ink overlap.
-const STROKE = {
+export const STROKE = {
   'guide-narrow': .025, 'guide-middle': .015, 'guide-wide': .01, 'guide-extra': .015,
   'gothic-b': .005, 'gothic-c': .01, 'gothic-e': .015, 'sans': .01
 }

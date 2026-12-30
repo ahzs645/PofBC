@@ -14,13 +14,12 @@ import { readAddressText } from '../site/useAddressText.js'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowAll, useOpenGroups } from '../site/ui/Directory.jsx'
 import { previewCount } from '../site/ui/groupPreview.js'
 import { onPlainClick } from '../plates/PlateCard.jsx'
-import { HISTORY_GROUPS, KNOWN, ROAD_GROUPS, ROAD_SIGNS, STREET_GROUPS, STREET_SIGNS, groupsFor, matchingExample, openIn, placesFor, recordsIn } from './catalogue.js'
-import { RoadHistory, historyFor } from './RoadHistory.jsx'
-import { useArtwork } from './useArtwork.js'
+import { HISTORY_GROUPS, KNOWN, ROAD_GROUPS, ROAD_SIGNS, STREET_GROUPS, STREET_SIGNS, groupsFor, historyFor, matchingExample, openIn, placesFor, recordsIn } from './catalogue.js'
+import { RoadHistory } from './RoadHistory.jsx'
 import { STREET_NAMES, TIMELINE, readSignPlace, signUrl } from './place.js'
 import { Citations, PlaceRegister } from './streets/PlaceRegister.jsx'
 import { IconDirectory } from './streets/icons/IconDirectory.jsx'
-import { showFonts } from './signFonts.js'
+import { Thumbnail } from './Thumbnail.jsx'
 import { SignViewer } from './SignViewer.jsx'
 import '../plates/plates.css'
 import './road-signs.css'
@@ -37,21 +36,6 @@ const placeOf = (record, example) => {
   if (example === 'measured') return { sign: null, street: record.id, example }
   const index = record.examples.indexOf(example)
   return { sign: null, street: record.id, example: index > 0 ? index + 1 : null }
-}
-
-/** A thumbnail, drawn once it nears the screen: a section can hold two hundred and more. */
-const Thumbnail = ({ record, example }) => {
-  const box = useRef(null)
-  const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined')
-  useEffect(() => {
-    if (near) { showFonts(record.fonts(example)); return undefined }
-    const watch = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) setNear(true) }, { rootMargin: '600px 0px' })
-    watch.observe(box.current)
-    return () => watch.disconnect()
-  }, [near, record, example])
-  const { ready } = useArtwork(record, near)
-  const svg = useMemo(() => (ready ? record.draw(example) : ''), [ready, record, example])
-  return <span ref={box} className="plates__thumb" aria-hidden="true">{near && <span className="plates__art" dangerouslySetInnerHTML={{ __html: svg }} />}</span>
 }
 
 const SignCard = ({ record, example, href, onOpen, cardRef }) => (
@@ -99,7 +83,7 @@ export const RoadSignsView = () => {
   const tools = useRef(null)
   const street = place.section === STREET_NAMES
   const timeline = place.section === TIMELINE
-  const events = useMemo(() => timeline ? historyFor(deferredQuery) : [], [timeline, deferredQuery])
+  const events = useMemo(() => timeline ? historyFor(deferredQuery, null, place.kind) : [], [timeline, deferredQuery, place.kind])
   const chosen = timeline ? null : street ? place.family : place.section
   const all = street ? STREET_GROUPS : ROAD_GROUPS
   const total = street ? STREET_SIGNS.length : ROAD_SIGNS.length
@@ -124,7 +108,10 @@ export const RoadSignsView = () => {
   // Back lands on the sign's card. One opened from a link may be past the few its group shows at first.
   const close = () => closeCard(open.key, () => {
     go({ ...place, sign: null, street: null, example: null })
-    if (!timeline && !filtering && !cut(home.id, home.records).includes(open)) groups.reveal(home.id)
+    if (timeline || !filtering) {
+      const source = timeline ? events.find(event => event.date === home.id)?.records : home.records
+      if (source && source.indexOf(open) >= previewCount(source.length)) groups.reveal(home.id)
+    }
   })
   const step = useCallback((record) => go({ ...place, ...placeOf(record, matchingExample(record, deferredQuery)) }), [go, place, deferredQuery])
 
@@ -136,7 +123,8 @@ export const RoadSignsView = () => {
 
   if (open) {
     // A place can span families. Stay within a street search when stepping through it.
-    const results = street && filtering ? recordsIn(listed) : home.records
+    const results = timeline && filtering ? recordsIn(events)
+      : street && filtering ? recordsIn(listed) : home.records
     const sequence = results.includes(open) ? results : home.records
     const at = sequence.indexOf(open)
     return (
@@ -158,7 +146,13 @@ export const RoadSignsView = () => {
 
   const narrow = (id) => go({ ...place, sign: null, street: null, ...(street ? { family: id } : { section: id }) })
   const nothing = searching ? `“${query}”` : 'these filters'
-  const historyCount = `${events.length} dated entries · ${events.reduce((n, event) => n + event.records.length, 0)} historical drawings`
+  const drawings = events.reduce((n, event) => n + event.records.length, 0)
+  const crossReferences = events.reduce((n, event) => n + event.changes.length, 0)
+  const historyCount = [
+    events.length + (events.length === 1 ? ' dated entry' : ' dated entries'),
+    drawings && drawings + (drawings === 1 ? ' historical drawing' : ' historical drawings'),
+    crossReferences && crossReferences + (crossReferences === 1 ? ' number reference' : ' number references')
+  ].filter(Boolean).join(' · ') || '0 dated entries'
   const count = `${filtering ? `${shown.toLocaleString('en-CA')} of ` : ''}${total.toLocaleString('en-CA')} ${street ? 'street signs' : 'road signs'}`
 
   return (
@@ -167,11 +161,19 @@ export const RoadSignsView = () => {
       <DirectoryTools label="Find road signs" ref={tools}>
         <Segmented compact ariaLabel="Which signs" options={MODES} value={timeline ? 'timeline' : street ? 'street' : 'road'}
           onChange={(value) => go({ section: value === 'timeline' ? TIMELINE : value === 'street' ? STREET_NAMES : null, family: null, sign: null, street: null })} />
-        <DirectorySearch label={timeline ? 'Search sign history' : street ? 'Search the street signs' : 'Search the road signs'} value={query} placeholder={timeline ? 'Year, school, SP-1…' : street ? 'Prince George, Punjabi, poppy…' : 'STOP, detour, W-001…'} onChange={setQuery} />
+        <DirectorySearch label={timeline ? 'Search sign history' : street ? 'Search the street signs' : 'Search the road signs'} value={query} placeholder={timeline ? 'Year, name, old or new number…' : street ? 'Prince George, Punjabi, poppy…' : 'STOP, detour, W-001…'} onChange={setQuery} />
         {!timeline && <DirectoryFilter label={street ? 'Region' : 'Section'} keepPlace value={chosen ?? ''} onChange={(value) => narrow(value || null)}>
           <option value="">All</option>
           {all.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
         </DirectoryFilter>}
+        {timeline && (
+          <DirectoryFilter label="Evidence" keepPlace value={place.kind ?? ''} onChange={kind => go({ ...place, kind: kind || null })}>
+            <option value="">All</option>
+            <option value="illustrated">With historical drawings</option>
+            <option value="updates">Catalogue updates</option>
+            <option value="decisions">Decisions and policy</option>
+          </DirectoryFilter>
+        )}
         {street && (
           <DirectoryFilter label="Design" keepPlace value={place.kind ?? ''} onChange={(value) => go({ ...place, kind: value || null })}>
             <option value="">All</option>
@@ -185,7 +187,7 @@ export const RoadSignsView = () => {
         onClear={(chosen || query || place.kind) && (() => {
           holdScroll(tools.current)
           setQuery('')
-          if (!timeline) go({ section: street ? STREET_NAMES : null })
+          go({ section: timeline ? TIMELINE : street ? STREET_NAMES : null })
         })} />
       {localities.length > 0 && (
         <PlaceRegister key={deferredQuery.trim()} matches={localities} expanded={searching && !shown && !notes}
@@ -197,9 +199,9 @@ export const RoadSignsView = () => {
       )}
 
       <h2 className="visually-hidden">Road signs</h2>
-      {timeline && <RoadHistory events={events} card={record => (
+      {timeline && <RoadHistory events={events} groups={groups} card={record => (
         <SignCard key={record.key} record={record} example={record.example} cardRef={node => { cards.current[record.key] = node }}
-          href={searchFor({ view: 'road-signs', section: TIMELINE, sign: record.id })}
+          href={searchFor({ view: 'road-signs', section: TIMELINE, sign: record.id, kind: place.kind, q: query })}
           onOpen={() => go({ ...place, sign: record.id }, record.key)} />
       )} />}
       {(timeline ? !events.length : !shown && !notes && !localities.length) && <p className="plates__empty" role="status">No entries match {nothing}.</p>}

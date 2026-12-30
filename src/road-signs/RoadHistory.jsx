@@ -1,55 +1,75 @@
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
-import { formatDate } from '../site/dates.js'
+import { datesInText, formatDate } from '../site/dates.js'
 import { SiteLink } from '../site/navigation.jsx'
-import { fold, openIn } from './catalogue.js'
-import { atEvent, signEvents } from './history/catalogue.js'
+import { ShowAll, useOpenGroups } from '../site/ui/Directory.jsx'
+import { previewCount } from '../site/ui/groupPreview.js'
+import { historyFor, openIn } from './catalogue.js'
+import { numbering } from './history/catalogue.js'
 import { TIMELINE } from './place.js'
-
-export const historyFor = (query = '', record) => {
-  const words = fold(query).split(/\s+/).filter(Boolean)
-  const subject = record?.year ? record.related : record?.id
-  return signEvents.flatMap(event => {
-    const works = atEvent(event)
-    const related = event.related.map(sign => openIn({ sign })).filter(Boolean)
-    const same = item => !record || item === record || (subject && item.related === subject)
-    const relevant = works.filter(same)
-    const repeal = record?.eventDate === '2010-02-04' && event.date === '2010-04-01'
-    if (record && !relevant.length && !event.related.includes(subject) && !repeal) return []
-    const text = fold([event.date, event.title, event.body, ...event.related, ...relevant.map(s => s.text)].join(' '))
-    if (!words.every(word => text.includes(word))) return []
-    const records = words.length && relevant.some(r => words.every(word => r.text.includes(word)))
-      ? relevant.filter(r => words.every(word => r.text.includes(word))) : relevant
-    return [{ ...event, records, related }]
-  })
-}
+import { Thumbnail } from './Thumbnail.jsx'
 
 const Sources = ({ sources }) => sources.map(({ url, title }, i) => (
   <span key={url}>{i > 0 && ' · '}<a href={url} target="_blank" rel="noreferrer">{title}</a></span>
 ))
 
-export const RoadHistory = ({ events, card }) => (
+function Examples({ groups, id, title, items, noun, children }) {
+  if (!items.length) return null
+  const shown = groups.isOpen(id) ? items.length : previewCount(items.length)
+  return (
+    <section aria-label={title + ' · ' + noun}>
+      {children(items.slice(0, shown))}
+      <ShowAll groups={groups} id={id} name={title} noun={noun} shown={shown} total={items.length} />
+    </section>
+  )
+}
+
+const Changes = ({ rows }) => (
+  <div className="road-history__changes" role="region" aria-label="Sign number alterations" tabIndex={0}>
+    <table>
+      <caption>Sign number alterations · Appendix 1</caption>
+      <thead><tr><th scope="col">{formatDate('2008')} or status</th><th scope="col">{formatDate('2010')}</th><th scope="col">Description</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        {rows.map(({ previous, revised, description, page, comparison, section }, i) => (
+          <tr key={i}>
+            <th scope="row">{previous}</th>
+            <td>{comparison ? <SiteLink to={{ view: 'road-signs', sign: comparison }} title={'Compare ' + comparison}>{revised}</SiteLink> : revised}</td>
+            <td><span>{section} · </span>{description}</td>
+            <td><a href={numbering + '#page=' + page} target="_blank" rel="noreferrer">p. {page}</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)
+
+export const RoadHistory = ({ events, card, groups }) => (
   <div className="road-history">
-    <HistoryTimeline level={3} events={events.map(event => ({
-      key: event.date, date: formatDate(event.date), dateTime: event.date, dateNote: event.dateNote,
-      title: event.title,
+    <HistoryTimeline level={3} events={events.map(({ date, dateNote, title, body, records, changes, related, sources }) => ({
+      key: date, date: formatDate(date), dateTime: date, dateNote, title,
       body: <>
-        <p>{event.body}</p>
-        {event.records.length > 0 && <div className="plates__grid road-history__grid">{event.records.map(card)}</div>}
-        {event.related.length > 0 && (
-          <p className="road-history__links">Compare {event.related.map((item, i) => (
-            <span key={item.id}>{i > 0 && ' · '}<SiteLink to={{ view: 'road-signs', sign: item.id }}>{item.number}</SiteLink></span>
-          ))}</p>
-        )}
+        <p>{datesInText(body)}</p>
+        <Examples groups={groups} id={date} title={title} items={records} noun="drawings">
+          {items => <div className="plates__grid road-history__grid">{items.map(card)}</div>}
+        </Examples>
+        <Examples groups={groups} id={date + '-numbers'} title={title} items={changes} noun="number references">
+          {rows => <Changes rows={rows} />}
+        </Examples>
+        <Examples groups={groups} id={date + '-related'} title={title} items={related} noun="current signs">
+          {items => <ul className="road-history__links">{items.map(item => (
+            <li key={item.id}><SiteLink to={{ view: 'road-signs', sign: item.id }}>{item.number} · {item.name}</SiteLink></li>
+          ))}</ul>}
+        </Examples>
       </>,
-      sources: <Sources sources={event.sources} />
+      sources: <Sources sources={sources} />
     }))} />
   </div>
 )
 
-// An older number can resemble a current number without meaning the same thing.
-// These links are explicit subject comparisons, never a mechanical prefix change.
+// Links are comparisons by subject. Different editions can use the same
+// number for unrelated signs.
 export function RelatedSigns({ record }) {
-  const events = historyFor('',record)
+  const groups = useOpenGroups()
+  const events = historyFor('', record)
   const current = record.related && openIn({ sign: record.related })
   if (!events.length && !current) return null
   return (
@@ -59,10 +79,10 @@ export function RelatedSigns({ record }) {
         <SiteLink to={{ view: 'road-signs', section: TIMELINE }}>Full timeline</SiteLink>
       </header>
       {current && <p>Compare the current <SiteLink to={{ view: 'road-signs', sign: current.id }}>{current.number} · {current.name}</SiteLink></p>}
-      <RoadHistory events={events} card={item => (
+      <RoadHistory events={events} groups={groups} card={item => (
         <SiteLink className="plates__card" key={item.key} aria-current={item === record ? 'page' : undefined}
           to={{ view: 'road-signs', section: TIMELINE, sign: item.id }}>
-          <span className="plates__thumb" aria-hidden="true"><span className="plates__art" dangerouslySetInnerHTML={{ __html: item.draw() }} /></span>
+          <Thumbnail record={item} example={item.example} />
           <span className="plates__card-text"><span className="plates__title">{item.name}</span><span className="plates__meta">{item.number}</span></span>
         </SiteLink>
       )} />
