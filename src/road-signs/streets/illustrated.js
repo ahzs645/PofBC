@@ -1,7 +1,9 @@
 import { center, drawing, fit, hung, lettering, path, plate, put, rect, split, styled, towns, white } from './layout.js'
 import { bc } from '../../../vendor/sheetmetalsigns/src/bc.ts'
-import { curved, punjabi } from './lettering.js'
+import { curved } from './lettering.js'
 import { mark } from './icons/marks.js'
+import { raven } from './raven.js'
+import { maru } from './komagata.js'
 import { guideArrows } from './icons/arrows.js'
 
 // The city places a round honorary marker above the street blade. Only the marker
@@ -45,44 +47,6 @@ const oaklynn = ({ name }) => {
     put(d, run, d.width / 2 + 4, bottom + 4, '#53251c', 'center')
     put(d, run, d.width / 2, bottom, '#cc8252', 'center')
   }
-  return d
-}
-
-// Raven Crescent. The artwork inside each end is different. The blue strip
-// behind the canoe in the presentation photograph is outside its perimeter.
-const raven = ({ name, name2 = '' }) => {
-  const d = drawing(998, 334, .334)
-  const edge = 'M6 40Q10 32 18 39L110 97L111 103Q472 225 855 88L857 81L979 9L991 13L940 170L707 317Q429 342 145 307L140 216L32 150Z'
-  path(d, edge, '#009a69')
-  path(d, edge, '#17433a', 7)
-  path(d, 'M13 49Q443 316 982 22L928 163L711 306M13 50L40 145L144 207', '#17433a', 3)
-  mark(d, 'raven-left', 104, 132, 129, 148)
-  mark(d, 'raven-right', 895, 112, 110, 121)
-  const [, street, type = ''] = /^(.*?)(?:\s+(Cresc\.?|Crescent))?$/i.exec(name)
-  const text = [name2, street].filter(Boolean).join('-')
-  const main = fit(lettering(text, 'Noto Sans', 75, .01, .73), type ? 436 : 600)
-  const suffix = fit(lettering(type, 'Noto Sans', 54, .01, .76), 159)
-  const gap = type ? 24 : 0
-  const x = 480 - (main.width + gap + suffix.width) / 2
-  put(d, main, x, 266, white)
-  if (type) put(d, suffix, x + main.width + gap, 244, white)
-  return d
-}
-
-// The city's PDF supplies both pictured panels. Keep the Gurmukhi as live type,
-// including vowel signs, so it can be read and edited independently of the drawing.
-const maru = (image) => ({ name, name2 = '', block = '' }) => {
-  const blue = '#233e93'
-  const d = drawing(540, 461, .461)
-  path(d, 'M15 294H522V370H457V443C442 442 437 457 419 446Q392 430 372 446C354 456 348 438 328 439Q301 440 290 446C262 457 251 436 220 441C187 446 180 431 151 445C132 455 119 442 79 447V370H15Z', blue)
-  mark(d, image, 270, 158, 535, 322)
-  center(d, fit(lettering(name.toUpperCase(), 'Tinos Bold', 26, .01), 476), 352, white, 270)
-  const prefix = lettering(block ? String(block) + ':' : '', 'Tinos Bold', 25)
-  const line = fit(punjabi(name2, 44), Math.max(85, 333 - prefix.width))
-  const x = 270 - (prefix.width + 10 + line.width) / 2
-  put(d, prefix, x, 394, white)
-  center(d, line, 394, white, x + prefix.width + 10 + line.width / 2)
-  path(d, 'M240 432Q267 423 292 431T338 431T385 431Q447 435 442 425Q430 418 433 429', '#00afe5', 2)
   return d
 }
 

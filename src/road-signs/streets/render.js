@@ -1,6 +1,8 @@
 // Use the same primitives and SVG escaping as the upstream renderer. No second copy of
 // the ministry or city drawing tables. Only locally documented layouts are handled here.
 import { dimensions, needed, svg } from '../../../vendor/sheetmetalsigns/src/drawing.ts'
+import { toSVG, fontsFor, measure } from 'sheetmetalsigns/bc'
+import { hasStudy, study } from './studies.js'
 import { municipal } from './municipal.js'
 import { vancouver } from './vancouver.js'
 import { bilingual } from './bilingual.js'
@@ -33,9 +35,16 @@ const withCurves = (d) => {
   return outer + pieces.join('') + '</svg>'
 }
 
+// A study may add a measured example to a library layout. Fall back to the
+// same library for edits when there is no local template.
+const render = (draw, library) => (id, input) => {
+  const local = study(id, input) ?? layouts[id]?.(input)
+  return local ? draw(local) : library(id, input)
+}
+
 export const localRenderer = {
-  handles: (id) => Object.hasOwn(layouts, id),
-  toSVG: (id, input) => withCurves(layouts[id](input)),
-  fontsFor: (id, input) => needed(layouts[id](input)),
-  measure: (id, input) => dimensions(layouts[id](input))
+  handles: (id) => Object.hasOwn(layouts, id) || hasStudy(id),
+  toSVG: render(withCurves, toSVG),
+  fontsFor: render(needed, fontsFor),
+  measure: render(dimensions, measure)
 }

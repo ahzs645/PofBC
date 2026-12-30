@@ -1,5 +1,6 @@
 import faces from './streetFaces.json' with { type: 'json' }
 import scores from './streetScores.json' with { type: 'json' }
+import { guideSpecimen } from './streets/icons/arrows.js'
 
 /** Attach a whole-sign score only to the artwork and wording used in the audit. */
 export function withStreetEvidence(record, original) {
@@ -7,6 +8,7 @@ export function withStreetEvidence(record, original) {
   if (!item) return record
   const { source, sourceType, sample, overlap, letters, status } = item
   const face = faces[record.id]
+  const specimen = face && guideSpecimen(record.id, face)
   const fits = (values) => Object.keys({ ...sample, ...values }).every(
     key => String(sample[key] ?? '') === String(values[key] ?? '').trim()
   )
@@ -34,7 +36,12 @@ export function withStreetEvidence(record, original) {
   const note = original && measured ? 'The whole-sign score applies to the earlier drawing of this design.' : ''
   return {
     ...record,
-    ...(extraSample ? {} : audited),
+    // Empty, unverified entries have no earlier specimen to display.
+    ...(measured && !extraSample ? audited : {}),
+    ...(extraSample && specimen ? {
+      draw: values => fits(values) ? specimen : record.draw(values),
+      fonts: values => fits(values) ? [] : record.fonts(values)
+    } : {}),
     sources, extraSample,
     limitations: [measured ? limitations.replace(/, not overlaid\./g, '.') : limitations, context, caveat, note].filter(Boolean).join(' '),
     match: measured ? { overlap, letters, sample, beforeOverlap: item.beforeOverlap, renderer: audited } : null,

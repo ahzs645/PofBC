@@ -29,8 +29,8 @@ const komagataMaru = [
 ].map(([id, scene, detail]) => ({
   id, place: 'Vancouver', variant: 'Komagata Maru Place · ' + scene, custom: true, ...drawing,
   description: `Vancouver unveiled this secondary name for Canada Place on 2024-02-09. Jag Nagra designed both signs. ${detail} The lower line reads Guru Nanak Jahaz in Gurmukhi. The separate Abbotsford sign reads Komagata Maru Way.`,
-  limitations: 'An unofficial illustration after the published artwork. The figures, ship, waves and lettering are approximated. The dimensions are illustrative. Street photographs show the installation.',
-  keywords: 'Burrard Thurlow Vancouver Canada Place Punjabi', references: [s.maruArt, s.maruPunjabi, s.maruCity, s.vancouverMaru],
+  limitations: 'The photographed sign faces the opposite way to the City’s published drawing. Only the artwork and curved edge change direction. The lettering follows the photographed sign. Fine lines, colours and dimensions are approximate.',
+  keywords: 'Burrard Thurlow Vancouver Canada Place Punjabi', references: [s.maruArt, s.maruPunjabi, s.maruArtist, s.maruCity, s.vancouverMaru],
   fields: [field('block', 'Year', 8), second('Punjabi name')],
   examples: [{ name: 'Komagata Maru Place', block: '1914', name2: 'ਗੁਰੂ ਨਾਨਕ ਜਹਾਜ਼' }]
 }))
@@ -65,9 +65,9 @@ const lowerMainland = [
   },
   {
     id: 'westwood-street', place: 'Coquitlam / Port Coquitlam', variant: 'Westwood and Greene', ...observation(2025),
-    description: 'Green corner blades with white edges, a mixed-case name and a stacked street type and block number at Westwood and Greene streets.',
+    description: 'Green corner blades with white edges, a mixed-case name and a stacked street type and block number. Westwood Street shows 700 and Greene Street shows 800.',
     limitations: `${boundary} ${photo}`, references: [s.westwood], fields: [block],
-    examples: [stock('Westwood Street', 700), stock('Greene Street', 600)]
+    examples: [stock('Westwood Street', 700), stock('Greene Street', 800)]
   },
   {
     id: 'westwood-overhead', place: 'Coquitlam / Port Coquitlam', variant: 'Westwood at Lougheed', ...observation(2025),
@@ -654,7 +654,7 @@ const languages = [
   {
     id: 'kitamaat-village', place: 'Kitamaat Village', variant: 'Haisla Nation · Raven Crescent', custom: true, ...observation(2026),
     description: 'Teresa Windsor based the blade on the gélw̓a, or canoe. The left and right ends carry different ornaments. The Haisla Nation describes its use of x̄áʼisla and English. The report describes 14 metal street signs.',
-    limitations: `${photo} This study follows the Raven Crescent sign shown by its designer. The language line is a visual transcription. Confirm the marks with a speaker before reuse.`,
+    limitations: `${photo} The blue strip is visible beneath the curved hull in the presentation photo. Its construction is unknown. The lettering is a visual transcription. Confirm the marks with a speaker before reuse.`,
     keywords: 'xaisla Haisla canoe Raven', references: [s.haisla, s.kitamaat], fields: [second('x̄áʼisla name')],
     examples: [{ name: 'Raven Cresc.', name2: 'ḡaax̄' }]
   },
@@ -720,7 +720,7 @@ const updates = {
     custom: true, label: 'Surrey · Heritage and commemorative strips', observed: [],
     description: 'A black strip below the number gives a second name. Surrey’s 2019 report shows Komagata Maru Way on 75A Avenue. Will Senger Way reverses the order of the signs.',
     limitations: 'The city drawings illustrate the design. The 75A Avenue example comes from the proposal for 120, 120A and 121A streets. It does not document each installation.',
-    references: [s.surrey, s.surreyMaru], keywords: '75A Avenue', moreExamples: [{ name: '75 A Avenue', name2: 'Komagata Maru Way' }]
+    references: [s.surrey, s.surreyMaru, s.surreyJohnston, s.cloverdaleDrawing], keywords: '75A Avenue', moreExamples: [{ name: '75 A Avenue', name2: 'Komagata Maru Way' }]
   },
   'richmond-bc': {
     limitations: `${photo} Point Avenue comes from the earlier catalogue. The city’s SD_ST-NAME sheet covers the separate overhead sign.`,
@@ -772,9 +772,10 @@ const updates = {
   },
   'prince-george': {
     label: 'Prince George · Named street', observed: [2015, 2023],
-    description: 'White capitals on a green extruded sign. The street type sits above the block number. Lyon Street shows 200 and Kelly Street shows 400. Compare the numbered avenues, which use a full-height AVE.',
-    limitations: `${photo} The earlier catalogue supplies the Marleau Road drawing. Its Citizen photograph was unavailable for this review. The city confirms the location. The two 2015 photographs verify Lyon and Kelly.`,
-    moreSources: [s.pg, s.pgKelly, s.pgDakelh], moreExamples: [lyon, kelly]
+    description: 'White capitals on a green extruded sign. The street type sits above the block number. Lyon Street shows 200 and Kelly Street shows 400. At Southridge, the Dakelh Ti blade has TI over 7000. The crossing sign reads SOUTHRIDGE with 7000 at lower right.',
+    limitations: `${photo} The earlier catalogue supplies the Marleau Road drawing. Its Citizen photograph was unavailable for this review. The city confirms the location. Two 2015 photographs verify Lyon and Kelly. The 2023 Southridge photo shows the lower left corner of the Dakelh Ti sign behind the other blade.`,
+    moreSources: [s.pg, s.pgKelly, s.pgDakelh, s.pgSouthridge],
+    moreExamples: [lyon, kelly, stock('Dakelh Ti', 7000), stock('Southridge', 7000)]
   },
   'vancouver-pair': {
     keywords: 'Musqueam Trutch Street Kitsilano', moreSources: [s.musqueam, s.vanPair, s.vanHistory],

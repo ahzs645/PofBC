@@ -21,6 +21,7 @@ import { SignIcons } from './streets/icons/IconCard.jsx'
 const PNG_EDGE = 2400
 
 const DISPLAY = [{ value: 'sign', label: 'Sign' }, { value: 'overlap', label: 'Overlap' }]
+const MARU_FACES = [{ value: 'installed', label: 'Installed' }, { value: 'city', label: 'City drawing' }]
 
 const treatment = (record) => {
   if (record.year) return record.year === '2000' ? 'Archive vector' : 'Historical reconstruction'
@@ -121,7 +122,10 @@ function LoadedSign({ record, initialExample, initialMeasured, onExample, group,
   }
   const [status, setStatus] = useState(null)
   const renderer = showSample ? record.match.renderer : record
-  const drawn = useMemo(() => attempt(record, values, renderer), [record, values, renderer])
+  const isMaru = record.id === 'vancouver-maru' || record.id === 'vancouver-maru-passengers'
+  const [face, setFace] = useState('installed')
+  const published = isMaru && face === 'city'
+  const drawn = useMemo(() => attempt(record, published ? { ...values, published } : values, renderer), [record, values, renderer, published])
   // While the words cannot be set, the sign keeps the last ones that could.
   const [last, setLast] = useState(drawn)
   if (drawn.svg && drawn !== last) setLast(drawn)
@@ -147,13 +151,13 @@ function LoadedSign({ record, initialExample, initialMeasured, onExample, group,
       const blob = kind === 'svg'
         ? new Blob([file], { type: 'image/svg+xml' })
         : await rasteriseBlob(file, PNG_EDGE * Math.min(1, size.width / size.height))
-      downloadBlob(blob, `${record.id.replace(/[^\w-]+/g, '-').replace(/-$/, '')}.${kind}`)
+      downloadBlob(blob, `${record.id.replace(/[^\w-]+/g, '-').replace(/-$/, '')}${published ? '-city' : ''}.${kind}`)
       setStatus(null)
     } catch (error) {
       console.error(error)
       setStatus({ text: error instanceof Error ? error.message : 'The export failed.' })
     }
-  }, [svg, fonts, size, record])
+  }, [svg, fonts, size, record, published])
 
   const measured = record.kind === 'street' ? showSample || (!record.extraSample && record.fitsSample?.(values)) : record.fields.every(field => {
     const value = String(values[field.key] ?? '').trim()
@@ -216,6 +220,10 @@ function LoadedSign({ record, initialExample, initialMeasured, onExample, group,
 
           {(record.fields.length > 0 || hasChoices) && (
             <div className="plate__fields">
+              {isMaru && <div className="plate__field">
+                <Segmented compact ariaLabel="Artwork orientation" options={MARU_FACES} value={face} onChange={setFace} />
+                <p className="plate__note">The illustration and waves face opposite ways in the installation photos and the City drawing. The lettering reads the same way in both.</p>
+              </div>}
               {hasChoices && (
                 <div className="plate__field">
                   <label htmlFor="sign-example">Example</label>

@@ -16,7 +16,7 @@ const surfaces = {
   train: '#edb51e', baskets: '#edb51e',
   duncan: '#fafafa', cowichan: '#fff', 'langford-black': '#fafafa', 'view-royal': '#fff', langford: '#fff',
   sooke: '#fff', douglas: '#e3e8e8', rotary: '#f1b64d', ona: '#465d5b', musqueam: '#803f27',
-  'raven-left': '#16af7d', 'raven-right': '#16af7d', 'fan-tan': '#a33627', downtown: '#15181c'
+  'raven-left': '#009d65', 'raven-right': '#009d65', 'fan-tan': '#a33627', downtown: '#15181c'
 }
 
 export const Evidence = ({ check }) => {

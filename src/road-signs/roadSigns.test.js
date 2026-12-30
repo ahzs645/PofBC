@@ -63,6 +63,38 @@ test('a field changes the drawing, and one left empty shows the example', { skip
   for (const { key, example, draw } of STREET_SIGNS) assert.notEqual(draw({ ...example, name: 'Test Road' }), draw(example), key)
 })
 
+test('photographed street artwork keeps its lettering, variants and editable fields', { skip: !checkedOut }, () => {
+  const sign = street => catalogue.openIn({ street })
+  for (const [id, icon] of [['vancouver-maru', 'doves'], ['vancouver-maru-passengers', 'passengers']]) {
+    const { draw, example, fonts } = sign(id)
+    const installed = draw(example)
+    const city = draw({ ...example, published: true })
+    assert.ok(installed.includes('data-street-icon="' + icon + '" transform="matrix(-1 '))
+    assert.ok(city.includes('data-street-icon="' + icon + '" transform="matrix(1 '))
+    assert.deepEqual(fonts(example), [])
+    for (const value of [{ name: 'Pier' }, { block: '2024' }, { name2: 'ਗੁਰੂ' }]) {
+      const edit = { ...example, ...value }
+      assert.notEqual(draw(edit), installed)
+      assert.notEqual(draw({ ...edit, published: true }), city)
+      assert.ok(fonts(edit).length)
+    }
+  }
+  const canoe = sign('kitamaat-village')
+  const svg = canoe.draw(canoe.example)
+  assert.deepEqual([...svg.matchAll(/data-street-icon="([^"]+)"/g)].map(m => m[1]), ['raven-left', 'raven-right'])
+  assert.equal(canoe.draw({ ...canoe.example, name2: canoe.example.name2.normalize('NFD') }), svg)
+  assert.notEqual(canoe.draw({ ...canoe.example, name2: '' }), svg)
+  const pg = sign('prince-george')
+  assert.deepEqual(pg.examples.slice(3).map(({ name, block }) => [name, String(block)]), [['Dakelh Ti', '7000'], ['Southridge', '7000']])
+  assert.match(pg.draw(pg.examples[3]), /viewBox="0 0 1136 200"/)
+  const town = sign('bc-town-1955')
+  assert.match(town.draw(town.example), /viewBox="0 0 914\.4 457\.2"/)
+  for (const id of ['surrey-district', 'surrey-heritage']) {
+    const { draw, examples } = sign(id)
+    for (const sample of examples) assert.doesNotMatch(draw(sample), /Veterans|106 Avenue/)
+  }
+})
+
 test('every typeface a street sign asks for is one the view can load', { skip: !checkedOut }, () => {
   const source = readFileSync(new URL('signFonts.js', import.meta.url), 'utf8')
   const glob = source.match(/fonts\/\{([^}]+)\}-\*\.woff2/)[1].split(',')

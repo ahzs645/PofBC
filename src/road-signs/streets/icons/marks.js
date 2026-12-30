@@ -23,8 +23,15 @@ export const mark = (d, key, x, y, width, height = width) => {
   d.items.push({ kind: 'icon', key, x, y, width, height })
 }
 
-export const iconGroup = ({ key, x, y, width, height }) => {
+// A source drawing can prescribe a reflection or a tilt. Transform the illustration
+// alone so the wording stays readable and the download retains its original aspect.
+export const placeIcon = (d, key, matrix) => {
+  d.items.push({ kind: 'icon', key, matrix })
+}
+
+export const iconGroup = ({ key, x, y, width, height, matrix }) => {
   const { box: [left, top, w, h], body } = icon(key)
+  if (matrix) return '<g data-street-icon="' + key + '" transform="matrix(' + matrix.join(' ') + ')">' + body + '</g>'
   const scale = Math.min(width / w, height / h)
   const dx = x - (left + w / 2) * scale
   const dy = y - (top + h / 2) * scale

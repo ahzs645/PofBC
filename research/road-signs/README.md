@@ -1,8 +1,10 @@
 # British Columbia street-name signs
 
-Reviewed on 29 December 2026. Open **Objects → Road Signs → Street names** to see the drawings, notes and place register.
+Updated on 30 December 2026. See the [street-name comparison checkpoint](street-checkpoint.md) and [example ledger](street-examples.csv) for the new measurements and remaining work.
+
+Open **Objects → Road Signs → Street names** to see the drawings, notes and place register.
 The guide brings the 33 designs from the pinned [sheetmetalsigns](../../vendor/sheetmetalsigns) library together with 100 additional
-designs. Nine of the 133 are provincial examples. The rest concern streets, campuses and community signage. The 213 selectable
+designs. Nine of the 133 are provincial examples. The rest concern streets, campuses and community signage. The 215 selectable
 examples include diagram wording and placeholders such as “Sample Road”. Several examples can use the same design.
 
 ## How far the review reached
@@ -56,7 +58,8 @@ four paired examples. The Gurmukhi is a visual transcription and needs review by
 The second report anticipated more signs on Davis Road. Their installation and wording still need confirmation.
 [CKPG's report on Dakelh Ti](https://ckpgtoday.ca/2023/06/24/ogrady-road-to-be-officially-changed-to-dakelh-ti-in-august/)
 and the [city's notice of 24 June 2025](https://www.princegeorge.ca/city-hall/news-notices/section-dakelh-ti-closed-service-connections)
-establish the name chosen by Lheidli T’enneh for the former O’Grady Road and its use by the city. The new sign face remains open.
+establish the name chosen by Lheidli T’enneh for the former O’Grady Road and its use by the city. A [photograph by Will Peters](https://www.myprincegeorgenow.com/182358/news/ogrady-road-officially-renamed-dakelh-ti/)
+shows both Dakelh Ti and Southridge with 7000 at right. The crossing blade obscures the bottom left of Dakelh Ti.
 
 Three earlier news references could not be reopened during this review. The Richmond News photograph for Point Avenue
 and Prince George Citizen photograph for Marleau Road remain credited to the earlier catalogue. For UBC Vancouver,
@@ -137,7 +140,7 @@ The [generation and review log](imagegen.json) records the prompts, reference or
 The original references determined the final shapes. The SVGs contain editable paths. The other 17 draw on existing artwork,
 the guide library or source drawings. The analysis package includes the prompts, position reviews, aligned references,
 overlay proofs, transparent PNGs and all scores, including 2,556 reference pairs, 1,176 SVG pairs and 3,528 cross-checks.
-For the 22 details with an earlier comparable diagram, mean overlap rose from 56.1% to 88.7%.
+The initial icon comparison covered 22 earlier diagrams. The [current checks](reference-checks.csv) also track both canoe ends and both Vancouver illustrations against the prior release.
 
 The Komagata Maru Place illustrations are studies of Jag Nagra’s artwork. Teresa Windsor designed the Haisla Nation canoe sign.
 Credit and licence links for photographs appear with the source records. Consult the communities, creators and issuers
