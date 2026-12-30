@@ -9,18 +9,18 @@ The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) 
 | [Boothroyd Indian Band](https://boothroydband.wixsite.com/mysite) | The older Wix address returned a missing page. Look for a current government publication. |
 | [Dease River First Nation](https://www.deaseriverfirstnation.com/) | Current Nation website and two 24 April 2025 government PDFs with identical high-resolution raster emblem verified; native vector and rights remain open. |
 | [ʔEsdilagh First Nation](https://esdilaghfn.com/) | Current Nation site found; native stacked header SVG and horizontal footer raster verified. Reuse clearance remains open; see follow-up. |
-| Gitanyow | Check that future material belongs to the community government. Other Gitanyow organizations also publish artwork. |
+| Gitanyow | The Gitxsan Government Commission labels a small raster Gitanyow Band mark; distinct from the Office of Gitanyow signature on a 2023 notice. Current issuer master remains unverified. |
 | [Gitwinksihlkw Village Government](https://www.nisgaanation.ca/government/nisgaa-village-governments/gitwinksihlkw/) | The village page shows the Nisg̱a’a Lisims Government emblem. The separate village website has a laws and forms collection; its housing policy cover was text-only. A village-specific emblem remains open. |
 | [Gwawaenuk Tribe](https://www.mdtc.ca/blank-4) | The page is hosted by the Musgamagw Dzawada’enuxw Tribal Council. Its own branding belongs to the council. |
 | Kwaw-kwaw-Apilt | Community listings did not yield a verifiable image from the Nation. |
 | [Lhtako Dene Nation](https://www.ldnenviroupdates.com/) | A first-party raster emblem and dated Nation-issued letterhead are now verified as sources; see the follow-up below. Native vector and reuse clearance remain open. |
 | [Lower Nicola Indian Band](https://www.lnib.net/) | The 2022 Nation submission confirms the blue bear and lettering in a high-resolution raster letterhead; a 2025 report reproduces the signature without the bars. Native artwork remains open. |
 | [Nadleh Whut’en](https://www.nadleh.ca/) | The address found in the regional directory did not yield a usable first-party file. |
-| Oregon Jack Creek Band | Regional directories identify the community. A source for the individual government’s artwork remains open. |
-| [Popkum First Nation](https://popkum.ca/) | The site was under construction at the original check. No publishable identity file has been confirmed. |
+| Oregon Jack Creek Band | A signed 12 March 2025 Band letter shows an osprey emblem; scanned raster only. Current standalone master remains open. |
+| [Popkum First Nation](https://popkum.ca/) | Nation site remains text-only; affiliated Stó:lō Service Agency explicitly labels a 176 × 176 emblem. Nation-issued source and native vector remain open. |
 | Qayqayt First Nation | A dated report or first-party site is needed to distinguish a government identity from other uses of the name. |
 | [Shuswap Band](https://www.shuswapband.net/) | The website identifies a specific primary logo. The image request was refused. Retain the lead without recreating it from a filename. |
-| Sik-E-Dakh | A first-party example for the community government has yet to be confirmed. |
+| [Sik-E-Dakh](https://www.glenvowell.ca/) | First-party header emblem served at 3736 × 1165; 2023 signed notice corroborates it with separate wording. Raster only; native artwork and permission remain open. |
 | [Skatin Nations](https://skatin.ca/) | The website has a header photograph. A separate government emblem has yet to be identified. |
 | [Stswecem’c Xget’tem First Nation](https://sxfn.ca/) | The small initials icon is visible. A larger official mark or evidence of the icon’s use as the main identity would resolve this. |
 | [T’exelc (Williams Lake First Nation)](https://www.wlfn.ca/) | Nation-issued 2026 RFP cover visually establishes the stacked mark; native file format and reuse clearance remain open. |
@@ -29,7 +29,7 @@ The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) 
 | [Tseshaht First Nation](https://tseshaht.com/) | The official identity history, media kit and February 2025 branding policy are located. File format and use clearance remain unverified; see the follow-up below. |
 | [Tseycum First Nation](https://www.tseycum.ca/) | Native eagle paths in a 2024 Nation-authored letter and a 2026 MOU raster variant verified; current standalone issuer asset/reuse clearance remain open. |
 | [Union Bar First Nation](https://unionbarfirstnation.ca/) | The site icon appears generic. Its use as a Nation logo remains unverified. |
-| [Yakweakwioose First Nation](https://labrc.com/first-nation/yakweakwioose/) | The land management profile identifies the community. A government-issued example of its artwork is still needed. |
+| [Yakweakwioose First Nation](https://yakweakwioose.com/) | Nation landing-page signature and 2017 Nation law corroborate the black emblem; a cleaner affiliated emblem rendering also found. Raster only. |
 
 Keep the records open until a published example can be attributed to that Nation. Save its address, the original bytes, the date observed, any usage guidance and the file digest before making a comparison drawing.
 
@@ -100,6 +100,34 @@ These are provenance and publication leads, not gallery acquisitions. These reco
 - The [village website](https://www.gitwinksihlkw.ca/) hosts [bylaws](https://www.gitwinksihlkw.ca/bylaws) and [forms](https://www.gitwinksihlkw.ca/applications). Its [Residential Housing Programs Policy, p. 1](https://www.gitwinksihlkw.ca/_files/ugd/935baa_737bf4e830a44d2cb2a05ada3094a195.pdf#page=1) was downloaded and rendered. The cover shows text and rules, not a village emblem; the 12-page document has no placed images. Neither the text masthead nor an unrelated Lisims Government emblem resolves this record.
 
 All checks above are source references only: no artwork copied into the repository, no native-vector claim for these three Nations, no catalogue credit.
+
+## Source checks · 30 December 2026
+
+Current [published logo index](https://projects.ahmadjalil.com/PofBC/first-nations/logos.json) still contains 184 covered Nations; the five named subjects below are absent from that index and remain unfilled. IDs were checked against the main-branch catalogue. No gallery assets or coverage changes are included.
+
+### Sik-E-Dakh / Glen Vowell (`sik-e-dakh`)
+
+- The Nation's [current community website](https://www.glenvowell.ca/) names itself Sik-E-Dakh (Glen Vowell Band). The header references [its original Wix PNG](https://static.wixstatic.com/media/5637fb_4a0ba2ff2bdf4b6c848092b526d06d90~mv2.png) at 340 × 96/680 × 192 display renditions. Retrieved the original source asset and visually verified the black, red and white elongated emblem; native pixel dimensions **3736 × 1165**, RGBA, 6,586,395 bytes, SHA-256 `cd186e9de1927d3be71edecdc033e73680fc379e4689c90ed89d14bc511c9016`. The Nation name appears separately in the website header. This is high-resolution issuer-hosted raster art, not a source vector or an official consolidated wordmark.
+- The [joint evacuation alert rescind notice, p. 2](https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_12415106/File/Services/Public%20Notices/Fire%20Information/Sik-E-Dakh%20Evac%20Alert%20Rescind%20July%2018%202023.pdf#page=2), dated 18 July 2023, corroborates the same emblem with separate Sik-E-Dakh (Glen Vowell Band) lettering beneath. The upper-left artwork is a 240 × 69 bitmap (xref 18); the unrelated RDKS and Office of Gitanyow marks are separate objects. PDF SHA-256 `1057b892c03a81535f115ddb225999a23ed6028bc4868de74d27e4bcb0f83260`. No adoption date, native vector or reuse clearance inferred.
+
+### Yakweakwioose First Nation (`yakweakwioose`)
+
+- The Nation's [current landing page](https://yakweakwioose.com/) uses [this stacked signature](https://yakweakwioose.com/wp-content/uploads/2022/12/Yakweakwioose-First-Nation.jpg): 216 × 162 JPEG, 14,101 bytes, SHA-256 `4527479a24212977e2c989378be28408de1d7b46ef0f5f30ede000f1cec127e4`. Visually confirmed black circular formline emblem with the Nation name beneath. The upload-directory date is not an adoption date.
+- The Nation's [August 2017 Environmental Protection Law cover](https://static1.squarespace.com/static/642343488308b66e90c4d6b8/t/64277b28bd412b5328fc4b23/1680309035071/9.Y-Environmental%2BProtection%2BLaw_1.pdf#page=1) and [March 2019 draft cannabis law cover](https://static1.squarespace.com/static/642343488308b66e90c4d6b8/t/66f5937126d6cd363dbc9b7e/1727370097884/12.Y-Cannabis-Law-Feb-2019-Draft-v4%2B%28003%29.pdf#page=1) corroborate the emblem above the separate shared-office logo. Actual upper artwork is a 100 × 100 bitmap in each (xrefs 504 and 917); the shared three-part emblem is a different 417 × 417 bitmap. The 2019 document is marked draft; the cover's September 2018 date is not proof of final passage. The [Stó:lō Service Agency community directory](https://www.stolonation.bc.ca/about) separately labels a clean [176 × 176 PNG of the standalone emblem](https://cdn.prod.website-files.com/65fd03f28bce8958856f48de/6616a7e9d7e14940f4b5a36b_sto%CC%81_lo%CC%84-nation-about-service-agency-14.png), SHA-256 `a4157980b499f2faf5461370e94926e4d896827b9f5ab5f51ac92f60eb5c3c2b`. This is a corroborating affiliated source, not a first-party native vector. No reuse clearance verified.
+
+### Oregon Jack Creek Band (`oregon-jack-creek`)
+
+- The signed [Band letter accompanying FY 2018–19 financial statements, p. 1](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=692&DOC=Audited+consolidated+financial+statements&FY=2018-2019&lang=eng#page=1) is actually dated **12 March 2025**, despite the earlier financial reporting period. Its header shows a monochrome bird/landscape illustration next to the Band name. The entire physical page is a 2525 × 3300 raster scan (xref 171; no page drawings), not separately recoverable paths. PDF SHA-256 `f21fb49d257a3d2de471274f5eb81e4177184b3c8481dfc9f4233fead38e8022`. This establishes attributable dated usage, not a current standalone master, adoption date or artwork licence.
+
+### Popkum First Nation (`popkum`)
+
+- The [Stó:lō Service Agency community directory](https://www.stolonation.bc.ca/about) labels the [176 × 176 PNG](https://cdn.prod.website-files.com/65fd03f28bce8958856f48de/6616a8df67734f0017b11d66_sto%CC%81_lo%CC%84-nation-about-service-agency-22.png) explicitly as Popkum First Nation in the HTML. Visually confirmed a round black/white landscape with crossed implements; 5,444 bytes, SHA-256 `afe97caddc3d2169092e8c2018019355d8cd77539cc09b5ebf682160aa009f6b`. The [Nation's own landing page](https://popkum.ca/) remains a text-only placeholder at this check. The affiliated listing is useful evidence, but not an issuer-hosted master, adoption date, native vector or permission.
+
+### Gitanyow (`gitanyow`)
+
+- The [Gitxsan Government Commission board page](https://gitxsangc.ca/ggc-board-governance/) states that its three member communities are linked by their logos. The HTML explicitly labels [a Gitanyow Band image](https://gitxsangc.ca/wp-content/uploads/2020/06/gitanyow-logo.png) and links the former `gitanyow.com/wordpress/` site (that site did not serve usable content). The image is a 115 × 85 raster of stacked black/red designs, 12,245 bytes, SHA-256 `527224e9d8518208fc921bdfeb36739cf65a0f8a4a5e650764b5504395731caa`. It differs from the Office of Gitanyow artwork on the right of the [18 July 2023 regional notice, p. 2](https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_12415106/File/Services/Public%20Notices/Fire%20Information/Sik-E-Dakh%20Evac%20Alert%20Rescind%20July%2018%202023.pdf#page=2) (164 × 78 raster, xref 17). The Commission association supports the lead, but current Band-issued artwork, official variants and clearance remain unverified. Do not substitute artwork from the Hereditary Chiefs, fisheries authority, school or another Gitanyow organization.
+
+The native-vector search for these five remains open. Negative checks: Qayqayt's [2022 school-parent presentation, p. 3](https://nwdpac.ca/wp-content/uploads/2022/11/BCCPAC-Working-Together-DRAFT-SD40-DPAC.pdf#page=3) is an indexed third-party reference; PDF retrieval returned HTTP 500, not verified artwork. The Kwaw-kwaw-Apilt [taxation-law PDF](https://parti.fng.ca/fng-gpn-i/pi/en/521863/1/document.do) returned HTTP 403, not inspected. A third-party Boothroyd seal listing misnames another Band in its text; no issuer corroboration, so do not credit it.
 
 ## Published files added during review
 
