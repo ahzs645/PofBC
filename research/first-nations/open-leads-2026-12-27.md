@@ -18,7 +18,7 @@ The first survey left 45 records without artwork. The [catalogue](CATALOGUE.md) 
 | [Nadleh Whut’en](https://www.nadleh.ca/) | The address found in the regional directory did not yield a usable first-party file. |
 | Oregon Jack Creek Band | A signed 12 March 2025 Band letter shows an osprey emblem; scanned raster only. Current standalone master remains open. |
 | [Popkum First Nation](https://popkum.ca/) | Nation site remains text-only; affiliated Stó:lō Service Agency explicitly labels a 176 × 176 emblem. Nation-issued source and native vector remain open. |
-| Qayqayt First Nation | A dated report or first-party site is needed to distinguish a government identity from other uses of the name. |
+| Qayqayt First Nation | Indexed partner publications from November 2022 and June 2025 describe a named circular Nation emblem. Direct PDF retrieval failed; matching artwork, native format, issuer master and reuse remain unverified. |
 | [Shuswap Band](https://www.shuswapband.net/) | The website identifies a specific primary logo. The image request was refused. Retain the lead without recreating it from a filename. |
 | [Sik-E-Dakh](https://www.glenvowell.ca/) | First-party header emblem served at 3736 × 1165; 2023 signed notice corroborates it with separate wording. Raster only; native artwork and permission remain open. |
 | [Skatin Nations](https://skatin.ca/) | The website has a header photograph. A separate government emblem has yet to be identified. |
@@ -127,7 +127,7 @@ Current [published logo index](https://projects.ahmadjalil.com/PofBC/first-natio
 
 - The [Gitxsan Government Commission board page](https://gitxsangc.ca/ggc-board-governance/) states that its three member communities are linked by their logos. The HTML explicitly labels [a Gitanyow Band image](https://gitxsangc.ca/wp-content/uploads/2020/06/gitanyow-logo.png) and links the former `gitanyow.com/wordpress/` site (that site did not serve usable content). The image is a 115 × 85 raster of stacked black/red designs, 12,245 bytes, SHA-256 `527224e9d8518208fc921bdfeb36739cf65a0f8a4a5e650764b5504395731caa`. It differs from the Office of Gitanyow artwork on the right of the [18 July 2023 regional notice, p. 2](https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_12415106/File/Services/Public%20Notices/Fire%20Information/Sik-E-Dakh%20Evac%20Alert%20Rescind%20July%2018%202023.pdf#page=2) (164 × 78 raster, xref 17). The Commission association supports the lead, but current Band-issued artwork, official variants and clearance remain unverified. Do not substitute artwork from the Hereditary Chiefs, fisheries authority, school or another Gitanyow organization.
 
-The native-vector search for these five remains open. Negative checks: Qayqayt's [2022 school-parent presentation, p. 3](https://nwdpac.ca/wp-content/uploads/2022/11/BCCPAC-Working-Together-DRAFT-SD40-DPAC.pdf#page=3) is an indexed third-party reference; PDF retrieval returned HTTP 500, not verified artwork. The Kwaw-kwaw-Apilt [taxation-law PDF](https://parti.fng.ca/fng-gpn-i/pi/en/521863/1/document.do) returned HTTP 403, not inspected. A third-party Boothroyd seal listing misnames another Band in its text; no issuer corroboration, so do not credit it.
+The native-vector search for these five remains open. Negative checks: The Kwaw-kwaw-Apilt [taxation-law PDF](https://parti.fng.ca/fng-gpn-i/pi/en/521863/1/document.do) returned HTTP 403, not inspected. A third-party Boothroyd seal listing misnames another Band in its text; no issuer corroboration, so do not credit it.
 
 
 ## Source checks · 31 December 2026
@@ -183,3 +183,9 @@ The [source register](artwork-2026-12-27.json) records the files acquired for th
 | [Stz’uminus First Nation](https://www.stzuminus.com/) | The website preview includes white lettering on a dark field. |
 | [Tlatlasikwala First Nation](https://www.tlatlasikwala.com/) | A photographic masthead includes an emblem and name at the left. Keep the complete page image for comparison. |
 | [Upper Similkameen Indian Band](https://usib.ca/) | The header carries the full inscription. The icon cuts off the edges. |
+
+
+### Qayqayt First Nation (`qayqayt`)
+
+- New Westminster Secondary School's [2025 graduation program, physical p. 2](https://nwss.ca/wp-content/uploads/2025/06/Grad-Program-2025.pdf#page=2) has an indexed visual description of a monochrome circular emblem labeled with the Nation's name, accompanying a territory acknowledgement. The adjacent [program, p. 3](https://nwss.ca/wp-content/uploads/2025/06/Grad-Program-2025.pdf#page=3) names the Nation in the welcome. The district is a partner publisher, not the artwork issuer.
+- The [New Westminster DPAC November 2022 Working Together draft deck, physical p. 3](https://nwdpac.ca/wp-content/uploads/2022/11/BCCPAC-Working-Together-DRAFT-SD40-DPAC.pdf#page=3) independently has an indexed visual description of a circular monochrome emblem labeled Qayqayt First Nation beside separately identified Katzie and Kwantlen logos. The deck is a third-party draft. A previous direct request returned HTTP 500; the December 31 retrial remained inaccessible. The 2025 program likewise returned a verification interstitial. These are indexed dated-use leads, not freshly rendered, hash-verified or extracted artwork; matching outlines, native vector status, current use, adoption and reuse permission remain open. Do not substitute school masthead or flag-catalogue imagery for a Nation-issued master.
