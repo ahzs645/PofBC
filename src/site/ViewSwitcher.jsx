@@ -25,6 +25,7 @@ export const VIEWS = [
   { id: 'first-nations', label: 'First Nations', group: 'government', description: 'First Nations in British Columbia, with their names, languages and the logos they publish' },
   { id: 'laws', label: 'Laws', group: 'government', description: 'Every BC law on a map, by situation and by year' },
   { id: 'courts', label: 'Courts & Tribunals', group: 'government', description: 'Court and tribunal jurisdictions, appeals, judicial reviews and internal reviews' },
+  { id: 'grants', label: 'Federal Grants', group: 'government', description: 'Federal grants and contributions to B.C. recipients, with reported values, amendments and sources' },
   { id: 'parties', label: 'Political Parties', group: 'government', description: 'Provincial parties’ logos over time, with their formations and renamings' },
   { id: 'school-districts', label: 'School Districts', group: 'government', description: 'District histories, predecessor connections, original logos and salary records' },
   { id: 'police', label: 'Police Services', group: 'government', description: 'Police departments, RCMP service areas, specialized mandates and documented predecessors' },

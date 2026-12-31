@@ -31,6 +31,7 @@
 import { usePageTitle } from '../site/pageTitle.js'
 import { datesInText } from '../site/dates.js'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { grantsAtMoney } from '../grants/moneyLinks.js'
 import { SiteLink, searchFor } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
@@ -450,6 +451,7 @@ const About = ({ label }) => (
       <li>Nothing is added across schedules or organizations. A ministry pays a health authority, which pays BC Hydro: both are shown; their sum means nothing, and neither is traced into the other.</li>
       <li>Each schedule keeps its own period and label. A payer or payee is joined to the atlas identity standing in that period, and the printed names stay beside the site’s names.</li>
       <li>What is published but not matched, under the threshold, or not collected is stated with each perspective and never drawn as a recipient.</li>
+      <li><SiteLink to={{ view: 'grants' }}>Federal grants and contributions</SiteLink> lists Ottawa’s reported agreement values separately from these provincial accounts.</li>
       <li>Figures are as first published. A restatement would be a separate, labelled record.</li>
     </ul>
     <p>Research: <code>research/finance/README.md</code>, sections A, B, D and E. Data release <code>{MONEY_RELEASE}</code> (a fingerprint of the data, cited in shared links and exports), checked {MONEY_CHECKED}.</p>
@@ -547,6 +549,7 @@ const OrgContext = ({ node, data, fy, measure, dir, logo, trail, compact, tight,
   // how it stands to government; its role in the schedules (payer, payee) is read from its rows.
   const kind = typeLabel(orgType, ORG_NODES[node]?.k)
   const control = CONTROL_LABELS[ORG_NODES[node]?.g]
+  const grants = grantsAtMoney(node)
   const salaries = ORG_NODES[node]?.l ? { view: 'salaries', employer: ORG_NODES[node].l } : null
   const profile = ORG_NODES[node]?.p ? <> <SiteLink to={{ view: 'gallery', subject: ORG_NODES[node].p }}>Its profile in the register →</SiteLink></> : null
   const outside = <><span className="gov-muted">Not an atlas organization: held as a financial counterparty the schedules name.{control ? ` ${control}` : ''}</span>{profile}</>
@@ -570,11 +573,12 @@ const OrgContext = ({ node, data, fy, measure, dir, logo, trail, compact, tight,
                 <span className="gov-muted">{kind}</span>
                 {atlas && <> · <SiteLink to={atlas}>Atlas record →</SiteLink></>}
                 {!atlas && salaries && <> · <SiteLink to={salaries}>Salaries →</SiteLink></>}
+                {grants && <> · <SiteLink to={grants}>Federal grants →</SiteLink></>}
                 {coverageBelow && <> · <a href="#money-coverage" onClick={(event) => { event.preventDefault(); document.getElementById('money-coverage')?.scrollIntoView({ block: 'start' }) }}>Coverage ↓</a></>}
                 {onOpen && <> · <a href="#money-holdings" onClick={(event) => { event.preventDefault(); const card = document.getElementById('money-holdings'); card?.querySelector('details')?.setAttribute('open', ''); card?.scrollIntoView({ block: 'start' }) }}>What the site holds ↓</a></>}
               </p>
               )
-            : <p className="gov-flows__org-links">{link}</p>}
+            : <p className="gov-flows__org-links">{link}{grants && <> <SiteLink to={grants}>Federal grants →</SiteLink></>}</p>}
         </div>
       </div>
       {onOpen && !tight && <Holdings node={node} fy={fy} measure={measure} dir={dir} onOpen={onOpen} folded={compact} />}

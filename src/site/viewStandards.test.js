@@ -22,7 +22,7 @@ const files = readdirSync(src, { recursive: true }).filter((file) => file.endsWi
 const RECORD_VIEWS = [
   'laws/LawsView.jsx', 'laws/LawPage.jsx', 'laws/LawSituation.jsx', 'laws/LawReader.jsx',
   'airports/AirportsView.jsx', 'arms/ArmsView.jsx', 'courts/CourtsView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx',
-  'flags/FlagsView.jsx', 'gallery/GalleryView.jsx', 'government/GovernmentView.jsx', 'guides/GuidesView.jsx', 'health/HealthStoryView.jsx',
+  'grants/GrantsView.jsx', 'flags/FlagsView.jsx', 'gallery/GalleryView.jsx', 'government/GovernmentView.jsx', 'guides/GuidesView.jsx', 'health/HealthStoryView.jsx',
   'initiatives/InitiativesView.jsx', 'internal/InternalLogosView.jsx', 'nations/FirstNationsView.jsx', 'paper-models/PaperModelsView.jsx', 'parties/PartiesView.jsx',
   'patches/PatchesView.jsx', 'plates/PlatesView.jsx', 'police/PoliceView.jsx', 'posters/ShelfView.jsx',
   'publications/PublicationsView.jsx', 'road-signs/RoadSignsView.jsx', 'schools/SchoolDistrictsView.jsx'
@@ -34,7 +34,7 @@ const COVERED = [
   // Loads its records a file at a time, and says what it could not find beside its own search.
   'salaries/SalariesView.jsx'
 ]
-const DIRECTORIES = ['laws/LawTools.jsx', 'laws/AllLaws.jsx', 'laws/LawLibrary.jsx', 'laws/LawSearch.jsx', 'airports/AirportsView.jsx', 'careers/CareersView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
+const DIRECTORIES = ['grants/GrantsView.jsx', 'laws/LawTools.jsx', 'laws/AllLaws.jsx', 'laws/LawLibrary.jsx', 'laws/LawSearch.jsx', 'airports/AirportsView.jsx', 'careers/CareersView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
   'nations/FirstNationsView.jsx', 'parties/PartiesView.jsx', 'police/PoliceView.jsx', 'police/PoliceHistory.jsx', 'police/PoliceMap.jsx', 'schools/SchoolDistrictsView.jsx']
 /** The shelves of artwork, which take the same toolbar as the directories. */
 const SHELVES = ['patches/PatchesView.jsx', 'pins/PinFilters.jsx', 'plates/PlatesView.jsx', 'posters/ShelfView.jsx', 'publications/PublicationsView.jsx', 'road-signs/RoadSignsView.jsx']
@@ -78,7 +78,7 @@ test('a dropdown is the site’s own; only the editors and the money tables keep
 
 test('a record’s name is one size in every view, at every width', () => {
   const TITLES = {
-    'laws/laws.css': '.law-heading :is(h2, h3)',
+    'grants/grants.css': '.grants__heading h2', 'laws/laws.css': '.law-heading :is(h2, h3)',
     'arms/arms.css': '.arms__header h2', 'certificates/certificates.css': '.certificates__header h2', 'events/events.css': '.events__intro h2',
     'fire/fire.css': '.fire__detail-head h2', 'flags/flags.css': '.flags__detail-intro h2', 'gallery/identityCoverage.css': '.identity-hero h2',
     'initiatives/initiativeDetail.css': '.initiative__hero h2', 'nations/nations.css': '.nations__detail-head h2', 'parties/parties.css': '.parties__detail-head h2', 'police/police.css': '.police__detail-header h3',
@@ -93,7 +93,7 @@ test('a record’s name is one size in every view, at every width', () => {
 })
 
 test('a directory runs the page’s full width, as the masthead above it does', () => {
-  for (const [file, root] of [['laws/laws.css', 'laws'], ['airports/airports.css', 'airports'], ['careers/careers.css', 'careers'], ['fire/fire.css', 'fire'], ['flags/flags.css', 'flags'], ['nations/nations.css', 'nations'],
+  for (const [file, root] of [['grants/grants.css', 'grants'], ['laws/laws.css', 'laws'], ['airports/airports.css', 'airports'], ['careers/careers.css', 'careers'], ['fire/fire.css', 'fire'], ['flags/flags.css', 'flags'], ['nations/nations.css', 'nations'],
     ['parties/parties.css', 'parties'], ['police/police.css', 'police'], ['schools/schools.css', 'schools']]) {
     assert.doesNotMatch(read(file), new RegExp(`(^|\\n)\\.${root} \\{[^}]*max-width`), file)
   }

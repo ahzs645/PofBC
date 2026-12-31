@@ -1,3 +1,4 @@
+import { grantsFor } from '../grants/recipients.js'
 import { treatyAct } from '../laws/recordLinks.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
@@ -160,6 +161,7 @@ const NationDetail = ({ nation, place }) => <article className="nations__detail"
     {nation.languages.length > 0 && <p className="nations__detail-subtitle">{nation.languageGroups.join(' · ')}</p>}
     <div className="nations__actions">
       {nation.website && <ExternalLink href={nation.website}>Official website</ExternalLink>}
+      {grantsFor('nation:' + nation.id) && <SiteLink to={grantsFor('nation:' + nation.id)}>Federal grants under this name →</SiteLink>}
     </div>
   </div><Logo nation={nation} className="nations__hero-logo" /></header>
   <nav className="nations__section-nav" aria-label="Nation sections">

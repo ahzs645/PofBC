@@ -127,6 +127,8 @@ test('each record’s place names something its section can open', async () => {
   const ids = (list) => new Set(list.map(({ id }) => id))
   const { byKey } = await import('../../laws/laws.js')
   const { BODIES, SITUATIONS } = await import('../../laws/lawSituations.js')
+  const { RECIPIENTS: recipients } = await import('../../grants/recipients.js')
+  const { default: { departments } } = await import('../../../research/grants/source.json', { with: { type: 'json' } })
   const checks = {
     laws: ({ to }) => to.lawFor ? [...SITUATIONS, ...BODIES].some(({ id }) => id === to.lawFor) : byKey.has(to.law),
     'gallery-collections': ({ to }) => collectionById(to.logos)?.id === to.logos,
@@ -146,6 +148,7 @@ test('each record’s place names something its section can open', async () => {
     'school-districts': ({ to }) => ids(SCHOOL_DISTRICTS).has(to.district),
     'health-areas': ({ to }) => areaById(to.area)?.framework === to.layer,
     legislation: ({ to }) => Boolean(instrumentById(to.instrument)),
+    grants: ({ to }) => to['grant-body'] ? Object.hasOwn(recipients, to['grant-body']) : Object.hasOwn(departments, to['grant-department']),
     courts: ({ to }) => ids(COURT_BODIES).has(to.court),
     internal: ({ to }) => Boolean(resolveInternalPlace(new URLSearchParams(to))),
     airports: ({ to }) => to.view === 'airports' ? Boolean(to.airport) : collectionById(to.logos)?.id === to.logos

@@ -1,16 +1,6 @@
-// Records as CSV, for a spreadsheet. Cells that a spreadsheet would run as a formula are prefixed
-// with an apostrophe; amounts stay numbers.
-
 import { downloadBlob } from '../export/download.js'
-
-const cell = (value) => {
-  if (value === null || value === undefined) return ''
-  if (typeof value === 'number') return Number.isFinite(value) ? String(value) : ''
-  const text = String(value)
-  return `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replaceAll('"', '""')}"`
-}
-
-export const csvText = (header, rows) => [header, ...rows].map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
+import { csvText } from '../export/csv.js'
+export { csvText }
 
 /** Employer rows ([name, position, pay, expenses, year index, source id, PDF page]) as CSV. */
 export const employerCsv = (rows, { employer, years, sources }) => csvText(

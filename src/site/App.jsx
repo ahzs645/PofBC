@@ -24,6 +24,7 @@ const FireDepartmentsView = lazyView('fire-departments', 'FireDepartmentsView')
 const FirstNationsView = lazyView('first-nations', 'FirstNationsView')
 const LawsView = lazyView('laws', 'LawsView')
 const CourtsView = lazyView('courts', 'CourtsView')
+const GrantsView = lazyView('grants', 'GrantsView')
 const PartiesView = lazyView('parties', 'PartiesView')
 const GovernmentView = lazyView('government', 'GovernmentView')
 const InternalLogosView = lazyView('internal', 'InternalLogosView')
@@ -81,6 +82,7 @@ import { legacyInitiativeUrl } from '../initiatives/initiativePlace.js'
 import { movedGalleryPlace, movedGalleryUrl } from '../gallery/movedGalleryPlaces.js'
 import { GALLERY_PLACE_KEYS } from '../gallery/galleryPlace.js'
 import { FLAG_PLACE_KEYS } from '../flags/flagPlace.js'
+import { GRANT_PLACE_KEYS } from '../grants/grantPlace.js'
 import { COURTS_PLACE_KEYS } from '../courts/courtsPlaceKeys.js'
 import { FIRE_PLACE_KEYS } from '../fire/firePlace.js'
 import { NATION_PLACE_KEYS } from '../nations/nationPlace.js'
@@ -209,6 +211,7 @@ const writeView = (view) => {
   for (const key of ['view', ...(view === 'generator' ? [] : LOCKUP_KEYS), SEARCH_KEY, 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'street', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'decal', 'press', 'show', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
   for (const key of ['law', 'lawTab', 'lawKind', 'lawQuery', 'lawScope', 'lawSection', 'lawMatch', 'lawLine', 'lawHistory', 'lawFrom', 'lawPoints', 'lawPlace', 'lawMention', 'lawAgency', 'lawCode', 'lawListing', 'lawDistrict', 'forest', 'districtCode', 'payKind', 'payCents', 'portfolio', 'body', 'lawArea', 'lawFor', 'lawIn', 'lawYear', 'lawMerge', 'lawSize', 'lawMark', 'lawOld']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
+  for (const key of GRANT_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of FIRE_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of NATION_PLACE_KEYS) url.searchParams.delete(key)
@@ -449,6 +452,12 @@ export const App = () => {
       {view === 'courts' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading courts and tribunals…</p>}>
           <CourtsView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'grants' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading federal grants…</p>}>
+          <GrantsView key={visit} />
         </Suspense>
       )}
 

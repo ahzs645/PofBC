@@ -10,6 +10,7 @@ const CHECKS = [
   'check-fire-departments-render.mjs',
   'check-first-nations-render.mjs',
   'check-courts-render.mjs',
+  'check-grants-render.mjs',
   'check-flags-render.mjs',
   'check-publications-render.mjs',
   'check-bc-electric-railway-render.mjs',

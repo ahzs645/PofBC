@@ -7,6 +7,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { Segmented } from '../site/Segmented.jsx'
+import { grantsFor } from '../grants/recipients.js'
 import { employerLaws } from '../laws/listedEmployers.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { employerGovernment } from './employerGovernment.js'
@@ -118,6 +119,7 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
 
   const year = wantedYear ?? openingYear(entry, sources) ?? 0
   const name = entry.names.at(-1)
+  const grants = grantsFor('employer:' + entry.slug)
   const government = onOpenGovernment && employerGovernment(entry.body, years[year])
   remember?.(name)
   // Keep employee statistics apart from council, board and appointee schedules in the same period.
@@ -241,6 +243,9 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
           {/* A municipality is not a provincial body, so its profile is in the collection register. */}
           {!entry.body && MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] && <> · <SiteLink className="salaries__link" to={{ view: 'gallery', subject: MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] }}>Municipal profile in the register →</SiteLink></>}
         </p>
+        {grants && <p className="salaries__note">
+          <SiteLink className="salaries__link" to={grants}>Federal grants and contributions under matching names →</SiteLink>
+        </p>}
         {employerLaws(entry.slug).map(({ label, to }) =>
           <p className="salaries__note" key={to.law || to.lawKind}>
             <SiteLink className="salaries__link" to={to}>{label} →</SiteLink>

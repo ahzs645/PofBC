@@ -25,6 +25,10 @@
     "*.css"
   ],
   "scripts": {
+    "build:grants": "python3 scripts/build-grants.py",
+    "build:grant-links": "node scripts/build-grant-links.mjs",
+    "check:grants:browser": "node scripts/check-grants-browser.mjs",
+    "check:grants": "node scripts/build-grant-links.mjs --check && node --test src/grants/*.test.js && NODE_ENV=production node scripts/check-grants-render.mjs",
     "check:courts": "node --test src/courts/*.test.js src/site/browserHistory.test.js && NODE_ENV=production node scripts/check-courts-render.mjs",
     "build:police": "node scripts/build-police-history.mjs && node scripts/export-police-directory.mjs",
     "check:police": "node scripts/build-police-history.mjs --check && node scripts/export-police-directory.mjs --check && node --test src/police/*.test.js src/gallery/identitySubjects.test.js src/government/relatedBodies.test.js src/site/browserHistory.test.js && node scripts/check-police-render.mjs",

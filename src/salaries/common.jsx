@@ -10,8 +10,7 @@ import { SourceLink } from './DisclosureEvidence.jsx'
 import { formatMoney as money } from './money.js'
 import { hasExpenseAmount } from './viewState.js'
 
-const BASE = import.meta.env?.BASE_URL ?? '/'
-const loaded = new Map()
+export { loadJson } from '../site/loadJson.js'
 
 export const count = (value, one, many) => `${value.toLocaleString('en-CA')} ${value === 1 ? one : many}`
 export const wordsOf = (text) => text.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -32,24 +31,6 @@ export const SalaryPageHeading = ({ id, back, current, children }) => (
     </div>
   </>
 )
-
-/** A gzipped file, decompressed here; or plain JSON, if the server already undid the gzip. */
-export const loadJson = (path, { reload = false } = {}) => {
-  if (reload) loaded.delete(path)
-  if (!loaded.has(path)) {
-    const request = fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, ...(reload ? { cache: 'reload' } : {}) }).then(async (response) => {
-      if (!response.ok) throw new Error(`${response.status}`)
-      const bytes = new Uint8Array(await response.arrayBuffer())
-      if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
-        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
-        return JSON.parse(await new Response(stream).text())
-      }
-      return JSON.parse(new TextDecoder().decode(bytes))
-    }).catch((error) => { if (loaded.get(path) === request) loaded.delete(path); throw error })
-    loaded.set(path, request)
-  }
-  return loaded.get(path)
-}
 
 export const PersonIcon = () => (
   <svg className="salaries__icon" viewBox="0 0 21 22" aria-hidden="true">

@@ -16,6 +16,7 @@ export const VIEW_LOADERS = {
   'first-nations': () => import('../nations/FirstNationsView.jsx'),
   laws: () => import('../laws/LawsView.jsx'),
   courts: () => import('../courts/CourtsView.jsx'),
+  grants: () => import('../grants/GrantsView.jsx'),
   parties: () => import('../parties/PartiesView.jsx'),
   // The government diagram carries a century and a half of ministries with it.
   government: () => import('../government/GovernmentView.jsx'),

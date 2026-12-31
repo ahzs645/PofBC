@@ -205,6 +205,24 @@ export const SEARCH_SOURCES = [
     }
   },
   {
+    // Only the linked names and publishers. The full index belongs to the grants view.
+    id: 'grants', label: 'Federal grants', view: 'grants',
+    load: async () => {
+      const { RECIPIENTS, grantsFor } = await import('../../grants/recipients.js')
+      const { DEPARTMENTS } = await import('../../grants/grants.js')
+      return [
+        ...Object.entries(RECIPIENTS).map(([id, item]) => ({
+          id, title: item.label, subtitle: item.count + (item.count === 1 ? ' federal disclosure' : ' federal disclosures'),
+          keywords: [...item.names, 'federal grants contributions'], to: grantsFor(id)
+        })),
+        ...Object.entries(DEPARTMENTS).map(([code, title]) => ({
+          id: 'department:' + code, title, subtitle: 'Federal grants by department',
+          keywords: [code, 'contributions'], to: { view: 'grants', 'grant-department': code }
+        }))
+      ]
+    }
+  },
+  {
     id: 'courts', label: 'Courts and tribunals', view: 'courts',
     load: async () => {
       const { COURT_BODIES } = await import('../../courts/courtsData.js')

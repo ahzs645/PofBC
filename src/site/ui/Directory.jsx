@@ -6,7 +6,7 @@
 // changes all of them. The order in the toolbar is always the same: switch (Segmented.jsx), search,
 // filters, then anything of the page's own.
 
-import { forwardRef, useId, useRef, useState } from 'react'
+import { forwardRef, useEffect, useId, useRef, useState } from 'react'
 import { writeHistory } from '../browserHistory.js'
 import { holdScroll } from '../holdScroll.js'
 import { previewCount } from './groupPreview.js'
@@ -51,7 +51,8 @@ export const DirectoryStatus = ({ count, onClear, children }) => (
  * A long list a page at a time. How far it has been opened is kept with the history entry, so Back
  * from a record returns to a list of the same length. Call `reset` when the filters change.
  */
-export const useShowMore = (items) => {
+// A worker-backed directory can pass the full count and request only the first `limit` rows.
+export const useShowMore = (items, total = items.length) => {
   const [limit, setLimit] = useState(() => globalThis.history?.state?.directoryLimit ?? DIRECTORY_PAGE)
   const list = useRef(null)
   const keep = (next) => {
@@ -60,14 +61,23 @@ export const useShowMore = (items) => {
       writeHistory(globalThis.location.href, { replace: true, state: { ...globalThis.history?.state, directoryLimit: next } })
     }
   }
-  const reset = () => { if (limit !== DIRECTORY_PAGE) keep(DIRECTORY_PAGE) }
-  const more = () => {
-    const first = limit
-    keep(limit + DIRECTORY_PAGE)
-    // The keyboard carries on from the first record just added.
-    requestAnimationFrame(() => list.current?.children[first]?.querySelector('a, button')?.focus({ preventScroll: true }))
+  const focusAt = useRef(null)
+  const reset = () => {
+    focusAt.current = null
+    if (limit !== DIRECTORY_PAGE) keep(DIRECTORY_PAGE)
   }
-  return { shown: items.slice(0, limit), list, reset, more, total: items.length }
+  const more = () => {
+    focusAt.current = limit
+    keep(limit + DIRECTORY_PAGE)
+  }
+  // The keyboard carries on from the first new record, once it has actually arrived.
+  useEffect(() => {
+    const first = focusAt.current
+    if (first === null || first >= items.length) return
+    focusAt.current = null
+    list.current?.children[first]?.querySelector('a, button')?.focus({ preventScroll: true })
+  }, [limit, items.length])
+  return { shown: items.slice(0, limit), list, reset, more, total, limit }
 }
 
 /** The button under a list that has more to show. `noun` is plural: "departments". */
