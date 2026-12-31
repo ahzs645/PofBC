@@ -129,6 +129,35 @@ Current [published logo index](https://projects.ahmadjalil.com/PofBC/first-natio
 
 The native-vector search for these five remains open. Negative checks: Qayqayt's [2022 school-parent presentation, p. 3](https://nwdpac.ca/wp-content/uploads/2022/11/BCCPAC-Working-Together-DRAFT-SD40-DPAC.pdf#page=3) is an indexed third-party reference; PDF retrieval returned HTTP 500, not verified artwork. The Kwaw-kwaw-Apilt [taxation-law PDF](https://parti.fng.ca/fng-gpn-i/pi/en/521863/1/document.do) returned HTTP 403, not inspected. A third-party Boothroyd seal listing misnames another Band in its text; no issuer corroboration, so do not credit it.
 
+
+## Source checks · 31 December 2026
+
+Checked the live [logo index](https://projects.ahmadjalil.com/PofBC/first-nations/logos.json) (184 covered Nations) and the main-branch catalogue. All five stable subject IDs below remain absent from the imagery index; no gallery credit is claimed.
+
+### Gwawaenuk Tribe (`gwawaenuk`)
+
+- The Tribe's [current official home page](https://gwawaenuktribe.ca/) actually displays [Gws-logo_v01.svg](https://gwawaenuktribe.ca/wp-content/uploads/2023/08/Gws-logo_v01.svg) as an HTML image, separately from its written title. Retrieved the original 44,154-byte SVG, SHA-256 `32fb695e288e6a703bfb3194e517bfadeb4131176fce32bad7bcdddc70b89dc9`. The 609 × 609 viewBox contains 54 paths, five circles and grouping/style elements; no image, text or external references. Rendered it independently at 500 × 500: circular green border, red/black/green bird and canoe composition. This is a native current issuer SVG, not a bitmap wrapper or a tribal-council mark. August 2023 is an upload-directory date, not confirmed adoption.
+- The [issuer website](https://gwawaenuktribe.ca/contact/) expressly restricts use of its imagery without written Tribe permission. Record the link and source characteristics only; do not rehost, trace or promote the artwork without authorization.
+
+### Skatin Nations (`skatin`)
+
+- The issuer's [employment opportunities PDF, physical p. 3](https://skatin.ca/wp-content/uploads/2025/07/Skatin-Employment-Opportunities-PSE.pdf#page=3) displays a standalone bear-paw emblem twice beside its letterhead. Downloaded and visually checked all three pages; each repeats the identical raster xref 173 (452 × 442 pixels). The grayscale line art is not native paths; the page's unrelated text and rules are separate. PDF SHA-256 `2a5cb64c0d1193bab60c94ef146f8798efc4fa8fe0f365ca9a43229e90aba69a`. The [Nation homepage](https://skatin.ca/) has no separately identified logo image in its masthead. July 2025 is a file-directory date only. Government master/variants, exact current primary use and permission remain open.
+
+### Tl’esqox / Toosey (`tlesqox`)
+
+- The [2018–19 Band financial statements, p. 3](https://fnp-ppn.aadnc-aandc.gc.ca/fnp/Main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=718&DOC=Audited+consolidated+financial+statements&FY=2018-2019&lang=eng#page=3) contain the signed management statement with its distinct multicolour circular emblem adjacent to the Band name. The physical page is a single 1262 × 1640 full-page scan (xref 4), no drawings; PDF SHA-256 `e9c25dc9ec666bb417ebd76ee88d70a6ddcfa2b8ebd726796c18aa4ac368972e`.
+- The [Tsilhqot’in National Government's 2019 wildfire report, p. 65](https://tsilhqotin.ca/wp-content/uploads/2025/01/Tsilhqot-in-Nation-Wildfire-Report-The-Fires-Awakened-Us-2019.pdf#page=65) labels the corresponding emblem explicitly with Tl’esqox/Toosey. Its logo region is a 78 × 78 raster (xref 1308), separate from the photograph and text; PDF SHA-256 `5fe53ff6c7ccaced3a4db955b886d7bde8ad50aa87694cccee7b890a90a9b48c`. Both PDF placements visually checked. This corroborates attributable historical use, not a contemporary original; the listed Nation website returned HTTP 503. Native master and reuse clearance remain open.
+
+### Tsal’alh (`tsalalh`)
+
+- The [Northern St’át’imc Health Plan, p. 1](https://lillooettribalcouncil.ca/wp-content/uploads/2018/07/interim-Northern-Statimc-Health-Plan.pdf#page=1), February 2015, updated March 2016, identifies the red-lettered mountain/circular/wave mark in its row of six logos. The entire logo row is a single bitmap (592 × 128, xref 17); no paths on cover. PDF SHA-256 `c4ea0193db16459fba952ce0b9f1ac7823388ce2f08756674c620d9f596966dd`. The first logo visibly reads Tsal’alh, distinct from other communities' artwork. Affiliated historical-use reference rather than separately extractable issuer art. A Chief-signed letter reproduced in a [public doctoral thesis, recorded PDF p. 184](https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/50436d76-fa9f-4c2d-b223-3652fd7d5fe4/content#page=184) was indexed with the same artwork, but direct PDF retrieval returned HTTP 403; not independently inspected and not classified as vector or raster. Nation domain returned HTTP 503.
+
+### Union Bar (`union-bar`)
+
+- The Nation's [website](https://unionbarfirstnation.ca/) is a generic landing page, not independent confirmation of a specific mark. Checked the first seven physical pages in the Nation's federally published FY [2021–22](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=588&DOC=Audited+consolidated+financial+statements&FY=2021-2022&lang=eng), [2024–25](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=588&DOC=Audited+consolidated+financial+statements&FY=2024-2025&lang=eng) and [2025–26](https://services.sac-isc.gc.ca/fnp/main/Search/DisplayBinaryData.aspx?BAND_NUMBER_FF=588&DOC=Audited+consolidated+financial+statements&FY=2025-2026&lang=eng) financial statements. Covers, contents, signed management statements and opening accounting pages are all scans with text headings and no visible Nation emblem; no drawings in the inspected pages. Do not infer a logo from unrelated auditor headings or site favicons. No credible native current art established.
+
+No files or gallery visuals were copied or changed; the native source discovery is documented for later clearance.
+
 ## Published files added during review
 
 The [source register](artwork-2026-12-27.json) records the files acquired for these 19 Nations. See the [catalogue](CATALOGUE.md) for links to the published files and their corresponding drawings.
