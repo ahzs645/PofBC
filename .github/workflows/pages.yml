@@ -64,6 +64,7 @@ jobs:
           .github/scripts/fetch-submodule.sh vendor/brandkit
           .github/scripts/fetch-submodule.sh vendor/plateforge src
           .github/scripts/fetch-submodule.sh vendor/sheetmetalsigns src fonts
+          .github/scripts/fetch-submodule.sh vendor/signforge src public/overlaps
           .github/scripts/fetch-submodule.sh vendor/template-printer frontend
 
       - name: Fetch the tools to build

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useArtwork } from './useArtwork.js'
+import { useArtwork } from 'signforge'
 import { showFonts } from './signFonts.js'
 
 /** A thumbnail, drawn once it nears the screen: a section can hold two hundred and more. */
