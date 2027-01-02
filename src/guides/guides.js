@@ -8,9 +8,9 @@ import { formatDate } from '../site/dates.js'
 import { BC_BOOKS, BC_FAMILIES, BC_FOOTNOTE } from '../../vendor/brandkit/manuals/bc/index.js'
 
 const LINKS = {
-  // One link a family: the piece of this site most directly rebuilt from its manuals.
   'visual-identity-program': [
-    { label: 'The 1977 stationery, built from these manuals', to: { view: 'stationery' } }
+    { label: 'The 1977 stationery, built from these manuals', to: { view: 'stationery' } },
+    { label: 'Forest road signs and the Sign Manual grid', to: { view: 'road-signs', section: 'forest-roads' } }
   ],
   'bc-hydro': [
     { label: 'BC Hydro’s marks, in the Logos gallery', to: { view: 'gallery', logos: 'bc-hydro' } }

@@ -317,7 +317,7 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
             </div>
           )}
           <div className="pv-top-actions">
-            {variations?.toolbar && (
+            {variations?.toolbar && !(modelled && variations.drawingOnly) && (
               <Select className="pv-edition" aria-label={variations.label} value={variation.id} onChange={setVariationId}>
                 {variations.options.map(({ id, label, note }) => <option key={id} value={id} title={note}>{label}</option>)}
               </Select>

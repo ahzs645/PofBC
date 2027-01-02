@@ -331,6 +331,24 @@ const warning = (() => {
     ]
   }
 })()
+// Sign Manual p. 4, fig. 6 gives a horizontal warning for words alone.
+// Its signature uses the horizontal band (p. 8, fig. 2). Keep the portrait
+// warning from the control-sign chart as its own variant.
+const horizontalWarning = (() => {
+  const { A, B, y } = sign(4, 2)
+  return {
+    id: 'sign-warning-horizontal', label: 'Horizontal warning, 4 × 2 ft', group: 'Signs', unit: 'mm', width: A, height: B, physical: ['48in', '24in'], raster: 1200,
+    title: 'Province of British Columbia / horizontal warning sign',
+    description: 'The 1977 Sign Manual shows a horizontal warning for words alone (p. 4, fig. 6). The bottom grid row carries the ministerial signature (p. 8, fig. 2). The forestry message is an illustrative example for historical study.',
+    elements: [
+      { type: 'background', fill: 'yellow' },
+      text('sign-title', 'Warning', 0.75 * y, 1.5 * y, capSize(y), { font: 'medium', colour: 'ink' }),
+      { type: 'paragraph', id: 'sign-message', text: 'Logging trucks may be using this road.', x: 0.75 * y, y: 2.5 * y, width: 10.5 * y, size: capSize(inch(2)), leading: inch(3.25), maxLines: 3, font: 'medium', colour: 'ink' },
+      line(0.75 * y, 5 * y, 11.25 * y, 5 * y, 2),
+      { type: 'logo', signature: 'sign-horizontal', colourway: 'black', x: 0.75 * y, y: 5.15 * y, width: 10.5 * y, height: 0.7 * y }
+    ]
+  }
+})()
 const octagon = (cx, top, size) => {
   const r = size / 2
   const k = r * Math.tan(Math.PI / 8)
@@ -356,7 +374,7 @@ const regulatory = (() => {
   }
 })()
 
-export const applications = () => [memo, news, titlePage, blackCover, annualReport, statementPage, tender, announcement, flash, securityFlash, door, boxSide, boxRear, primary, information, blade, directional, warning, regulatory]
+export const applications = () => [memo, news, titlePage, blackCover, annualReport, statementPage, tender, announcement, flash, securityFlash, door, boxSide, boxRear, primary, information, blade, directional, warning, horizontalWarning, regulatory]
 
 // --- The guide: the program as it applies across the four manuals, generated from the brand.
 const signatureRow = (items, y, height, colourway = 'positive') => {

@@ -152,3 +152,33 @@ button.sign-marks__row > :last-child { font-weight: 600; }
 .road-history__changes th, .road-history__changes td:nth-child(2), .road-history__changes td:last-child { white-space: nowrap; }
 .road-history__changes td span { color: var(--ink-muted); }
 .road-history .directory-more { margin: 8px 0 12px; }
+
+/* The six assemblies include both a tall stack and a wide pair of boards. */
+.road-signs .plates__family-head h2 { margin: 0; font-size: var(--section-size); }
+.forest-studies { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; margin: 18px 0; }
+.forest-study { min-width: 0; }
+.forest-study .plates__thumb { height: clamp(180px, 20vw, 310px); aspect-ratio: auto; padding: 18px; }
+.forest-study img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 14%)); }
+.forest-study__links { display: flex; gap: 4px 12px; flex-wrap: wrap; padding: 7px 4px 0; font-size: 13px; }
+.forest-earlier { display: grid; grid-template-columns: minmax(150px, 22%) 1fr; gap: 22px; align-items: center; }
+.forest-earlier .plates__thumb { height: 115px; }
+.forest-earlier p, .forest-records { line-height: 1.55; }
+.forest-records { font-size: 14px; }
+.forest-records .disclosure + .disclosure { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--outline); }
+.forest-records ul { columns: 2 300px; padding-left: 18px; }
+.forest-records ul li { break-inside: avoid; margin-bottom: 6px; }
+.forest-records ol { padding: 0; }
+.forest-records ol li { padding: 12px 0; display: grid; grid-template-columns: 156px 1fr; border-top: 1px solid var(--outline); }
+.forest-records time { font-weight: 600; }
+.forest-records__table { overflow-x: auto; }
+.forest-records table { border-collapse: collapse; width: 100%; }
+.forest-records :is(th,td) { text-align: left; padding: 9px; border-bottom: 1px solid var(--outline); }
+.forest-records a, .forest-study__links a, .road-signs .plates__family-head p a { color: var(--ink); text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .forest-studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forest-study .plates__thumb { padding: 8px; }
+  .forest-earlier, .forest-records ol li { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 485px) {
+  .road-signs .segmented[aria-label="Which signs"] { display: grid; grid-template-columns: 1fr 1fr; }
+}

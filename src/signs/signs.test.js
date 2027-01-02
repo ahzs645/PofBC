@@ -19,10 +19,12 @@ import { loadInitiative } from '../initiatives/initiatives.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { FOREST_SERVICE_POSTERS } from '../posters/forest-service/posters.js'
 import { GALLERY_COLLECTIONS } from '../gallery/collections.js'
+import { forestSigns, FOREST_ROADS } from './forest-roads/signs.js'
 import { EVENTS } from '../events/events.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const DRAWINGS = {
+  ...Object.fromEntries(Object.keys(forestSigns).map(id => [id, read('./forest-roads/' + id + '.svg')])),
   [bearAwareWindowId]: read(`../../public/${bearAwareWindowSvg}`),
   ...Object.fromEntries(Object.keys(ENTRY_SIGNS).map((id) => [id, read(`./entering-bc/${id}.svg`)])),
   ...Object.fromEntries(Object.keys(INFORMATION_SIGNS).map((id) => [id, read(`./information-signs/${id}.svg`)])),
@@ -35,7 +37,7 @@ const DRAWINGS = {
   'proposed-park-symbols': read('./parks/proposed-park-symbols.svg'),
   ...Object.fromEntries(FIRE_DANGER_IDS.map((id) => [id, read(`./fire-danger/${id}.svg`)]))
 }
-const ALL_SIGNS = { [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...INFORMATION_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS, ...FIRE_DANGER_SIGNS }
+const ALL_SIGNS = { ...forestSigns, [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...INFORMATION_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS, ...FIRE_DANGER_SIGNS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
@@ -77,6 +79,8 @@ test('every link lands somewhere that exists, and no text has an em dash', async
             if (to.part) assert.ok(FOREST_SERVICE_POSTERS[to.poster]?.parts[to.part], `${id}/${partId}: no part ${to.part}`)
           } else if (to.view === 'signs') {
             assert.ok(SIGNS[to.sign] && to.sign !== id, `${id}/${partId}: no other sign ${to.sign}`)
+          } else if (to.view === 'road-signs') {
+            assert.equal(to.section, FOREST_ROADS)
           } else if (to.view === 'gallery') {
             assert.ok(GALLERIES.has(to.logos), `${id}/${partId}: no logo collection ${to.logos}`)
           } else if (to.view === 'initiatives') {

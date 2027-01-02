@@ -1,8 +1,11 @@
 // Where the road signs view is, as its address says: `?view=road-signs&section=warning`,
-// `&sign=R-001-u`, `&section=street-names&family=island`, `&street=victoria`. No sign data here, so it
-// can be tested alone; the view passes in what exists.
+// `&sign=R-001-u`, `&section=street-names&family=island`, `&street=victoria`. The forest road
+// section has its own design families. The view passes in the other catalogues.
 
-/** The section of street-name signs, beside the ministry catalogue's own thirteen. */
+import { families as forestFamilies } from '../signs/forest-roads/evidence.js'
+import { FOREST_ROADS } from '../signs/forest-roads/signs.js'
+
+/** The section of street-name signs, beside the ministry catalogue’s own thirteen. */
 export const STREET_NAMES = 'street-names'
 export const TIMELINE = 'timeline'
 
@@ -21,6 +24,10 @@ export const readSignPlace = (search, { sections, families, findSign, streets })
   const sample = params.get('example') === 'measured' && record?.extraSample
   const example = Number(params.get('example'))
   const names = !sign && (Boolean(street) || params.get('section') === STREET_NAMES)
+  if (!names && !sign && params.get('section') === FOREST_ROADS) {
+    const family = params.get('family')
+    return { section: FOREST_ROADS, family: Object.hasOwn(forestFamilies, family) ? family : null, sign, street }
+  }
   const kind = params.get('kind')
   const timeline = !names && (selected?.year || params.get('section') === TIMELINE)
   return {
@@ -38,7 +45,7 @@ export const signUrl = (base, { section, family, kind, sign, street, example }) 
   const url = new URL(base)
   url.searchParams.set('view', 'road-signs')
   const names = section === STREET_NAMES
-  for (const [key, value] of Object.entries({ section, family: names ? family : null, kind: names || section === TIMELINE ? kind : null, sign, street, example: street ? example : null })) {
+  for (const [key, value] of Object.entries({ section, family: names || section === FOREST_ROADS ? family : null, kind: names || section === TIMELINE ? kind : null, sign, street, example: street ? example : null })) {
     if (value) url.searchParams.set(key, value)
     else url.searchParams.delete(key)
   }
