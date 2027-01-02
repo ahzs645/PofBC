@@ -3,6 +3,7 @@
 
 import { lazy } from 'react'
 import { bearAwareWindowId, bearAwareWindowScan } from '../initiatives/bearAwareArtwork.js'
+import { forestThumbs, forestLoaders } from './forest-roads/artwork.js'
 import { ShelfView } from '../posters/ShelfView.jsx'
 import { SIGNS, SIGN_SERIES } from './catalogue.js'
 import { FOREST_SERVICE_SIGNS } from './forest-service/signs.js'
@@ -76,6 +77,7 @@ const informationReferences = import.meta.glob('./information-signs/*.reference.
 const informationIds = Object.keys(INFORMATION_SIGNS)
 
 const LOADERS = {
+  ...forestLoaders,
   [bearAwareWindowId]: () => import('./bearAwareWindow.js').then(({ loadBearAwareWindow }) => loadBearAwareWindow()),
   ...Object.fromEntries(entryFiles.map(([id, file]) => [id, entryDrawing(id, entryRaw[file])])),
   ...Object.fromEntries(informationIds.map((id) => [id, informationDrawing(id, informationRaw[`./information-signs/${id}.svg`], {
@@ -105,6 +107,7 @@ const LOADERS = {
 }
 
 const THUMBNAILS = {
+  ...forestThumbs,
   [bearAwareWindowId]: import.meta.env.BASE_URL + bearAwareWindowScan,
   ...Object.fromEntries(entryFiles.map(([id]) => [id, `${import.meta.env.BASE_URL}${entryReconstructionFile(id)}`])),
   ...Object.fromEntries(informationIds.map((id) => [id, informationUrls[`./information-signs/${id}.svg`]])),

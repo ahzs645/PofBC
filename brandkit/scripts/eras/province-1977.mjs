@@ -425,7 +425,7 @@ brand.sets = [
   set('advertisement', 'Advertisement', [['advert-tender', 'Tender'], ['advert-announcement', 'Announcement']]),
   set('shoulder-flash', 'Shoulder flash', [['uniform-flash', 'Job function'], ['uniform-security', 'Security']]),
   set('vehicle-markings', 'Vehicle markings', [['vehicle-door', 'Door'], ['vehicle-van-truck', 'Van truck, side'], ['vehicle-van-truck-rear', 'Van truck, rear']]),
-  set('sign', 'Sign', [['sign-primary-identification', 'Primary identification'], ['sign-secondary-identification', 'Secondary identification'], ['sign-standard-information', 'Standard information'], ['sign-directional', 'Directional'], ['sign-warning', 'Warning'], ['sign-regulatory', 'Regulatory']]),
+  set('sign', 'Sign', [['sign-primary-identification', 'Primary identification'], ['sign-secondary-identification', 'Secondary identification'], ['sign-standard-information', 'Standard information'], ['sign-directional', 'Directional'], ['sign-warning', 'Warning, vertical'], ['sign-warning-horizontal', 'Warning, horizontal'], ['sign-regulatory', 'Regulatory']]),
   ...drawn.sets,
   ...signs.sets.map((entry) => ({ ...entry, id: entry.id.replace(/^drawn-/, 'drawn-sign-') }))
 ]
@@ -469,6 +469,7 @@ cite(brand, {
     'sign-secondary-identification': ['S14', 'S15', ...SIGNS],
     'sign-directional': ['S19', 'S20', ...SIGNS],
     'sign-warning': ['S23', 'S24', 'S10', ...SIGNS],
+    'sign-warning-horizontal': ['S06', 'S10', 'S23', 'S09', ...SIGNS],
     'sign-regulatory': ['S23', 'S24', 'S10', ...SIGNS],
     ...Object.fromEntries(Object.entries(drawn.sources).map(([id, pages]) => [id, [...pages, ...(pages[0].startsWith('V') && pages[0] !== 'V18' ? ['V05'] : [])]])),
     ...signs.sources

@@ -34,7 +34,7 @@ export const VIEWS = [
   { id: 'posters', label: 'Posters', group: 'objects', description: 'Posters by series, with details and historical sources' },
   { id: 'publications', label: 'Publications', group: 'objects', description: 'Books, handbooks and reports, turned over in 3D' },
   { id: 'signs', label: 'Signs', group: 'objects', description: 'Signs by series, with details and historical sources' },
-  { id: 'road-signs', label: 'Road Signs', group: 'objects', description: 'B.C. traffic signs and street-name signs, redrawn and measured against their sources' },
+  { id: 'road-signs', label: 'Road Signs', group: 'objects', description: 'B.C. traffic signs, street names and Forest Service roads, with drawings and historical records' },
   { id: 'flags', label: 'Flags', group: 'objects', description: 'British Columbia flags, source vectors, reference images and reusable artwork' },
   { id: 'cards', label: 'Cards', group: 'objects', description: 'Printed cards, including editable identification cards and laminated 3D studies' },
   { id: 'certificates', label: 'Certificates', group: 'objects', description: 'Historical certificates and a guilloché border generator' },

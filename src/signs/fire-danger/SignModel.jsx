@@ -23,11 +23,11 @@ const CAMERAS = [
   { value: 'front', label: 'Front' },
   { value: 'oblique', label: 'Oblique' },
   { value: 'side', label: 'Side' },
-  { value: 'back', label: 'Back', title: 'The back: the rails, studs and the marker’s fastening' }
+  { value: 'back', label: 'Back', title: 'View the rear of the installation' }
 ]
 const ASSEMBLY = [
   { value: 'together', label: 'Assembled' },
-  { value: 'apart', label: 'Apart', title: 'The boards, posts, marker and its fastening drawn apart' }
+  { value: 'apart', label: 'Apart', title: 'Separate the boards, posts and hardware' }
 ]
 const POSTED = [
   { value: 'on', label: 'Posted' },
@@ -62,7 +62,7 @@ const regionAt = (regions, point) => regions
   .sort((a, b) => a.box.w * a.box.h - b.box.w * b.box.h)[0] ?? null
 
 export default function SignModel ({ meta, module, variation, current = 'overview', regions = [], onSelect }) {
-  const { spec, loadBan } = module.installation
+  const { spec, loadBan, build = buildInstallation } = module.installation
   const sceneRef = useRef(null)
   const [scene, setScene] = useState(null)
   const [camera, setCamera] = useState('oblique')
@@ -91,7 +91,7 @@ export default function SignModel ({ meta, module, variation, current = 'overvie
       const pieces = piecesOf(module.svgRaw, reference)
       if (loadBan && !pieces.banSvg) pieces.banSvg = (await loadBan()).default
       if (gone) return
-      const installation = buildInstallation(spec, pieces)
+      const installation = build(spec, pieces)
       installation.applyPose({ q: target.current.q })
       const holder = new THREE.Group()
       holder.name = 'stage_millimetres'
@@ -118,7 +118,7 @@ export default function SignModel ({ meta, module, variation, current = 'overvie
       gone = true
       if (ground) { scene.scene.remove(ground); ground.geometry.dispose(); ground.material.dispose() }
     }
-  }, [scene, module.svgRaw, spec, loadBan])
+  }, [scene, module.svgRaw, spec, loadBan, build])
 
   // A new rating moves the marker as the mechanism does, phase by phase.
   useEffect(() => {
@@ -281,7 +281,7 @@ export default function SignModel ({ meta, module, variation, current = 'overvie
         <p className="pin-model__note" aria-live="polite">{motion ? <strong>{motion}…</strong> : note}</p>
         <div className="pin-model__exports">
           <button type="button" className="pv-ghost" disabled={!ready || Boolean(exporting)} onClick={() => exportModel('png')} title="The view as it is now">{exporting === 'png' ? 'PNG…' : 'Export PNG'}</button>
-          <button type="button" className="pv-ghost" disabled={!ready || Boolean(exporting)} onClick={() => exportModel('glb')} title="The installation in metres, with the marker’s motion through every rating">{exporting === 'glb' ? 'GLB…' : 'Export GLB'}</button>
+          <button type="button" className="pv-ghost" disabled={!ready || Boolean(exporting)} onClick={() => exportModel('glb')} title={spec.mechanism === 'fixed' ? 'The installation in metres, with individually identified parts' : 'The installation in metres, with the marker’s motion through every rating'}>{exporting === 'glb' ? 'GLB…' : 'Export GLB'}</button>
         </div>
       </div>
       {exportError && <p className="pin-model__error" role="alert">{exportError}</p>}

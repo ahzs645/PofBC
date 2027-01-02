@@ -15,6 +15,8 @@ import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, Show
 import { previewCount } from '../site/ui/groupPreview.js'
 import { onPlainClick } from '../plates/PlateCard.jsx'
 import { HISTORY_GROUPS, KNOWN, ROAD_GROUPS, ROAD_SIGNS, STREET_GROUPS, STREET_SIGNS, groupsFor, historyFor, matchingExample, openIn, placesFor, recordsIn } from './catalogue.js'
+import { ForestDirectory } from './ForestDirectory.jsx'
+import { FOREST_ROADS } from '../signs/forest-roads/signs.js'
 import { RoadHistory } from './RoadHistory.jsx'
 import { STREET_NAMES, TIMELINE, readSignPlace, signUrl } from './place.js'
 import { Citations, PlaceRegister } from './streets/PlaceRegister.jsx'
@@ -27,6 +29,7 @@ import './road-signs.css'
 const MODES = [
   { value: 'road', label: 'Road signs', title: 'The ministry’s Catalogue of Standard Traffic Signs' },
   { value: 'street', label: 'Street names', title: 'Street-name signs of the ministry, cities and universities' },
+  { value: FOREST_ROADS, label: 'Forest roads', title: 'Forest Service road signs, panel by panel' },
   { value: 'timeline', label: 'Timeline', title: 'Historical signs and catalogue changes' }
 ]
 
@@ -81,6 +84,7 @@ export const RoadSignsView = () => {
   const groups = useOpenGroups()
   const deferredQuery = useDeferredValue(query)
   const tools = useRef(null)
+  const forest = place.section === FOREST_ROADS
   const street = place.section === STREET_NAMES
   const timeline = place.section === TIMELINE
   const events = useMemo(() => timeline ? historyFor(deferredQuery, null, place.kind) : [], [timeline, deferredQuery, place.kind])
@@ -95,7 +99,7 @@ export const RoadSignsView = () => {
     else writeHistory(url, { replace: true })
   }, [openCard])
 
-  const listed = useMemo(() => groupsFor(place, deferredQuery), [place, deferredQuery])
+  const listed = useMemo(() => forest ? [] : groupsFor(place, deferredQuery), [forest, place, deferredQuery])
   const shown = listed.reduce((n, { records }) => n + records.length, 0)
   const notes = street ? listed.reduce((n, { gaps }) => n + gaps.length, 0) : 0
   const searching = Boolean(deferredQuery.trim())
@@ -118,7 +122,7 @@ export const RoadSignsView = () => {
   useEffect(() => { if (open) globalThis.scrollTo?.({ top: 0 }) }, [open])
 
   const missing = !open && Boolean(readAddressText('sign') || readAddressText('street'))
-  const heading = timeline ? 'Road sign timeline' : all.find(({ id }) => id === chosen)?.label
+  const heading = forest ? 'Forest Service roads' : timeline ? 'Road sign timeline' : all.find(({ id }) => id === chosen)?.label
   usePageTitle(open ? [open.name, open.kind === 'sign' ? open.number : null] : missing ? 'Sign not found' : [heading, street && 'Street names'])
 
   if (open) {
@@ -155,12 +159,19 @@ export const RoadSignsView = () => {
   ].filter(Boolean).join(' · ') || '0 dated entries'
   const count = `${filtering ? `${shown.toLocaleString('en-CA')} of ` : ''}${total.toLocaleString('en-CA')} ${street ? 'street signs' : 'road signs'}`
 
+  const mode = (
+    <Segmented compact ariaLabel="Which signs" options={MODES}
+      value={forest ? FOREST_ROADS : timeline ? 'timeline' : street ? 'street' : 'road'}
+      onChange={value => go({ section: { timeline: TIMELINE, street: STREET_NAMES, [FOREST_ROADS]: FOREST_ROADS }[value] ?? null })} />
+  )
+  if (forest) return <ForestDirectory mode={mode} query={query} setQuery={setQuery} family={place.family}
+    setFamily={family => go({ ...place, family })} missing={missing} />
+
   return (
     <section className="plates road-signs" aria-label="Road signs">
       {missing && <RecordNotFound noun="Sign" />}
       <DirectoryTools label="Find road signs" ref={tools}>
-        <Segmented compact ariaLabel="Which signs" options={MODES} value={timeline ? 'timeline' : street ? 'street' : 'road'}
-          onChange={(value) => go({ section: value === 'timeline' ? TIMELINE : value === 'street' ? STREET_NAMES : null, family: null, sign: null, street: null })} />
+        {mode}
         <DirectorySearch label={timeline ? 'Search sign history' : street ? 'Search the street signs' : 'Search the road signs'} value={query} placeholder={timeline ? 'Year, name, old or new number…' : street ? 'Prince George, Punjabi, poppy…' : 'STOP, detour, W-001…'} onChange={setQuery} />
         {!timeline && <DirectoryFilter label={street ? 'Region' : 'Section'} keepPlace value={chosen ?? ''} onChange={(value) => narrow(value || null)}>
           <option value="">All</option>

@@ -44,8 +44,8 @@ Reproduction, Sign and Vehicle manuals. They are rebuilt page by page in brandki
   symbol signs). Each line of a sign's wording is a field set in Helvetica, and the identity is the
   sign signature: centred where it heads a primary identification sign, horizontal along the foot
   of the others.
-- **Signs**: primary and secondary identification, standard information, directional, warning,
-  regulatory. They are laid out on the Sign Manual’s grid, where one square is 1/12 of the
+- **Signs**: primary and secondary identification, standard information, directional, vertical and horizontal warnings,
+  and regulatory signs. They are laid out on the Sign Manual’s grid, where one square is 1/12 of the
   longest side.
 - **A guide**, generated from the same definition.
 

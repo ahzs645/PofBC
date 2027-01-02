@@ -18,7 +18,7 @@ import { angleAt, clamp, positionAt, transitionPose } from './installations.js'
 
 const loader = new SVGLoader()
 
-function makeMaterials () {
+export function makeMaterials () {
   const standard = (color, props = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, ...props })
   return {
     timber: standard(0x82705a, { roughness: 0.94 }),
@@ -37,7 +37,7 @@ function makeMaterials () {
   }
 }
 
-function part (parent, geometry, material, name, xyz = [0, 0, 0]) {
+export function part (parent, geometry, material, name, xyz = [0, 0, 0]) {
   const mesh = new THREE.Mesh(geometry, material)
   mesh.name = name
   mesh.position.set(...xyz)
@@ -46,13 +46,13 @@ function part (parent, geometry, material, name, xyz = [0, 0, 0]) {
   parent.add(mesh)
   return mesh
 }
-const box = (parent, size, xyz, material, name) => part(parent, new THREE.BoxGeometry(...size), material, name, xyz)
-function cylinder (parent, r, length, xyz, material, name, sides = 16) {
+export const box = (parent, size, xyz, material, name) => part(parent, new THREE.BoxGeometry(...size), material, name, xyz)
+export function cylinder (parent, r, length, xyz, material, name, sides = 16) {
   const mesh = part(parent, new THREE.CylinderGeometry(r, r, length, sides), material, name, xyz)
   mesh.rotation.x = Math.PI / 2
   return mesh
 }
-function washer (parent, outer, inner, depth, xyz, material, name) {
+export function washer (parent, outer, inner, depth, xyz, material, name) {
   const shape = new THREE.Shape()
   shape.absarc(0, 0, outer, 0, Math.PI * 2, false)
   const hole = new THREE.Path()
@@ -62,7 +62,7 @@ function washer (parent, outer, inner, depth, xyz, material, name) {
   geometry.translate(0, 0, -depth / 2)
   return part(parent, geometry, material, name, xyz)
 }
-function hexNut (parent, xyz, m, nylon = false, name = 'nut') {
+export function hexNut (parent, xyz, m, nylon = false, name = 'nut') {
   const shape = new THREE.Shape()
   for (let i = 0; i < 6; i++) {
     const a = (i * Math.PI) / 3
@@ -177,7 +177,7 @@ function clipMasksFor (node, xml, cache) {
       const def = [...xml.querySelectorAll('clipPath')].find((e) => e.id === id)
       if (!def) { cache.set(key, []); continue }
       const wrapped = `<svg xmlns="http://www.w3.org/2000/svg"><g transform="${ancestorTransforms(n)}">${def.innerHTML}</g></svg>`
-      const polys = loader.parse(wrapped).paths.flatMap((p) => SVGLoader.createShapes(p).map((s) => s.getPoints(12).map((q) => [q.x, q.y])))
+      const polys = loader.parse(wrapped).paths.flatMap((p) => p.toShapes().map((s) => s.getPoints(12).map((q) => [q.x, q.y])))
       cache.set(key, polys)
     }
     masks.push(...cache.get(key))
@@ -223,7 +223,7 @@ function gradientColor (x) {
  * last; with `depth`, a solid plate (the marker) with its face laid on it. `anchor` is the drawing
  * point at the group's origin; `clip` a rectangle of the drawing to keep; `holes` circles to cut.
  */
-function vectorMeshes (svg, { scale, anchor = [0, 0], clip = null, holes = [], depth = 0, mountHole = null, coverMountHole = false, name = 'vector_face', cache }) {
+export function vectorMeshes (svg, { scale, anchor = [0, 0], clip = null, holes = [], depth = 0, mountHole = null, coverMountHole = false, name = 'vector_face', cache }) {
   if (!svg) return new THREE.Group()
   const xml = new DOMParser().parseFromString(svg, 'image/svg+xml')
   flattenViewports(xml)
@@ -243,7 +243,9 @@ function vectorMeshes (svg, { scale, anchor = [0, 0], clip = null, holes = [], d
   const maskCache = new Map()
   let layer = 0
   const masks = clip ? [rectangle(clip)] : []
-  const holePolys = holes.map((h) => circlePoly(...h))
+  const holePolys = holes.map(([x, y, r]) => ({
+    polygon: circlePoly(x, y, r), minX: x - r, maxX: x + r, minY: y - r, maxY: y + r
+  }))
   const paint = (key, color, opacity) => {
     if (!cache.has(key)) cache.set(key, new THREE.MeshStandardMaterial({ color, roughness: 0.8, metalness: 0, opacity, transparent: opacity < 1 }))
     return cache.get(key)
@@ -263,10 +265,7 @@ function vectorMeshes (svg, { scale, anchor = [0, 0], clip = null, holes = [], d
       for (let i = 0; i < arr.length; i += 9) {
         let polys = [[[arr[i], arr[i + 1]], [arr[i + 3], arr[i + 4]], [arr[i + 6], arr[i + 7]]]]
         for (const mask of [...masks, ...pathMasks]) polys = polys.map((p) => clipConvex(p, mask)).filter((p) => p.length >= 3)
-        for (const hole of holePolys) {
-          const xs = hole.map((p) => p[0])
-          const ys = hole.map((p) => p[1])
-          const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+        for (const { polygon: hole, minX, maxX, minY, maxY } of holePolys) {
           polys = polys.flatMap((p) => (p.every((q) => q[0] < minX) || p.every((q) => q[0] > maxX) || p.every((q) => q[1] < minY) || p.every((q) => q[1] > maxY) ? [p] : subtractConvex(p, hole)))
         }
         if (gradient) {
@@ -283,10 +282,16 @@ function vectorMeshes (svg, { scale, anchor = [0, 0], clip = null, holes = [], d
         }
         for (const poly of polys) {
           for (let k = 1; k < poly.length - 1; k++) {
-            const tri = area(poly) >= 0 ? [poly[0], poly[k + 1], poly[k]] : [poly[0], poly[k], poly[k + 1]]
-            for (const p of tri) {
-              positions.push((p[0] - anchor[0]) * scale, -(p[1] - anchor[1]) * scale, z)
-              const c = gradient ? gradientColor(p[0] / 1000) : color
+            // Evaluate winding at the Float32 precision used by Three and GLB.
+            // Clipping can collapse edge triangles and give them zero normals.
+            const tri = [poly[0], poly[k], poly[k + 1]].map(([x, y]) =>
+              [Math.fround((x - anchor[0]) * scale), Math.fround((anchor[1] - y) * scale)])
+            const winding = area(tri)
+            if (!winding) continue
+            if (winding < 0) tri.reverse()
+            for (const [x, y] of tri) {
+              positions.push(x, y, z)
+              const c = gradient ? gradientColor((x / scale + anchor[0]) / 1000) : color
               colours.push(c.r, c.g, c.b, opacity)
             }
           }
@@ -321,7 +326,7 @@ function vectorMeshes (svg, { scale, anchor = [0, 0], clip = null, holes = [], d
     const z = ++layer * 0.000004
     if (st.fill !== 'none' && fillOpacity > 0) {
       const gradient = node.getAttribute('data-vector-gradient') === 'true'
-      for (const shape of SVGLoader.createShapes(path)) {
+      for (const shape of path.toShapes()) {
         if (depth && mountHole) {
           const pts = shape.getPoints(16)
           if (hasPoint(pts, mountHole[0], mountHole[1]) && !shape.holes.some((h) => hasPoint(h.getPoints(16), mountHole[0], mountHole[1]))) {
@@ -375,7 +380,7 @@ function vectorMeshes (svg, { scale, anchor = [0, 0], clip = null, holes = [], d
   return group
 }
 
-function timberGrain (parent, width, height, depth, material) {
+export function timberGrain (parent, width, height, depth, material) {
   for (let i = 0; i < 4; i++) {
     const points = []
     for (let j = 0; j < 7; j++) points.push(new THREE.Vector3((i / 3 - 0.5) * width * 0.65 + Math.sin(i * 2 + j) * width * 0.035, (j / 6 - 0.5) * height, depth / 2 + 0.0005))

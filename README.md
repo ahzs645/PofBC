@@ -826,13 +826,17 @@ its SVG, method, basis asset ID and note. Use `dark` for white artwork. Run
 
 **Signs** in the title menu (`?view=signs`) works as Posters does, on the same stage: signs grouped by
 series, each opening with hidden hotspots, a panel per part, a tour and export. The series
-are the Forest Service's fire signs, fire danger rating boards (1960s to 2025, in 2D and 3D), the *Entering
+are the Forest Service's fire signs, fire danger rating boards (1960s to 2025), Forest Service road assemblies in 2D and 3D, the *Entering
 British Columbia* highway signs, the Province's caution, warning and danger templates and welcome signs, a
 Fish & Wildlife Branch angling notice, the Provincial Parks Branch's proposed park symbols, and the Revelstoke bear
 awareness window sign. One to start with is the British Columbia Forest Service's triangular **LOOKOUT** sign: click the red wordmark, BRITISH
 COLUMBIA up its slopes, FOREST SERVICE along the base, or its two green frames. The wordmark's panel
 says what fire lookouts were, from the Province's 2012 release on restoring them; the service's
 links on to its marks in Departmental Logos and to its posters and badges.
+
+Open `?view=signs&sign=putnam-creek&part=channel` to see the RR-28 plate fitted across two older boards.
+Choose **1977 grid** to compare the lettering and rules, or **3D** and **Apart** to separate the supports, boards,
+graphics and fasteners. GLB exports preserve the individual records.
 
 Posters and Signs are both shelves (`src/posters/ShelfView.jsx`): the same index, address handling,
 loading and viewer, given a catalogue. A sign is added as a poster is: its drawing and parts under
@@ -844,13 +848,16 @@ loading and viewer, given a catalogue. A sign is added as a poster is: its drawi
 
 ## Road signs
 
-**Road Signs** in the Objects menu (`?view=road-signs`) covers three collections.
+**Road Signs** in the Objects menu (`?view=road-signs`) covers four collections.
 
 - **Road signs** has 1,877 drawings in the ministry’s thirteen sections. Open `&sign=PS-001` and choose **Overlap**
   to see shared ink, missing ink, extra ink and colour differences. Pick a labelled area or drag a box on the map.
 - **Street names** covers 133 designs with 213 examples, including 54 custom designs. Whole-sign measurements
   are available for 27 designs. The register covers 162 entries in the local government directory. There are 26 research
   notes on signs that still lack a drawing.
+- **Forest roads** at `&section=forest-roads` links six studies and an earlier Harrison East comparison to
+  photographs, the 1977 manual, order artwork, district records and the revised 2026 catalogue.
+  [Research notes and component register](research/road-signs/forest-roads/README.md) explain the evidence behind each reconstruction.
 - **Timeline** at `&section=timeline` links 65 historical drawings to 21 dated events from 1927 to 2026.
   For example, `&section=timeline&sign=2000-SP-1` opens the school sign from the 2000 manual.
   A date on an illustrated manual records the edition. Approval, enactment and withdrawal dates are labelled separately.

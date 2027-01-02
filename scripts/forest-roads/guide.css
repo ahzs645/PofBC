@@ -1,0 +1,92 @@
+*{box-sizing:border-box}
+:root{--paper:#faf9f3;--ink:#123b32;--rule:#bbc8bc;--sun:#ffcc48;color:var(--ink);background:#d8dfd7;font:16px/1.4 Arial,Helvetica,sans-serif}
+body,h1,h2,h3,p,figure,ol{margin:0}
+body{padding:0 0 34px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button{cursor:pointer;font:inherit;color:inherit;border:0;padding:0;background:none}
+a:hover,button:hover{text-decoration:underline}
+nav{position:sticky;z-index:1;top:0;display:flex;align-items:center;gap:20px;padding:13px max(18px,calc((100vw - 1040px)/2));background:#102f28;color:white;font-size:14px}
+nav a:first-child{margin-right:auto;font-weight:bold;color:var(--sun)}
+main{max-width:1180px;margin:auto}
+section{position:relative;scroll-margin-top:66px;padding:36px 46px 32px;background:var(--paper);margin:26px 0;display:flex;flex-direction:column;min-height:800px}
+header,footer,.title,.commands,.method,.strip{display:flex;justify-content:space-between;align-items:center}
+header,footer,.title b,.method strong,.strip small,h3{font:700 12px/1.3 Arial,Helvetica,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+header{padding-bottom:12px;border-bottom:2px solid}
+footer{padding-top:12px;border-top:1px solid var(--rule);font-size:10px;letter-spacing:1px;margin-top:auto}
+footer a{text-decoration:none}
+h1,h2{line-height:.98;letter-spacing:-.045em}
+h1{font-size:82px;margin:34px 0 22px}
+h2{font-size:46px;margin:22px 0 16px}
+h3{font-size:15px;margin:20px 0 10px}
+.cover{background:var(--ink);color:var(--paper)}
+.cover header,.method strong,.years{color:var(--sun)}
+.cover>p{max-width:835px;font-size:19px}
+.years span{display:none}
+.years{position:absolute;right:46px;top:103px;font-size:73px;line-height:.97;letter-spacing:-.05em;text-align:right}
+.strip{gap:12px;margin:28px 0;background:#e9ebde;padding:22px 14px 17px;color:var(--ink);align-items:stretch}
+.strip a{flex:1;display:flex;flex-direction:column;min-width:0;gap:13px;text-decoration:none}
+.strip img{width:100%;height:148px;object-fit:contain}
+.strip small{font-size:10px;letter-spacing:0;text-align:center}
+.method{gap:60px;align-items:flex-start;margin-bottom:24px}
+.method div{flex:1;font-size:15px}
+.method p{margin-top:6px}
+.title{align-items:baseline;gap:14px}
+.title b{font-size:11px;text-align:right}
+.lead{max-width:1000px;font-size:18px}
+.layout{display:grid;grid-template-columns:33% 36% 26%;gap:2.5%;margin:25px 0 15px;min-height:455px;flex:1}
+.art{display:flex;flex-direction:column;min-width:0}
+.elevation{position:relative;flex:1;min-height:330px;background:#e7eade}
+.elevation>svg{position:absolute;inset:6%;width:88%;height:88%;overflow:hidden}
+.elevation svg.detail{top:50%;left:50%;height:auto;max-height:88%;transform:translate(-50%,-50%)}
+.commands{gap:6px;justify-content:flex-start;padding:9px 0}
+.commands>*{padding:7px 11px;border:1px solid #adbeaf;font-size:13px;line-height:1.3;text-decoration:none}
+.commands a{margin-left:auto}
+[aria-pressed=true]{background:var(--sun);color:#182c24}
+.status,figcaption,.citations,.fine{font-size:12px;line-height:1.35}
+.status{padding:8px 0}
+.row{border-top:1px solid var(--rule);padding:8px 0}
+.row button,.row strong{display:block;width:100%;text-align:left;font-size:16px;font-weight:bold;line-height:1.16}
+.row small{display:block;font-size:12px;font-weight:400;margin-top:3px;color:#496253}
+.row p,aside{font-size:14px;line-height:1.36;margin:6px 0 0;color:#1d312b}
+#putnam-creek .row p,#harrison-east .row p{font-size:13px}
+.references{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+figure{display:flex;flex-direction:column;gap:6px}
+.zoom{display:block;position:relative;flex:1;background:#e9eadf;overflow:hidden;cursor:zoom-in}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.zoom.shovel img{transform:scale(3.45);transform-origin:80% 51%;object-fit:cover}
+aside{padding:16px;background:#f1ead8;margin:0}
+aside strong{font-size:19px}
+.citations{padding:0 0 15px}
+.history{columns:2;column-gap:32px}
+.history div{display:grid;grid-template-columns:94px 1fr;gap:8px;font-size:13px;line-height:1.3;padding:4px 0;break-inside:avoid;border-top:1px solid var(--rule)}
+.history a{font-size:12px;font-weight:bold}#timeline .history{display:block;flex-shrink:0}
+table{border-collapse:collapse;text-align:left;font-size:13px}
+th,td{border-bottom:1px solid var(--rule);padding:4px 6px}
+th{background:var(--ink);color:white}
+.fine{padding:10px 0 16px}
+#sources ol{columns:2;column-gap:32px;font-size:14px;margin:20px 0}
+#sources li{break-inside:avoid;margin-bottom:8px}
+.comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:14px}
+dialog{color:inherit;border:none;max-width:96vw}
+dialog img{max-height:78vh;width:100%;display:block;object-fit:contain}
+dialog button{display:block;margin-left:auto;padding:8px;font-weight:bold}
+dialog::backdrop{background:#0d291fdf}
+@media screen and (max-width:940px){
+section{min-height:auto;padding:26px;margin:12px 0}.layout{grid-template-columns:1fr 1fr;gap:16px}.references{grid-template-columns:1fr 1fr;grid-template-rows:250px;grid-column:1/-1}
+.years{position:static;text-align:left;font-size:32px;margin-bottom:16px}.years br{display:none}.years span{display:inline}h1{font-size:62px}.strip{display:grid;grid-template-columns:repeat(3,1fr)}.history{columns:1}.method{gap:16px}footer{margin-top:24px}.title{display:block}.title b{text-align:left}.lead{margin-top:16px}
+}
+@media screen and (max-width:650px){
+nav{gap:10px;font-size:12px}section{padding:19px}h1{font-size:45px}h2{font-size:36px}header,footer{font-size:9px;gap:15px}.layout,.method,.references,.comparison{display:flex;flex-direction:column}.zoom{flex:none;height:270px}.strip{grid-template-columns:1fr 1fr}.strip img{height:105px}.history div{grid-template-columns:86px 1fr}#sources ol{columns:1}table{display:block;overflow-x:auto}th,td{min-width:102px}footer span{max-width:62%}.lead,.cover>p{font-size:16px}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+html,body{background:white;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,dialog,.commands,#sources{display:none}
+section{height:209.8mm;min-height:0;break-after:page;padding:30px 42px 25px;margin:0}
+section:last-of-type,#timeline{break-after:auto}
+h1{font-size:77px}h2{font-size:42px}.years{top:95px}.layout{margin-top:19px;min-height:0;grid-template-rows:minmax(0,1fr)}.status{font-size:11px}.elevation{min-height:0}
+.row p{font-size:13.5px}.row{padding:7px 0}#putnam-creek .row{padding:4px 0}#putnam-creek .row button{font-size:15px}#putnam-creek .row p{font-size:12.5px;line-height:1.28;margin:4px 0 0}#putnam-creek .layout{grid-template-columns:30% 39% 26%}
+.art,.references,figure,.zoom{min-height:0}.references{grid-template-rows:repeat(2,minmax(0,1fr))}
+.citations{font-size:11px}#timeline h2{margin:16px 0}.history div{font-size:12.4px;line-height:1.23;padding:2px 0}
+#timeline h3{font-size:13px;margin:12px 0 6px}table{font-size:12px}th,td{padding:3px 5px}.fine{font-size:11px}
+}
