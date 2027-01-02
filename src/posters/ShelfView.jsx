@@ -39,7 +39,7 @@ import { matchesText, shelfText } from './shelfSearch.js'
  * @param {object} props.items       Each piece's catalogue card, by id. `variantOf` points to a card in the same series.
  *                                   Members of that group have a `variantLabel` for the viewer's picker.
  * @param {object} props.loaders     Each piece's loader: resolves to its drawing and parts or a DetailView component.
- * @param {object} props.thumbnails  Each piece's card image URL.
+ * @param {object} props.thumbnails  Each piece's card image URL or lazy preview element.
  * @param {boolean} [props.storyLinks] Offer direct story links on a shelf where every piece has chapters.
  * @param {Array}  [props.facets]    [{ key, label }]: card fields the shelf can be filtered by.
  * @param {string} [props.search]    Gives the shelf a search box; what it says it looks in ("Title, issuer or year").
@@ -185,7 +185,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     const link = (
       <SiteLink key={id} to={to} className="posters__card" aria-description={item.blurb} ref={(element) => { cards.current[id] = element }}>
         <span className="posters__thumb">
-          <img src={thumbnails[id]} alt="" loading="lazy" />
+          {typeof thumbnails[id] === 'string' ? <img src={thumbnails[id]} alt="" loading="lazy" /> : thumbnails[id]}
         </span>
         <span className="posters__card-text">
           <span className="posters__title">{item.title}</span>

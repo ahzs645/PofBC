@@ -10,6 +10,8 @@ import { FIRE_DANGER_CARDS, FIRE_DANGER_IDS } from './fire-danger/signs.js'
 
 import { cards as forestCards, forestSeries } from './forest-roads/signs.js'
 
+import { plaqueCards, plaqueSeries } from './stop-of-interest/signs.js'
+
 export const SIGN_SERIES = [
   { id: bearAwareId, title: bearAwareTitle, kind: 'Window sign · 1997', signs: [bearAwareWindowId] },
   {
@@ -19,6 +21,7 @@ export const SIGN_SERIES = [
     signs: ['fire-day', 'lookout', 'forest-closure']
   },
   forestSeries,
+  plaqueSeries,
   {
     id: 'fire-danger',
     title: 'Fire danger rating signs',
@@ -63,6 +66,7 @@ export const SIGN_SERIES = [
 
 export const SIGNS = {
   ...forestCards,
+  ...plaqueCards,
   ...ENTRY_CARDS,
   ...INFORMATION_CARDS,
   ...FIRE_DANGER_CARDS,

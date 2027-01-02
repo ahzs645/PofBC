@@ -20,10 +20,21 @@ import { POSTERS } from '../posters/catalogue.js'
 import { FOREST_SERVICE_POSTERS } from '../posters/forest-service/posters.js'
 import { GALLERY_COLLECTIONS } from '../gallery/collections.js'
 import { forestSigns, FOREST_ROADS } from './forest-roads/signs.js'
+import { describe, plaques } from './stop-of-interest/signs.js'
+import { asSvg, draw } from './stop-of-interest/drawing.js'
 import { EVENTS } from '../events/events.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
+const anniversary = read('../../public/identity-collected/bc-150-years/bc-150-years.svg')
+const plaqueParts = {}
+const plaqueDrawings = {}
+for (const [id, record] of Object.entries(plaques)) {
+  const drawing = draw(record, anniversary)
+  plaqueParts[id] = describe(record, drawing)
+  plaqueDrawings[id] = asSvg(record, drawing)
+}
 const DRAWINGS = {
+  ...plaqueDrawings,
   ...Object.fromEntries(Object.keys(forestSigns).map(id => [id, read('./forest-roads/' + id + '.svg')])),
   [bearAwareWindowId]: read(`../../public/${bearAwareWindowSvg}`),
   ...Object.fromEntries(Object.keys(ENTRY_SIGNS).map((id) => [id, read(`./entering-bc/${id}.svg`)])),
@@ -37,7 +48,7 @@ const DRAWINGS = {
   'proposed-park-symbols': read('./parks/proposed-park-symbols.svg'),
   ...Object.fromEntries(FIRE_DANGER_IDS.map((id) => [id, read(`./fire-danger/${id}.svg`)]))
 }
-const ALL_SIGNS = { ...forestSigns, [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...INFORMATION_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS, ...FIRE_DANGER_SIGNS }
+const ALL_SIGNS = { ...plaqueParts, ...forestSigns, [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...INFORMATION_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS, ...FIRE_DANGER_SIGNS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
