@@ -1,6 +1,7 @@
 // The signs: a shelf (see src/posters/ShelfView.jsx) over the sign catalogue, so a sign opens on the
 // same stage as a poster, with the same hotspots, panels and export.
 
+import { plaqueThumbs, plaqueLoaders } from './stop-of-interest/artwork.jsx'
 import { lazy } from 'react'
 import { bearAwareWindowId, bearAwareWindowScan } from '../initiatives/bearAwareArtwork.js'
 import { forestThumbs, forestLoaders } from './forest-roads/artwork.js'
@@ -78,6 +79,7 @@ const informationIds = Object.keys(INFORMATION_SIGNS)
 
 const LOADERS = {
   ...forestLoaders,
+  ...plaqueLoaders,
   [bearAwareWindowId]: () => import('./bearAwareWindow.js').then(({ loadBearAwareWindow }) => loadBearAwareWindow()),
   ...Object.fromEntries(entryFiles.map(([id, file]) => [id, entryDrawing(id, entryRaw[file])])),
   ...Object.fromEntries(informationIds.map((id) => [id, informationDrawing(id, informationRaw[`./information-signs/${id}.svg`], {
@@ -108,6 +110,7 @@ const LOADERS = {
 
 const THUMBNAILS = {
   ...forestThumbs,
+  ...plaqueThumbs,
   [bearAwareWindowId]: import.meta.env.BASE_URL + bearAwareWindowScan,
   ...Object.fromEntries(entryFiles.map(([id]) => [id, `${import.meta.env.BASE_URL}${entryReconstructionFile(id)}`])),
   ...Object.fromEntries(informationIds.map((id) => [id, informationUrls[`./information-signs/${id}.svg`]])),
@@ -135,6 +138,7 @@ export const SignsView = () => (
     loaders={LOADERS}
     thumbnails={THUMBNAILS}
     aliases={MERGED_INTO}
-    search="Wording, series or year"
+    facets={[{ key: 'plaqueDesign', label: 'Stop of Interest design' }]}
+    search="Wording, place, series or year"
   />
 )

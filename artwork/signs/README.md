@@ -12,6 +12,8 @@ reference photographs, comparison images and raster previews.
 | [`fire-danger/`](fire-danger) | Fire danger rating signs, the 1960s to 2025: fourteen rating boards and the 1938 fire-day notice, from the B.C. Fire Danger 3D collection | `src/signs/fire-danger/*.svg`, `*.ban.svg`, `*.reference.webp` and `records.json`, built by `scripts/build-fire-danger-signs.mjs`; the 3D installations in `src/signs/fire-danger/installation.js`, ported from the package's `scene.js` |
 | [`../recreation-conservation/park_symbols/`](../recreation-conservation/park_symbols) | Provincial Parks Branch, the 22 proposed park symbols of 1971 | `src/signs/parks/proposed-park-symbols.svg`, composed by `scripts/build-park-symbols-sign.mjs`: each file's drawing moved into a four-column grid, its title and description dropped and its clip id prefixed `pps-` |
 
+The [Stop of Interest study](stop-of-interest) supplies 183 parametric flat-backed plaques, their lettering comparison, source notes and batch SVG and GLB exporter.
+
 The [Forest Service road studies](../../research/road-signs/forest-roads/README.md) use the 1977 manual,
 district records, photographs and five embedded provincial order drawings. Run
 `node scripts/forest-roads/build.mjs` for the seven outlined elevations. The same panel records place
