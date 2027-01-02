@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 import { manualPages } from './vendor/brandkit/src/vite.js'
+import { overlapMaps } from './scripts/road-signs/overlap-maps.mjs'
 
 // @firstform/json-url is vendored as a git submodule (see README). Its codec registry references
 // every algorithm it supports, a few of which are backed by Node built-ins; the share engine
@@ -23,8 +24,12 @@ const brandkit = (path) => fileURLToPath(new URL(`./vendor/brandkit/${path}`, im
 // with this app's three.js. Its fonts come from the @fontsource
 // packages this app installs at PlateForge's pinned versions.
 const plateforge = (entry) => fileURLToPath(new URL(`./vendor/plateforge/src/embed/${entry}`, import.meta.url))
-// sheetmetalsigns (road and street-name signs, drawn from data) is a submodule aliased the same way: its
-// British Columbia entry alone, and the ministry's road sign catalogue. It has no packages to install.
+// SignForge (road signs: the ministry's catalogue and its history) is a submodule aliased the same way
+// (vendor/signforge/docs/embed.md): `signforge/bc` is the signs, `signforge` the React parts around one.
+// Its ink comparisons are served from its public/ folder by overlapMaps.
+const signforge = (entry) => fileURLToPath(new URL(`./vendor/signforge/src/embed/${entry}`, import.meta.url))
+// sheetmetalsigns (street-name signs, drawn from data) is aliased to its British Columbia entry alone. It
+// has no packages to install.
 const sheetmetalsigns = (entry) => fileURLToPath(new URL(`./vendor/sheetmetalsigns/src/${entry}`, import.meta.url))
 // Only the framework-independent physical preview: no second React, Fabric or printer app bundle.
 const templatePrinter = (entry) => fileURLToPath(new URL(`./vendor/template-printer/frontend/src/embed/${entry}`, import.meta.url))
@@ -35,7 +40,7 @@ const templatePrinter = (entry) => fileURLToPath(new URL(`./vendor/template-prin
 const geoToolkit = (entry) => fileURLToPath(new URL(`./vendor/geo-toolkit/dist/${entry}`, import.meta.url))
 
 export default defineConfig(({ command }) => ({
-  plugins: [react(), manualPages({ pack: 'bc', mount: 'visual-guides' })],
+  plugins: [react(), manualPages({ pack: 'bc', mount: 'visual-guides' }), overlapMaps()],
   // Scan the host entry rather than example applications within vendored repositories.
   optimizeDeps: { entries: ['index.html'] },
   resolve: {
@@ -55,7 +60,8 @@ export default defineConfig(({ command }) => ({
       { find: /^plateforge\/model$/, replacement: plateforge('model.ts') },
       { find: /^plateforge$/, replacement: plateforge('index.ts') },
       { find: /^sheetmetalsigns\/bc$/, replacement: sheetmetalsigns('british-columbia.ts') },
-      { find: /^sheetmetalsigns\/roads$/, replacement: sheetmetalsigns('roads.ts') },
+      { find: /^signforge\/bc$/, replacement: signforge('bc.js') },
+      { find: /^signforge$/, replacement: signforge('index.js') },
       { find: /^template-printer\/laminated$/, replacement: templatePrinter('laminated.ts') },
       { find: /^@pgmaps\/geo-toolkit\/styles\.css$/, replacement: geoToolkit('styles.css') },
       { find: /^@pgmaps\/geo-toolkit\/(map|ui|workspace|format|calculations)$/, replacement: geoToolkit('$1/index.js') }

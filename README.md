@@ -866,10 +866,11 @@ Each current drawing links to its PDF page and can be saved as SVG or PNG. The c
 where available and new ink traces for bitmap sources. It includes ministry artwork by permission for this project.
 The artwork belongs to its respective owners. Consult current ministry specifications for signs intended for road use.
 
-The [sheetmetalsigns](https://github.com/ahzs645/sheetmetalsigns) submodule supplies the original sign index,
-lettering, drawing tools and street-name formats. The site loads the new faces by section. Edits replace only the requested
+The [SignForge](https://github.com/ahzs645/signforge) submodule holds the road signs, their history and their measurements, and has
+[its own app](http://projects.ahmadjalil.com/signforge/). The [sheetmetalsigns](https://github.com/ahzs645/sheetmetalsigns) submodule
+supplies the street-name formats and their lettering. The site loads the road sign faces by section. Edits replace only the requested
 sample wording and hide the score until the measured example is restored. Editable letters use the library’s alphabets.
-[Rebuild and audit the drawings](scripts/road-signs/README.md) before changing an edition, a crop or an outline.
+[Rebuild and audit the drawings](vendor/signforge/scripts/README.md) in SignForge before changing an edition, a crop or an outline.
 
 Search by title, sign number, place or inscription. In **Street names**, choose **Custom** to see neighbourhood signs,
 commemorations, bilingual names and other special designs together. With both filters set to **All**, open **Research by place**
@@ -896,9 +897,9 @@ Local street signs can carry civic and community marks. The [icon research](rese
 distinguishes published vector paths, adapted artwork, reconstructions and unresolved details.
 Rights remain with the creators and issuers. These drawings are for reference.
 
-In `src/road-signs/`, `catalogue.js` combines the library's catalogues with the local designs, `place.js` reads the address
+In `src/road-signs/`, `catalogue.js` puts SignForge's signs beside the street-name formats and local designs, `place.js` reads the address
 and `signFonts.js` loads typefaces as needed. The view shares the licence plates' layout and styles.
-Vite aliases `sheetmetalsigns/bc` and `sheetmetalsigns/roads` to the submodule's source. The catalogue loads with the
+Vite aliases `signforge`, `signforge/bc` and `sheetmetalsigns/bc` to the submodules' source ([embedding SignForge](vendor/signforge/docs/embed.md)). The catalogue loads with the
 view or site search. The comparison masks load when visitors open **Compare street icons**. `src/road-signs/roadSigns.test.js` draws every example.
 For locally researched signs, edit `src/road-signs/streets/`.
 
@@ -1591,7 +1592,7 @@ the licensed artwork fonts; add `-- --build` for a standalone production preview
 
 ## Requirements
 
-**Node 20.19+ or 22.12+**, **a copy of Helvetica**, and nine git submodules. A copy of **Adobe
+**Node 20.19+ or 22.12+**, **a copy of Helvetica**, and ten git submodules. A copy of **Adobe
 Garamond Pro** is optional and widens the current era's alphabet.
 
 ### The submodules
@@ -1601,7 +1602,9 @@ B.C. plate data behind **Licence Plates** (above). Like Patcher, it needs no bui
 marked `shallow` in `.gitmodules`, since its history carries large review images the site never
 uses.
 
-[`vendor/sheetmetalsigns`](https://github.com/ahzs645/sheetmetalsigns) draws the signs in **Road Signs** (above). It needs no
+[`vendor/signforge`](https://github.com/ahzs645/signforge) draws the road signs in **Road Signs** (above) and keeps their history and
+overlap maps. It needs no packages here either.
+[`vendor/sheetmetalsigns`](https://github.com/ahzs645/sheetmetalsigns) draws the street-name signs beside them. It needs no
 build step and no packages.
 
 [`vendor/patcher`](https://github.com/ahzs645/patcher) is the patch library and embroidery
@@ -1713,7 +1716,8 @@ vendor/brandkit/             submodule — the manual library and BC manual page
 brandkit/                    every era as a brandkit brand: sources, generators, and the pack script
 vendor/patcher/              submodule — the patch library and embroidery digitizer
 vendor/plateforge/           submodule — licence plates: the B.C. region data and its SVG renderer
-vendor/sheetmetalsigns/      submodule — road and street-name signs: B.C.'s data and its renderer
+vendor/signforge/            submodule — road signs: B.C.'s catalogue, its history and their drawings
+vendor/sheetmetalsigns/      submodule — street-name signs: B.C.'s data and its renderer
 vendor/geo-toolkit/          submodule — the map toolkit the health maps are drawn with
 vendor/packcad/              submodule — the paper models' fold-up viewer
 vendor/atelier/              submodule — the engine PackCAD is built on

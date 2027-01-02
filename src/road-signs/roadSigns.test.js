@@ -1,32 +1,34 @@
-// The road signs come from the sheetmetalsigns submodule (vendor/sheetmetalsigns). Its TypeScript is
-// compiled by Vite for the site, and here by esbuild, so these draw the real signs: every record this
-// view lists, the address it is opened by, and the search.
+// The road signs come from the SignForge submodule (vendor/signforge), which tests its own drawings,
+// scores and timeline, and the street-name signs from sheetmetalsigns (vendor/sheetmetalsigns) and the
+// local research. Vite compiles them for the site, and esbuild here, so these draw the real signs: every
+// record this view lists, the address it is opened by, and the search.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
-import { decode } from 'fast-png'
 import { STREET_NAMES, readSignPlace, signUrl } from './place.js'
 import { compare, edgeAgreement, unpack } from './streets/icons/overlap.js'
 
 const VENDOR = new URL('../../vendor/sheetmetalsigns/', import.meta.url)
 const vendor = (path) => fileURLToPath(new URL(path, VENDOR))
-const checkedOut = existsSync(new URL('src/british-columbia.ts', VENDOR))
+const SIGNFORGE = new URL('../../vendor/signforge/', import.meta.url)
+const checkedOut = existsSync(new URL('src/british-columbia.ts', VENDOR)) && existsSync(new URL('src/embed/bc.js', SIGNFORGE))
 
-test('the sheetmetalsigns submodule is checked out, and vite.config.js aliases its two entries', () => {
-  assert.ok(checkedOut, 'vendor/sheetmetalsigns is empty or too old: run `git submodule update --init --recursive`')
+test('both sign submodules are checked out, and vite.config.js aliases their entries', () => {
+  assert.ok(checkedOut, 'vendor/signforge or vendor/sheetmetalsigns is empty or too old: run `git submodule update --init --recursive`')
   const config = readFileSync(new URL('../../vite.config.js', import.meta.url), 'utf8')
   assert.match(config, /find: \/\^sheetmetalsigns\\\/bc\$\/, replacement: sheetmetalsigns\('british-columbia\.ts'\)/)
-  assert.match(config, /find: \/\^sheetmetalsigns\\\/roads\$\/, replacement: sheetmetalsigns\('roads\.ts'\)/)
+  assert.match(config, /find: \/\^signforge\\\/bc\$\/, replacement: signforge\('bc\.js'\)/)
+  assert.match(config, /find: \/\^signforge\$\/, replacement: signforge\('index\.js'\)/)
 })
 
 const catalogue = checkedOut && await (async () => {
   const { outputFiles: [file] } = await build({
     entryPoints: [fileURLToPath(new URL('catalogue.js', import.meta.url))], bundle: true, format: 'esm', write: false, logLevel: 'silent',
     loader: { '.svg': 'text' },
-    alias: { 'sheetmetalsigns/bc': vendor('src/british-columbia.ts'), 'sheetmetalsigns/roads': vendor('src/roads.ts') }
+    alias: { 'sheetmetalsigns/bc': vendor('src/british-columbia.ts'), 'signforge/bc': fileURLToPath(new URL('src/embed/bc.js', SIGNFORGE)) }
   })
   return import(`data:text/javascript;base64,${Buffer.from(file.contents).toString('base64')}`)
 })()
@@ -48,19 +50,8 @@ test('every sign is drawn, at a size, with a source and its own address', { skip
   }
 })
 
-test('a field changes the drawing, and one left empty shows the example', { skip: !checkedOut }, async () => {
-  const { ROAD_SIGNS, STREET_SIGNS } = catalogue
-  const fillable = ROAD_SIGNS.filter(({ fields }) => fields.length)
-  assert.ok(fillable.length > 100)
-  for (const { key, fields, draw, load } of fillable) {
-    await load()
-    for (const field of fields) {
-      assert.notEqual(draw({ [field.key]: field.placeholder === '7' ? '3' : '7' }), draw({}), `${key} ${field.key}`)
-      assert.equal(draw({ [field.key]: '' }), draw({}), key)
-      assert.doesNotMatch(field.label, /undefined|^[a-z]/)
-    }
-  }
-  for (const { key, example, draw } of STREET_SIGNS) assert.notEqual(draw({ ...example, name: 'Test Road' }), draw(example), key)
+test('a new name changes every street sign', { skip: !checkedOut }, () => {
+  for (const { key, example, draw } of catalogue.STREET_SIGNS) assert.notEqual(draw({ ...example, name: 'Test Road' }), draw(example), key)
 })
 
 test('photographed street artwork keeps its lettering, variants and editable fields', { skip: !checkedOut }, () => {
@@ -407,129 +398,16 @@ test('the icon index agrees with every street example, including conditional mar
   assert.match(get('lytton-fifth').draw({ name: 'Third', name2: 'Test' }), /Third/)
 })
 
-test('the measured drawing, scores and overlay maps cover the same catalogue', { skip: !checkedOut }, async () => {
-  const { ROAD_SIGNS, STREET_SIGNS, KNOWN } = catalogue
-  const files = new Set(readdirSync(new URL('../../public/road-signs/overlaps/', import.meta.url)))
-  let paired = 0
-  for (const record of ROAD_SIGNS) {
-    const { match, id } = record
-    assert.ok(match?.union && match.overlap > 0 && match.overlap <= 1, id)
-    assert.equal(match.overlap, +(match.common / match.union).toFixed(5), id)
-    assert.ok(files.delete(match.file), id)
-    if (match.before != null) {
-      paired++
-      assert.ok(match.before < match.overlap, id)
-      assert.ok(match.marks.length, id)
-    }
-    for (const [kind, label, before, after, l, t, r, b] of match.marks) {
-      assert.ok(kind && label && after > 0 && after <= 1, id)
-      assert.ok(before == null || (before >= 0 && before <= 1), id)
-      assert.ok(l >= 0 && t >= 0 && l < r && t < b && r <= 1 && b <= 1, id)
-    }
-    await record.load()
-    assert.doesNotMatch(record.draw({}), /<image|<text|<script|NaN|undefined/, id)
-  }
-  assert.equal(files.size, 0)
-  assert.equal(paired, 1295)
-  assert.equal(STREET_SIGNS.filter(s => s.match).length, 27)
-  assert.equal(readSignPlace('?sign=PS-001-2x', KNOWN).sign, 'PS-001-2')
-  assert.equal(readSignPlace('?sign=PS-019-1b', KNOWN).sign, 'PS-019-1b-D')
-  const school = catalogue.openIn({ sign: 'PS-001' })
-  assert.ok(school.match.overlap > .99)
-  assert.equal(school.match.marks[0][1], 'children')
-})
-
-test('saved region coordinates reproduce scores at single-pixel boundaries', { skip: !checkedOut }, () => {
-  // Rounding these rectangles to four decimals changes which pixels they include.
-  for (const id of ['I-106-80', 'SA-W30', 'W-129-Tb', 'SA-008']) {
-    const { match } = catalogue.openIn({ sign: id })
-    const file = new URL('../../public/road-signs/overlaps/' + match.file, import.meta.url)
-    const { data, width, height, channels } = decode(readFileSync(file))
-    assert.ok(match.marks.length, id)
-    for (const [, label, , score, left, top, right, bottom] of match.marks) {
-      let shared = 0, union = 0
-      for (let y = Math.floor(top * height); y < Math.ceil(bottom * height); y++) {
-        for (let x = Math.floor(left * width); x < Math.ceil(right * width); x++) {
-          const red = data[(y * width + x) * channels]
-          if (red === 29) shared++
-          if (red !== 255) union++
-        }
-      }
-      assert.equal(+(shared / union).toFixed(5), score, id + ' ' + label)
-    }
-  }
-})
-
-test('the timeline links the historical illustrations and present-day examples', { skip: !checkedOut }, async () => {
+test('a road sign opens from the address by any of its sizes, and a historical one on the timeline', { skip: !checkedOut }, () => {
   const { HISTORY_GROUPS, KNOWN, openIn } = catalogue
-  const ids = HISTORY_GROUPS.map(g => g.id)
-  assert.deepEqual(ids, [...ids].sort())
-  const archive = HISTORY_GROUPS.flatMap(g => g.records)
-  assert.equal(archive.length, 935)
-  assert.equal(archive.filter(r => r.native).length, 882)
-  assert.equal(archive.filter(r => r.year === '1999').length, 125)
-  assert.equal(archive.filter(r => r.year === '2016' && r.native).length, 281)
-  assert.equal(archive.filter(r => r.year === '2004').length, 104)
-  assert.equal(archive.filter(r => r.year === '2000').length, 376)
-  assert.equal(archive.filter(r => r.id.startsWith('2000-SP-') && r.related).length, 17)
-  assert.equal(openIn({ sign: '2004-3-68' }).native, false)
-  assert.equal(openIn({ sign: '2000-R-58' }).native, false)
-  for (const sign of archive) {
-    await sign.load?.()
-    assert.equal(readSignPlace('?sign=' + encodeURIComponent(sign.id), KNOWN).section, 'timeline')
-    assert.doesNotMatch(sign.draw(), /<image|<script|NaN|undefined/, sign.id)
-    if (sign.related) assert.ok(openIn({ sign: sign.related }), sign.id)
+  for (const [number, id] of [['PS-001-2x', 'PS-001-2'], ['PS-019-1b', 'PS-019-1b-D'], ['CR-001-x', 'CR-001'], ['CR-001-TaL-x', 'CR-001-TaL'], ['CR-001-Tax', 'CR-001-Ta']]) {
+    const place = readSignPlace('?sign=' + number, KNOWN)
+    assert.equal(place.sign, id)
+    assert.equal(openIn(place).id, id)
   }
-  assert.equal(openIn({ sign: '2000-SP-1' }).related, 'PS-001')
-  assert.equal(openIn({ sign: '1927-5' }).related, 'PS-001')
-})
-
-test('the timeline retains each source notice and each appendix row, including deletions', { skip: !checkedOut }, () => {
-  const { historyFor, openIn } = catalogue
-  const events = historyFor()
-  const dates = events.map(event => event.date)
-  assert.equal(new Set(dates).size, dates.length)
-  assert.deepEqual(dates, [...dates].sort())
-  const notices = historyFor('', null, 'updates')
-  assert.equal(notices.length, 124)
-  assert.deepEqual(notices.flatMap(event => event.rows).sort((a, b) => a - b), Array.from({ length: 202 }, (_, i) => i + 1))
-  const changes = events.flatMap(event => event.changes)
-  assert.equal(changes.length, 297)
-  assert.ok(changes.some(row => row.previous === 'P-080-Tc' && row.revised === 'Removed' && !row.comparison))
-  for (const { date, sources, related } of events) {
-    assert.ok(sources.length && sources.every(s => s.title && new URL(s.url).protocol === 'https:'), date)
-    for (const item of related) assert.ok(!item.year && item.kind === 'sign', date)
+  for (const { id } of HISTORY_GROUPS.flatMap(({ records }) => records)) {
+    assert.equal(readSignPlace('?sign=' + encodeURIComponent(id), KNOWN).section, 'timeline', id)
   }
-  for (const row of changes) {
-    assert.ok(row.page >= 1 && row.page <= 7 && row.previous && row.revised && row.description)
-    if (row.comparison) assert.ok(openIn({ sign: row.comparison }), row.comparison)
-  }
-  assert.equal(historyFor('2008 G-065-TaL-5')[0].changes[0].revised, 'G-100-7')
-  assert.equal(historyFor('1999 C-23')[0].records[0].id, '1999-C-23')
-  assert.deepEqual(historyFor('2016 elk')[0].records.map(record => record.id), ['2016-W-064-3', '2016-W-064-3xxx'])
-  assert.ok(historyFor('2021-07-23 Coast Discovery').length)
-  assert.ok(historyFor('2021-07-23 Discovery Coast').length)
-  assert.ok(historyFor('', null, 'illustrated').every(event => event.records.length))
-  assert.ok(historyFor('', null, 'decisions').some(event => event.date === '2000-10-01'))
-})
-
-test('Circle Route badge, all tabs and large order numbers resolve individually in the catalogue and history', { skip: !checkedOut }, () => {
-  const { ROAD_GROUPS, KNOWN, openIn, historyFor, groupsFor } = catalogue
-  const routes = ROAD_GROUPS.find(group => group.id === 'circle').records
-  assert.equal(routes.length, 45)
-  assert.equal(new Set(routes.flatMap(row => row.sizes.map(size => size.code))).size, 90)
-  for (const route of routes) {
-    for (const { code } of route.sizes) {
-      assert.equal(openIn(readSignPlace('?sign=' + code, KNOWN)), route, code)
-      assert.ok(groupsFor({}, code).some(group => group.records.includes(route)), code)
-    }
-    assert.ok(historyFor('', route).some(event => event.date === '2021-06'), route.id)
-  }
-  assert.equal(readSignPlace('?sign=CR-001-x', KNOWN).sign, 'CR-001')
-  assert.equal(readSignPlace('?sign=CR-001-TaL-x', KNOWN).sign, 'CR-001-TaL')
-  assert.equal(readSignPlace('?sign=CR-001-Tax', KNOWN).sign, 'CR-001-Ta')
-  assert.deepEqual(historyFor('2021-06 CR-001-TaL-x')[0].related.map(r => r.id), ['CR-001-TaL'])
-  assert.equal(historyFor('2021-06 hot springs')[0].related.length, 4)
   const url = signUrl('https://example.test/', { section: 'timeline', kind: 'illustrated', sign: '1999-C-23' })
   assert.equal(readSignPlace(url.search, KNOWN).kind, 'illustrated')
 })

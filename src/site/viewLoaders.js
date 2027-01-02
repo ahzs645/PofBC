@@ -23,7 +23,7 @@ export const VIEW_LOADERS = {
   // The posters carry their own drawings, photographs and stage.
   posters: () => import('../posters/PostersView.jsx'),
   signs: () => import('../signs/SignsView.jsx'),
-  // Drawn by sheetmetalsigns (vendor/sheetmetalsigns), whose road sign data is about a megabyte.
+  // Drawn by SignForge (vendor/signforge), whose road sign index is about two megabytes, and sheetmetalsigns.
   'road-signs': () => import('../road-signs/RoadSignsView.jsx'),
   flags: () => import('../flags/FlagsView.jsx'),
   // A publication's 3D view brings three.js, fetched only when a book is opened (BookStage.jsx).

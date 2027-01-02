@@ -1,8 +1,9 @@
-// One road or street sign: drawn large by sheetmetalsigns, with whatever wording it leaves to be filled
+// One road or street sign: drawn large by SignForge or sheetmetalsigns, with whatever wording it leaves to be filled
 // in, how closely the drawing matches its source, and what in it is not the original's. In the licence
 // plate page's frame (plates.css).
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Difference, MarkScores, hasComparison, percent, treatment as roadTreatment, useArtwork } from 'signforge'
 import { rasteriseBlob } from '../../vendor/brandkit/src/export/render.js'
 import { downloadBlob } from '../export/download.js'
 import { datesInText, formatDate } from '../site/dates.js'
@@ -11,9 +12,7 @@ import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { OptionsMenu } from '../site/ui/OptionsMenu.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
-import { useArtwork } from './useArtwork.js'
 import { RelatedSigns } from './RoadHistory.jsx'
-import { Difference, MarkScores, percent } from './Overlap.jsx'
 import { embedFonts, showFonts } from './signFonts.js'
 import { SignIcons } from './streets/icons/IconCard.jsx'
 
@@ -23,12 +22,10 @@ const PNG_EDGE = 2400
 const DISPLAY = [{ value: 'sign', label: 'Sign' }, { value: 'overlap', label: 'Overlap' }]
 const MARU_FACES = [{ value: 'installed', label: 'Installed' }, { value: 'city', label: 'City drawing' }]
 
-const treatment = (record) => {
-  if (record.year) return record.native ? 'Archive vector' : 'Historical reconstruction'
-  if (record.kind === 'street') return 'Street sign'
-  if (record.method === 'trace') return 'Earlier tracing'
-  return record.method === 'vector' ? 'Catalogue vector' : 'Vector reconstruction'
-}
+/** Where vite.config.js serves SignForge's ink comparisons. */
+const OVERLAPS = `${import.meta.env.BASE_URL}road-signs/overlaps/`
+
+const treatment = (record) => record.kind === 'street' ? 'Street sign' : roadTreatment(record)
 const EVIDENCE = { drawing: 'Published drawing', photograph: 'Photographic evidence', text: 'Written specification' }
 
 /** The sign as an SVG, or why these words cannot be set. */
@@ -42,8 +39,6 @@ const attempt = (record, values, renderer) => {
   }
 }
 
-// Never report the previous drawing’s measurements as a score for a new one.
-const hasComparison = record => record.match && (!record.method || record.match.method === record.method)
 const About = ({ record }) => (
   <>
     {record.description && <p>{datesInText(record.description)}</p>}
@@ -204,7 +199,7 @@ function LoadedSign({ record, initialExample, initialMeasured, onExample, group,
                 </OptionsMenu>
               </div>
               <div className="plate__art-frame">
-                {difference ? <Difference record={record} active={area} onSelect={setArea} /> :
+                {difference ? <Difference record={record} maps={OVERLAPS} active={area} onSelect={setArea} /> :
                   <div className="plate__art" role="img" aria-label={[record.name, wording].filter(Boolean).join(', ')} dangerouslySetInnerHTML={{ __html: svg }} />}
               </div>
             </div>

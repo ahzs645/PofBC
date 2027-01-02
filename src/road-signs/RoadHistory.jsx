@@ -1,10 +1,10 @@
+import { numbering } from 'signforge/bc'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { datesInText, formatDate } from '../site/dates.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { ShowAll, useOpenGroups } from '../site/ui/Directory.jsx'
 import { previewCount } from '../site/ui/groupPreview.js'
 import { historyFor, openIn } from './catalogue.js'
-import { numbering } from './history/catalogue.js'
 import { TIMELINE } from './place.js'
 import { Thumbnail } from './Thumbnail.jsx'
 
